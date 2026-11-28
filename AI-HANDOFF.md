@@ -379,6 +379,15 @@ filename.
 - **Counts.** Sitewide **28 cases (was 27), 716 subjects (was 674), 256 records (was 241), 910,943 Casualties (was 802,743)**; Case 0333 has 42 own subjects and 15 records; `sitemap.xml` 1,033 addresses (was 975: the case page, 42 subjects and 15 records). 12 pages really changed besides the new ones (the home, Cases, Records and Subjects pages, the search page and index, the sitemap, `cases/2365.html`, the Cultivator, Catalyst and Decree archive pages); footer-stamp-only pages were not committed.
 - **Still open for the author:** (a) **painting versus manuscript**, each said in the page's text or noted here: the Responsorial Bloom's scene (`the-flower-lets-go`) puts Higaide on a ridge and the Listeners as hatted men with lanterns where the manuscript has him at the fence 140 paces off; the release lasts the better part of a minute in Chapter Fourteen D but about forty seconds in Interlude III, and the caption follows 14D; `four-hundred-barrels` draws a grey-haired man in a surplice playing a pipe where the manuscript has Gaudenzio play the whistle only once, in the lamp-store; `six-hundred-and-forty-one` draws Corbelli young and at dusk where the manuscript has him about fifty, in the morning; `a-very-fine-thing-to-see` has a winged-lion banner the manuscript does not mention, and only the youngest Tribune stands at Domenica's elbow in the text; `wayfarers` has a quay where the manuscript has forty-one hulls on a gravel shelf; `for-whoever-is-passing` is a composite of the nightly rite in Chapter Ten C and the first evening on bare ground (15 Jorren, Chapter Nine B); the runner in `the-last-eleven-lamps` is taken as Ilario (it could be Nico on the first stretch), so Nico is not linked; the woman in `wet-string` is taken as Agata and the kneeling man as Cesco; the one-eared dog in two scenes is probably Soldo but is not linked. (b) **Sheet slips**: the Lit Ring sheet has an inset captioned "The Far Lamp (Lamp Forty-One)" whose plate reads 106; the Lit Ring bio says so. Each other bio flags its own sheet-versus-manuscript differences (ages, titles, scenes the manuscript lacks). (c) **No page**: Higaide (his page is `higaide` in Case 2231, linked from 4181 and 0202; here he is plain text and is not in `ALSO_IN` or `PRINCIPALS["0333"]`), the Hermit, the Hierarchs and the Pontiff's secretary, and the other unsheeted names in the manuscript. Say if Higaide should be linked and added to `ALSO_IN`, the way he is in 4181 and 0202. (d) The manuscript's cast list prints "Nico Bellarmina"; the page is named from his sheet, "Nicol&ograve; Bellarmina", and the bio says the manuscript's name for him is Nico. (e) The manuscript's title is the site's; the cover's five words were used as the `hook`. (f) `pages`, `genre` and `synopsis_html`.
 
+**Update (2026-11-29, Case 4417: the last 12 sheets, including the Catalyst and the Great Concord; home Subjects count 716 -> 728).** The author sent 12 character sheets with "Add this character dossier to 4417": Aldous's Guard, Corvin's Steward, the Laundry Spy, Nella, the Priest Who Resigned, Sera, the Third Rider, the Vanguard Captain, Vell, the Wool Merchant, and two sheets that are not people: **The Chrome Stiletto Heels** (the Catalyst) and **The Great Concord** (the second key element). The package `The_Iron_Stiletto_War_publication.MD` was reused (not committed; the repo is public), nor are the original images. Branch `case-4417-dossier-2`, built on `main` after PR #45 (Case 0333). In `tools/build_site.py` + images, data only, no code change:
+- **12 new subjects** appended to Case 4417's `characters` after `the-second-scalded-soldier`: `aldouss-guard`, `corvins-steward`, `the-laundry-spy`, `nella`, `the-priest-who-resigned`, `sera`, `the-third-rider`, `the-vanguard-captain`, `vell`, `the-wool-merchant`, `the-chrome-heels`, `the-great-concord`. Possessives drop the apostrophe ("aldouss-guard"). 24 images (`images/characters/<slug>.jpg` 980w and `-thumb.jpg` 320w, a straight proportional resize of the whole sheet) and 12 redirect stubs in `characters/`. Only the heels have a `quote` ("A rhythm too clean for leather, too bright for wood.").
+- **The Chrome Heels are now a subject, following Case 3312's Grey Stone and Garden of Kagetani.** The Catalyst dict's `page`/`img` point at `subjects/the-chrome-heels.html` and `characters/the-chrome-heels-thumb.jpg` (they were the case page and the scene image). The Book 4 note below that said the heels had no page is superseded. The record `the-chrome-heels` (the dais painting) stays, and its caption now links the subject. The Great Concord is a subject in the same way (an event/object sheet, no quote).
+- **`PRINCIPALS["4417"]` now ends with `the-chrome-heels`** (aurelia, beatrice, vane, corvin, wren, the-chrome-heels), as 3312 and 0333 list their Catalyst. **That is a judgment call by Claude**; delete the last item to go back to five.
+- **Bio shape**, as for the 19: paragraph one is the package's facts with chapter references and cross-links (only ones the package states), paragraph two is what the bible says against what the sheet makes of it, with the differences flagged on the page.
+- **Relinks in existing bios**, each asserted to match once: Isolde (Vell), Aldous (the Vanguard Captain, his guard, Chapter Eleven), Corvin (the laundry spy; the steward finds him next morning, Chapter Twelve), Aurelia (the heels, the Concord, Nella, the third rider and Vell), Beatrice (the heels, the Concord), Vane (the heels), Ambrose (the priest who resigned, Sera), the Gate Guard (the wool merchant); the gazetteer notes for the Great Hall (the guard), House Vell (Vell, the third rider), the Eastern Marches (the steward) and Ironhold (the Vanguard Captain, the wool merchant, Sera). Isolde's source line holds a literal `\u2014`, so a patch has to build that pattern with a backslash, not an em dash.
+- **Counts.** Sitewide **28 cases, 728 subjects (was 716), 256 records, 910,943 Casualties**; Case 4417 has **44 own subjects**; `sitemap.xml` 1,045 addresses (was 1,033). 28 tracked pages really changed besides the 24 new ones (the home, Subjects, Records and search pages, the search index, the sitemap, `cases/4417.html`, the Catalyst and Iron Stiletto War archive pages, and the relinked subjects); the 1,008 footer-stamp-only pages were reverted, not committed. 41,415 local links resolve and there are no duplicate subject slugs. The heels, Nella, the case page and the Catalyst page were opened in Chromium at 1280 px with no missing images.
+- **Still open for the author:** (a) the package calls the heels' note six words long, but the line it quotes, and the card on the sheet, run to ten; the page says so. (b) Older text on this site (Vane's page, the Catalyst entry) has the heels vanish when the study closes; the package has them remain with Aurelia and her jailer leaves them on her (Chapter Thirteen-B). The new page follows the package and flags it; the older pages are untouched. (c) Sheet-versus-bible differences are flagged on each page (Nella's scene draws the heel as a dark matte shoe; the sheets give ages and looks the package does not). (d) **Colm and Halric still have no sheet** and no page; Vell's bio says the package reads the "cousin" whose delays Vell countermands (Chapter Ten-C) as Halric but flags it as unresolved, and Halric has no page. (e) The existing Aldous (56) bio still disagrees with the package (58), untouched.
+
 Everything visual is CSS custom properties at the top of `css/style.css`
 (`:root { ... }`) — change a value there, it updates everywhere.
 
@@ -853,15 +862,11 @@ spymaster), **Fenric**, **Beatrice**, **Corvin**, **Aldous**, **Vane**,
 **Isolde**, **Ballard** (Solis's army commander), **Ambrose**, and
 **Aurelia**. Nineteen more were added on 2026-11-25 (32 in all; see the §3 update of that date).
 
-The chrome heels themselves were *not* given their own character page
-(unlike Valeria in Book 1 or The Sweets in Book 2) — the batch didn't
-include a matching character-sheet-style portrait of them alone, only a
-close-up in the separate painterly "scene" art style, so it was used as a
-scene instead (`the-chrome-heels`). If the author sends a proper
-character-sheet portrait of the heels later, add it as a fourteenth
-character following the object-as-character pattern (epithets ending in
-"the Catalyst of Case 4417," per The Sweets' precedent) and move the
-close-up scene image over to be its portrait.
+The chrome heels were first filed only as a scene (`the-chrome-heels`, the dais painting), because
+the first batch had no character-sheet portrait of them. **On 2026-11-29 the author sent the sheet, "The Chrome
+Stiletto Heels (The Catalyst)", and the heels became subject `the-chrome-heels`**, with the Great Concord as
+`the-great-concord` (see the §3 update of that date); the scene stays and links to the subject. 44 subjects now
+have pages; only Colm and Halric from the package lack sheets.
 
 Eleven scenes exist, all in a distinct thick, palette-knife painterly
 style that's different from the 13 watercolor character sheets: the
@@ -2288,8 +2293,7 @@ sit at the end of `BOOKS`, in the order the author listed them.
   Vartaz's death → the war years → Nairi's Level 101 expedition), not by
   the order the art arrived in — if more scene art comes in later, slot it
   in by where the moment falls in the story, not just appended to the end.
-- The chrome heels (Case 4417's Catalyst) have no character page — see §6,
-  Book 4, for why and what to do if a proper portrait arrives.
+- The chrome heels (Case 4417's Catalyst) have had a subject page since 2026-11-29 (`the-chrome-heels`); see §6, Book 4.
 - The lore entry formerly called Catalyst Tier is now **Catalyst** (see §6, "Lore
   rosters"). The six classes and their case-number ranges are now listed on the
   Cultivator page as the weights of the Yield Score (§3, 2026-11-03); what separates
@@ -2321,11 +2325,9 @@ sit at the end of `BOOKS`, in the order the author listed them.
   Catalyst page), a gazetteer, and no pages, genre or synopsis, no scenes or records, and no
   envoy record. Genzo and Chiyo carry `-3312` slugs because `genzo` and `chiyo` are other cases'
   people.
-- **Case 4417** (*The Iron Stiletto War*) is published with a 32-subject cast. 12 of the package's 44
-  characters still have no sheet and no page: Aldous's Guard, Colm, Corvin's Steward, Halric, the
-  Laundry Spy, Nella, the Priest Who Resigned, Sera, the Third Rider, the Vanguard Captain, Vell and
-  the Wool Merchant. Nella (19, the servant girl with the poker, Chapter Four-B) is not the Kitchen
-  Girl (15, Chapter Three-B).
+- **Case 4417** (*The Iron Stiletto War*) is published with a 44-subject cast (the package's characters, the
+  Catalyst and the Great Concord). Two of the package's characters still have no sheet and no page: Colm and
+  Halric. Nella (19, the servant girl with the poker, Chapter Four-B) is not the Kitchen Girl (15, Chapter Three-B).
 - **Case 2365** (*The Decree of Luminescence*) is **published**: a 24-character
   cast, 15 scenes, both roster records, 88 pages and a Google Play Books link
   (not opened by an AI), merged via PR #1 and published on 2026-10-10. Its
