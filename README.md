@@ -80,6 +80,7 @@ author-site/
 ├── subjects.html         Every subject (characters.html is a redirect stub)
 ├── principals.html       The recurring principal figures, one card each
 ├── records.html          Every record (scenes.html is a redirect stub)
+├── timeline.html         The cases in fifty-year bands, each with its cover (from the TIMELINE list in build_site.py)
 ├── archive.html          Glossary of setting terms/systems (lore.html is a redirect stub)
 ├── gazetteers.html       Every gazetteer (map) as a searchable thumbnail list, filterable by case
 ├── about.html             Biography

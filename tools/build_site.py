@@ -36,6 +36,7 @@ NAV = [
     ("subjects.html", "Subjects"),
     ("principals.html", "Principals"),
     ("records.html", "Records"),
+    ("timeline.html", "Timeline"),
     ("archive.html", "Archive"),
     ("about.html", "About"),
     ("contact.html", "Contact"),
@@ -10529,41 +10530,35 @@ def timeline_body():
         assert how in ("grid", "proposed"), "TIMELINE[%s]: placement must be grid or proposed, not %r" % (no, how)
         placed[no] = (year, culture, how)
 
-    def row(b, meta):
-        return ('        <li class="rec"><a href="cases/%s.html"><span><span class="rec-name">%s</span>'
-                '<span class="rec-meta">%s</span><span class="rec-note">%s</span></span></a></li>'
-                % (b["slug"], b["title"], " &middot; ".join(meta), b["hook"]))
-
-    def section(heading, rows):
+    def section(heading, books, why_map):
+        # The same cover cards as the Cases page (cover, case number, title); the two lines under the title
+        # are the grid culture label and whether the placement is the author's or proposed. Cards for cases
+        # that are not out yet are muted by the site's own CSS (case-card--muted).
         return """    <section class="wrap page-content">
       <header class="case-head"><h2>%s</h2><p class="count">%s</p></header>
-      <ul class="recs">
-%s
-      </ul>
+      %s
     </section>
-""" % (heading, _n(len(rows), "case", "cases"), "\n".join(rows))
+""" % (heading, _n(len(books), "case", "cases"), case_grid_html(books, 0, why_map=why_map))
 
     bands = {}
     for no, (year, _c, _h) in placed.items():
         bands.setdefault((year // TIMELINE_BAND) * TIMELINE_BAND, []).append(no)
     sections = []
     for band in sorted(bands):
-        rows = []
-        for no in sorted(bands[band]):  # case-number order: nothing inside a band is in sequence
-            b = by_no[no]
-            _y, culture, how = placed[no]
-            rows.append(row(b, [b["case_tag"], _esc(culture),
-                                "Author's placement" if how == "grid" else "Proposed placement"]))
-        sections.append(section("Years %d&ndash;%d" % (band, band + TIMELINE_BAND - 1), rows))
-    loose = [b for b in BOOKS if _case_no(b) not in placed]
+        nos = sorted(bands[band])  # case-number order: nothing inside a band is in sequence
+        why = dict((by_no[no]["slug"], [_esc(placed[no][1]),
+                                        "Author's placement" if placed[no][2] == "grid" else "Proposed placement"])
+                   for no in nos)
+        sections.append(section("Years %d&ndash;%d" % (band, band + TIMELINE_BAND - 1), [by_no[no] for no in nos], why))
+    loose = sorted((b for b in BOOKS if _case_no(b) not in placed), key=_case_no)
     if loose:
-        sections.append(section("Not yet placed", [row(b, [b["case_tag"]]) for b in sorted(loose, key=_case_no)]))
+        sections.append(section("Not yet placed", loose, {}))
     return """    <section class="hero hero--compact">
       <div class="wrap">
         <h1>Timeline</h1>
         <p class="count">%s placed</p>
         <p class="lede">The cases in their working order. Each stands alone, so this shows when, not what to read first.</p>
-        <p class="lede">Years count forward from the Founding War of <a href="cases/%s.html">%s</a> (Case 0000), which stands at year 0, and each case sits in a fifty-year band. This is a working draft: a case marked <em>proposed</em> has been placed provisionally and may move as the books are finished, and nothing inside a band is in sequence. The culture labels are the working grid&rsquo;s own column names. Only cases already on this site are listed.</p>
+        <p class="lede">Years count forward from the Founding War of <a href="cases/%s.html">%s</a> (Case 0000), which stands at year 0, and each case sits in a fifty-year band. This is a working draft: a case marked <em>proposed</em> has been placed provisionally and may move as the books are finished, and nothing inside a band is in sequence. The culture labels are the working grid&rsquo;s own column names. Covers shown muted are cases still awaiting release. Only cases already on this site are listed.</p>
       </div>
     </section>
 
@@ -10774,7 +10769,7 @@ write("principals.html", page("Principals \u2014 %s" % AUTHOR,
                               0, "principals.html", principals_body(), path="principals.html"))
 write("timeline.html", page("Timeline — %s" % AUTHOR,
                             "The cases in their working order, in fifty-year bands counted from the Founding War of The Sword of Valeria.",
-                            0, "cases.html", timeline_body(), path="timeline.html"))
+                            0, "timeline.html", timeline_body(), path="timeline.html"))
 
 for book in BOOKS:
     write("cases/%s.html" % book["slug"],
