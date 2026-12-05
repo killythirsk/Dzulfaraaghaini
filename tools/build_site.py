@@ -10099,7 +10099,7 @@ def books_body():
       <div class="wrap">
         <h1>Cases</h1>
         <p class="lede">Every novel is filed as a case. Open one to read its file: principal subjects, records, and where to read it.</p>
-        <p class="lede">There is no required order. Each case stands alone, so start with whichever promise draws you &mdash; <a href="index.html#begin">here is a short guide</a>.</p>
+        <p class="lede">There is no required order. Each case stands alone, so start with whichever promise draws you &mdash; <a href="index.html#begin">here is a short guide</a>. To see where the cases fall in the setting&rsquo;s history, open the <a href="timeline.html">timeline</a>.</p>
       </div>
     </section>
 
@@ -10144,7 +10144,7 @@ def lore_body():
     return """    <section class="hero hero--compact">
       <div class="wrap">
         <h1>Archive</h1>
-        <p class="lede">A glossary of terms and systems from the setting &mdash; growing as new cases are filed.</p>
+        <p class="lede">A glossary of terms and systems from the setting &mdash; growing as new cases are filed. For the order of the cases themselves, see the <a href="timeline.html">timeline</a>.</p>
       </div>
     </section>
 
@@ -10469,6 +10469,107 @@ def gazetteers_page_body():
                             lede='\n        <p class="lede">The maps of the setting, one for each case that has one. Open a gazetteer for the map and a note on every place on it.</p>')
 
 
+# ---- timeline page ------------------------------------------------------------------------
+# The working order of the cases that are on this site, curated from the author's timeline workbook
+# (T.E_v8, Chronology tab, read 2026-12-04). Only three things are carried over: the placement, the working
+# grid's own culture label, and whether the placement is the author's or provisional. The workbook's working
+# notes, conflicts and open questions are NOT copied: they discuss unreleased story detail, and the site is public.
+# The workbook is a working file, not canon, so every year here is provisional and is never printed as a date.
+#   year      = years after the Founding War of Case 0000 (Case 0000 is year 0). Each TIMELINE_BAND-year band is
+#               one row of the author's grid, so only the band is shown, never the year itself.
+#   placement = "grid" (the workbook's GRID, ANCHOR or FITS: the author's own placement) or "proposed" (its PROPOSED: placed provisionally).
+# A case that is on the site but not listed here appears under "Not yet placed"; a listed case that is not on the
+# site stops the build.
+TIMELINE_BAND = 50
+TIMELINE = [
+    # (case number as in case_tag, year, grid culture label, placement)
+    ("0000", 0, "British", "grid"),
+    ("2365", 50, "Italy", "grid"),
+    ("0156", 250, "Greek Byzantium Roman", "grid"),
+    ("0157", 250, "Jew / Armenian", "grid"),
+    ("0233", 250, "Georgia", "grid"),
+    ("0247", 300, "Tang", "grid"),
+    ("4555", 350, "Italy", "proposed"),
+    ("4438", 400, "Tang", "proposed"),
+    ("0000B", 500, "British", "grid"),
+    ("4467", 500, "Baltic tribes", "proposed"),
+    ("0188", 550, "Sinhalese / Tamil", "grid"),
+    ("1153", 550, "Georgia", "grid"),
+    ("0813", 550, "Java", "grid"),
+    ("0113", 600, "Soninke", "grid"),
+    ("1268", 650, "Frank", "grid"),
+    ("3115", 650, "Tang", "grid"),
+    ("4442", 675, "Slavic", "proposed"),
+    ("2140", 700, "Lombards", "grid"),
+    ("4099", 725, "Yamato", "proposed"),
+    ("0277", 750, "Frank", "grid"),
+    ("2231", 750, "Aquitanian", "grid"),
+    ("4420", 750, "Not stated", "grid"),
+    ("4417", 775, "Not stated", "proposed"),
+    ("0202", 800, "Frank", "grid"),
+    ("0333", 800, "Italy", "grid"),
+    ("4181", 800, "Not stated", "proposed"),
+    ("3001", 850, "Arab", "grid"),
+    ("3312", 850, "Yamato", "grid"),
+    ("2114", 1400, "Italy", "grid"),
+    ("3887", 1450, "Coavdi", "proposed"),
+]
+
+
+def _case_no(b):
+    return b["case_tag"].replace("Case ", "")
+
+
+def timeline_body():
+    by_no = dict((_case_no(b), b) for b in BOOKS)
+    placed = {}
+    for no, year, culture, how in TIMELINE:
+        assert no in by_no, "TIMELINE names a case that is not on the site: %s" % no
+        assert no not in placed, "TIMELINE lists case %s twice" % no
+        assert how in ("grid", "proposed"), "TIMELINE[%s]: placement must be grid or proposed, not %r" % (no, how)
+        placed[no] = (year, culture, how)
+
+    def row(b, meta):
+        return ('        <li class="rec"><a href="cases/%s.html"><span><span class="rec-name">%s</span>'
+                '<span class="rec-meta">%s</span><span class="rec-note">%s</span></span></a></li>'
+                % (b["slug"], b["title"], " &middot; ".join(meta), b["hook"]))
+
+    def section(heading, rows):
+        return """    <section class="wrap page-content">
+      <header class="case-head"><h2>%s</h2><p class="count">%s</p></header>
+      <ul class="recs">
+%s
+      </ul>
+    </section>
+""" % (heading, _n(len(rows), "case", "cases"), "\n".join(rows))
+
+    bands = {}
+    for no, (year, _c, _h) in placed.items():
+        bands.setdefault((year // TIMELINE_BAND) * TIMELINE_BAND, []).append(no)
+    sections = []
+    for band in sorted(bands):
+        rows = []
+        for no in sorted(bands[band]):  # case-number order: nothing inside a band is in sequence
+            b = by_no[no]
+            _y, culture, how = placed[no]
+            rows.append(row(b, [b["case_tag"], _esc(culture),
+                                "Author's placement" if how == "grid" else "Proposed placement"]))
+        sections.append(section("Years %d&ndash;%d" % (band, band + TIMELINE_BAND - 1), rows))
+    loose = [b for b in BOOKS if _case_no(b) not in placed]
+    if loose:
+        sections.append(section("Not yet placed", [row(b, [b["case_tag"]]) for b in sorted(loose, key=_case_no)]))
+    return """    <section class="hero hero--compact">
+      <div class="wrap">
+        <h1>Timeline</h1>
+        <p class="count">%s placed</p>
+        <p class="lede">The cases in their working order. Each stands alone, so this shows when, not what to read first.</p>
+        <p class="lede">Years count forward from the Founding War of <a href="cases/%s.html">%s</a> (Case 0000), which stands at year 0, and each case sits in a fifty-year band. This is a working draft: a case marked <em>proposed</em> has been placed provisionally and may move as the books are finished, and nothing inside a band is in sequence. The culture labels are the working grid&rsquo;s own column names. Only cases already on this site are listed.</p>
+      </div>
+    </section>
+
+%s""" % (_n(len(placed), "case", "cases"), by_no["0000"]["slug"], by_no["0000"]["title"], "\n".join(sections))
+
+
 # ---- structured data (JSON-LD) -----------------------------------------------------
 # Everything here is derived from fields already on the pages; nothing is invented. A
 # value that is not on file (ISBN, publication date) is simply left out.
@@ -10671,6 +10772,9 @@ write("gazetteers.html", page("Gazetteers \u2014 %s" % AUTHOR,
 write("principals.html", page("Principals \u2014 %s" % AUTHOR,
                               "The recurring principal figures of the archive: which cases each appears in on this site, and which cases some of them share.",
                               0, "principals.html", principals_body(), path="principals.html"))
+write("timeline.html", page("Timeline — %s" % AUTHOR,
+                            "The cases in their working order, in fifty-year bands counted from the Founding War of The Sword of Valeria.",
+                            0, "cases.html", timeline_body(), path="timeline.html"))
 
 for book in BOOKS:
     write("cases/%s.html" % book["slug"],
