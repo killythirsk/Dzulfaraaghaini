@@ -1043,17 +1043,16 @@ body.lightbox-open { overflow: hidden; }
 .search-more { margin-top: var(--space-sm); }
 @media (max-width: 40rem) { .search-hit img { width: 3rem; height: 3rem; } }
 .hero--compact .count { max-width: none; }
-/* The Search link made the nav one item longer, and the Principals link (2026-11-04) made it a ninth;
-   tighten the gaps between the phone menu and wide desktop so the header keeps to one row (nav beside
-   the title) as far down as it can. Below that width the nav simply drops to its own row under the title,
-   as it already did below about 900px before Search and Principals. */
+/* The Search link made the nav one item longer, the Principals link (2026-11-04) a ninth, and the Timeline link
+   (2026-12-05) a tenth. Ten items no longer fit the 68rem page width with the wide-desktop spacing, so the tight
+   spacing that used to apply only between 48.01rem and 66rem now applies at every desktop width, and the nav text
+   is 0.02rem smaller. The header keeps to one row (nav beside the title) down to about 980px; below that the nav
+   simply drops to its own row under the title, as it did below about 955px with nine items. The phone menu
+   (max-width 48rem, section 13) is unchanged. */
 @media (min-width: 48.01rem) {
-  .site-nav ul { column-gap: 1.5rem; }
-}
-@media (min-width: 48.01rem) and (max-width: 66rem) {
-  .header-inner { column-gap: 1.25rem; }
-  .site-nav ul { column-gap: 1.1rem; }
-  .site-nav a { letter-spacing: 0.12em; }
+  .header-inner { column-gap: 1rem; }
+  .site-nav ul { column-gap: 0.95rem; }
+  .site-nav a { letter-spacing: 0.1em; font-size: 0.7rem; }
 }
 
 /* 17. Yield Score explainer (lore/cultivator.html, #yield-score). The site had no table styles
