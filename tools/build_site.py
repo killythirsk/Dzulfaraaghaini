@@ -10479,7 +10479,11 @@ def gazetteers_page_body():
 #   year      = years after the Founding War of Case 0000 (Case 0000 is year 0). Each TIMELINE_BAND-year band is
 #               one row of the author's grid, so only the band is shown, never the year itself.
 #   placement = "grid" (the workbook's GRID, ANCHOR or FITS: the author's own placement) or "proposed" (its PROPOSED: placed provisionally).
-# A case that is on the site but not listed here appears under "Not yet placed"; a listed case that is not on the
+# READER-FACING PAGE: everything printed on timeline.html is written for readers. The culture label and the
+# grid / proposed flag in each row are working data kept for the author and are NOT shown (the culture labels
+# are published nowhere else on the site); the page says only that placements are approximate. Keep it that way:
+# no workbook, grid, draft or agent wording on the page.
+# A case that is on the site but not listed here appears under "Not yet dated"; a listed case that is not on the
 # site stops the build.
 TIMELINE_BAND = 50
 TIMELINE = [
@@ -10530,35 +10534,31 @@ def timeline_body():
         assert how in ("grid", "proposed"), "TIMELINE[%s]: placement must be grid or proposed, not %r" % (no, how)
         placed[no] = (year, culture, how)
 
-    def section(heading, books, why_map):
-        # The same cover cards as the Cases page (cover, case number, title); the two lines under the title
-        # are the grid culture label and whether the placement is the author's or proposed. Cards for cases
+    def section(heading, books):
+        # The same cover cards as the Cases page (cover, case number, title, one-line hook). Cards for cases
         # that are not out yet are muted by the site's own CSS (case-card--muted).
         return """    <section class="wrap page-content">
       <header class="case-head"><h2>%s</h2><p class="count">%s</p></header>
       %s
     </section>
-""" % (heading, _n(len(books), "case", "cases"), case_grid_html(books, 0, why_map=why_map))
+""" % (heading, _n(len(books), "case", "cases"), case_grid_html(books, 0))
 
     bands = {}
     for no, (year, _c, _h) in placed.items():
         bands.setdefault((year // TIMELINE_BAND) * TIMELINE_BAND, []).append(no)
     sections = []
     for band in sorted(bands):
-        nos = sorted(bands[band])  # case-number order: nothing inside a band is in sequence
-        why = dict((by_no[no]["slug"], [_esc(placed[no][1]),
-                                        "Author's placement" if placed[no][2] == "grid" else "Proposed placement"])
-                   for no in nos)
-        sections.append(section("Years %d&ndash;%d" % (band, band + TIMELINE_BAND - 1), [by_no[no] for no in nos], why))
+        nos = sorted(bands[band])  # case-number order: the page says a band is not in order of events
+        sections.append(section("Years %d&ndash;%d" % (band, band + TIMELINE_BAND - 1), [by_no[no] for no in nos]))
     loose = sorted((b for b in BOOKS if _case_no(b) not in placed), key=_case_no)
     if loose:
-        sections.append(section("Not yet placed", loose, {}))
+        sections.append(section("Not yet dated", loose))
     return """    <section class="hero hero--compact">
       <div class="wrap">
         <h1>Timeline</h1>
-        <p class="count">%s placed</p>
-        <p class="lede">The cases in their working order. Each stands alone, so this shows when, not what to read first.</p>
-        <p class="lede">Years count forward from the Founding War of <a href="cases/%s.html">%s</a> (Case 0000), which stands at year 0, and each case sits in a fifty-year band. This is a working draft: a case marked <em>proposed</em> has been placed provisionally and may move as the books are finished, and nothing inside a band is in sequence. The culture labels are the working grid&rsquo;s own column names. Covers shown muted are cases still awaiting release. Only cases already on this site are listed.</p>
+        <p class="count">%s</p>
+        <p class="lede">Every case is filed where it falls in the history of the setting. Each one stands alone, so this shows when, not what to read first.</p>
+        <p class="lede">Years are counted forward from the Founding War of <a href="cases/%s.html">%s</a>, which stands at year 0, and each case sits in a fifty-year band. Within a band, cases are listed by number, not in order of events. Where each case falls is approximate, and may be refined as more cases are released. Covers shown muted are cases still awaiting release. More cases are added as they are filed.</p>
       </div>
     </section>
 
@@ -10768,7 +10768,7 @@ write("principals.html", page("Principals \u2014 %s" % AUTHOR,
                               "The recurring principal figures of the archive: which cases each appears in on this site, and which cases some of them share.",
                               0, "principals.html", principals_body(), path="principals.html"))
 write("timeline.html", page("Timeline — %s" % AUTHOR,
-                            "The cases in their working order, in fifty-year bands counted from the Founding War of The Sword of Valeria.",
+                            "Where each case falls in the history of the setting, in fifty-year bands counted from the Founding War of The Sword of Valeria.",
                             0, "timeline.html", timeline_body(), path="timeline.html"))
 
 for book in BOOKS:
