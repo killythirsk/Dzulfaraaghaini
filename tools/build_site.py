@@ -70,6 +70,9 @@ SOCIALS = [
     ("Instagram", "@killythirsk", "https://www.instagram.com/killythirsk"),
     ("Threads", "@killythirsk", "https://www.threads.com/@killythirsk"),
 ]
+# The hero's "Read on Royal Road" button goes to the author profile: it is the only Royal Road address that is
+# site-wide (a fiction link exists per case only where royal_road_url is set).
+ROYAL_ROAD_PROFILE = next(url for label, _text, url in SOCIALS if label == "Royal Road")
 
 # ---- case-archive settings --------------------------------------------------------
 # Principal subjects shown first on each case page (character slugs, in display
@@ -10988,14 +10991,45 @@ def _case_head(title, n):
     return '<header class="case-head"><h2>%s</h2><p class="count">%s</p></header>' % (title, _n(n, "book", "books"))
 
 
-def published_section_html(depth, teaser=False):
+def published_section_html(depth):
     live = [b for b in BOOKS if is_published(b)]
-    more = ""
-    if teaser:
-        waiting = len(BOOKS) - len(live)
-        more = '\n      <p><a href="cases.html#awaiting">%s awaiting release &rarr;</a></p>' % _n(waiting, "more case", "more cases")
-    return ('<section class="case-section" id="published">\n      %s\n      %s%s\n    </section>'
-            % (_case_head("Published Cases", len(live)), case_grid_html(live, depth), more))
+    return ('<section class="case-section" id="published">\n      %s\n      %s\n    </section>'
+            % (_case_head("Published Cases", len(live)), case_grid_html(live, depth)))
+
+
+def case_card_home_html(b):
+    """Home-page card: the whole decision in one place (cover, case no., promise, genres, Read + Open case).
+    The cover link is a duplicate of the title link, so it is hidden from keyboards and screen readers."""
+    href = "cases/%s.html" % b["slug"]
+    genre = plain(re.sub(r'<span class="editor-note">.*?</span>', "", b["genre"]))
+    actions = ""
+    read = read_buttons(b)
+    if read:
+        label, url = read[0]
+        actions += ('<a class="case-read" href="%s" target="_blank" rel="noopener" aria-label="%s: %s">Read</a>'
+                    % (url, _esc(label), _esc(b["title"])))
+    actions += '<a href="%s" aria-label="Open case: %s">Open case</a>' % (href, _esc(b["title"]))
+    return ('<li class="case-card case-card--home">'
+            '<a class="case-cover" href="%s" tabindex="-1" aria-hidden="true"><img src="images/covers/%s" alt="" loading="lazy"></a>'
+            '<div class="case-body"><span class="case-no">%s</span><a class="case-title" href="%s">%s</a>'
+            '<span class="case-hook">%s</span><span class="case-genre">%s</span>'
+            '<span class="case-actions">%s</span></div></li>'
+            % (href, b["cover_file"], b["case_tag"], href, b["title"], b["hook"], _esc(genre), actions))
+
+
+def published_home_html():
+    """Home 'Published Cases', which is also the 'Where to begin' guide: one card per published case, fed from the
+    same data (hook, genre, read link), so a newly published case appears here by itself. #begin is kept as an
+    alias because the Cases page and the standalone-case notes link to index.html#begin."""
+    live = [b for b in BOOKS if is_published(b)]
+    waiting = len(BOOKS) - len(live)
+    items = "\n".join("        " + case_card_home_html(b) for b in live)
+    return ('<section class="case-section" id="published">\n      <span id="begin"></span>\n      %s\n'
+            '      <p class="case-lede">There is no first book. Every case stands alone, and every case is connected to the rest. '
+            'Open any of them cold &mdash; choose the promise that pulls at you.</p>\n'
+            '      <ul class="case-grid case-grid--home">\n%s\n      </ul>\n'
+            '      <p><a href="cases.html#awaiting">%s awaiting release &rarr;</a></p>\n    </section>'
+            % (_case_head("Published Cases", len(live)), items, _n(waiting, "more case", "more cases")))
 
 
 def awaiting_band_html(depth):
@@ -11298,7 +11332,7 @@ def _index_body_base():
         <h1>%s</h1>
         <p class="tagline">Speculative fiction. The fragility of human systems, one kingdom at a time.</p>
         <p class="lede">%s writes speculative fiction about the rise and collapse of kingdoms, the evolution of faiths, and the small moments of pride, fear, and vanity that bring great structures down. This site collects the novels, and the lore behind them.</p>
-        <p><a class="btn" href="cases.html">Enter the archive</a> <a class="btn btn--ghost" href="#begin">Where to begin</a></p>
+        <p><a class="btn" href="cases.html">Enter the archive</a> <a class="btn btn--ghost" href="#published">Where to begin</a> <a class="btn btn--ghost" href="%s" target="_blank" rel="noopener">Read on Royal Road</a></p>
         @@LEDGER@@
       </div>
     </section>
@@ -11317,8 +11351,7 @@ def _index_body_base():
       </ul>
       <p><a href="archive.html">Open the archive &rarr;</a></p>
     </section>
-
-@@BEGIN@@""" % (AUTHOR, AUTHOR, published_section_html(0, teaser=True), lore_items)
+""" % (AUTHOR, AUTHOR, ROYAL_ROAD_PROFILE, published_home_html(), lore_items)
 
 
 ROSTER = {
@@ -11326,11 +11359,12 @@ ROSTER = {
     "catalyst": ("Catalysts", "One per case, in the order the books appear on this site."),
 }
 
-# One scene per book for the homepage band: (book slug, scene slug).
+# One scene per book for the homepage band: (book slug, scene slug). Eight tiles (two rows of four); only published
+# cases are shown, so an entry for an unreleased case would simply be skipped, and it should be swapped for a published one.
 HOME_SCENES = [("0000", "valeria-full-power"), ("4099", "tower-burning"),
                ("0157", "vartaz-and-the-floor"), ("4417", "the-chrome-heels"),
                ("4420", "yvaine-in-the-south"), ("4555", "the-beam-finds-blakk"), ("4438", "the-solstice-ascension"),
-               ("0188", "the-granary-of-rats")]
+               ("2365", "the-first-judgment")]
 
 
 def roster_html(kind, depth):
@@ -11352,27 +11386,41 @@ def roster_html(kind, depth):
     return "<div class=\"catalog-list\">\n" + "\n".join(rows) + "\n      </div>"
 
 
+HOME_SUBJECTS_PER_CASE = 2   # faces per published case on the home Subjects wall (the case's first principals)
+
+
 def home_wall_html():
-    items = []
+    """The home wall is a teaser, not the index: the first HOME_SUBJECTS_PER_CASE principals of every published case
+    (see PRINCIPALS), in case order. Every subject is still one click away on subjects.html."""
+    items, seen = [], set()
     for b in BOOKS:
+        if not is_published(b):
+            continue
         n = 0
-        for c in b["characters"]:
-            if n >= 6:
+        for c in principals_of(b)[0]:
+            if n >= HOME_SUBJECTS_PER_CASE:
                 break
-            if not os.path.isfile(os.path.join(OUT, "images", "characters", img_stem(c) + "-thumb.jpg")):
+            if c["slug"] in seen or not os.path.isfile(os.path.join(OUT, "images", "characters", img_stem(c) + "-thumb.jpg")):
                 continue
+            seen.add(c["slug"])
             items.append('        <li><a href="subjects/%s.html"><img src="images/characters/%s-thumb.jpg" alt="" loading="lazy"><span>%s</span></a></li>' % (c["slug"], img_stem(c), c["name"]))
             n += 1
     return "\n".join(items)
 
 
 def home_scenes_html():
+    """The home Records strip: each tile opens the record itself (not the case), carries the record's title and
+    case number as its caption and its own alt text, and only published cases appear (an unreleased case's records
+    stay on its own page and on Records)."""
     by_slug = dict((b["slug"], b) for b in BOOKS)
     items = []
     for book_slug, scene_slug in HOME_SCENES:
         b = by_slug.get(book_slug)
-        if b:
-            items.append('        <li><a href="cases/%s.html"><img src="images/scenes/%s-grid.jpg" alt="" loading="lazy"><span>%s</span></a></li>' % (b["slug"], scene_slug, b["title"]))
+        if not b or not is_published(b):
+            continue
+        sc = next(x for x in b["scenes"] if x["slug"] == scene_slug)
+        items.append('        <li><a href="%s"><img src="images/scenes/%s-grid.jpg" alt="%s" loading="lazy"><span>%s</span><small>%s</small></a></li>'
+                     % (record_path(sc), sc["slug"], _esc(sc["alt"]), record_title(sc), b["case_tag"]))
     return "\n".join(items)
 
 
@@ -11451,22 +11499,22 @@ def index_body():
               '</ul>') % (len(BOOKS), n_chars, n_scenes, casualty_counter_html())
     sections = """    <section class="section wrap">
       <h2>Subjects</h2>
-      <p>A few faces from each case &mdash; every subject has a file of their own.</p>
+      <p>A few faces from each published case &mdash; every subject has a file of their own.</p>
       <ul class="wall" data-cap="12">
 %s
       </ul>
-      <p><a href="subjects.html">View all subjects &rarr;</a></p>
+      <p><a href="subjects.html">View all %d subjects &rarr;</a></p>
     </section>
 
     <section class="section wrap">
       <h2>Records</h2>
-      <ul class="wall wall--scenes" data-cap="6">
+      <ul class="wall wall--scenes" data-cap="4">
 %s
       </ul>
       <p><a href="records.html">View all records &rarr;</a></p>
     </section>
-""" % (home_wall_html(), home_scenes_html())
-    return _index_body_base().replace("@@LEDGER@@", ledger).replace("@@SECTIONS@@", sections).replace("@@BEGIN@@", begin_html(0)).replace("@@FEATURED@@", featured_html())
+""" % (home_wall_html(), n_chars, home_scenes_html())
+    return _index_body_base().replace("@@LEDGER@@", ledger).replace("@@SECTIONS@@", sections).replace("@@FEATURED@@", featured_html())
 
 
 def contact_body():
@@ -11852,26 +11900,6 @@ def record_detail_body(sc, b):
        record_meta_html(sc, b, 1), _esc(sc["alt"]) + ".",
        share_btn(record_path(sc), "%s — %s" % (title, b["case_tag"]), title + "."),
        steps, cta, case_grid_html([b], 1, "case-grid--one"))
-
-
-def begin_html(depth=0):
-    """Home-page 'Where to begin': tells a new reader there is no required first book."""
-    rows = []
-    for b in BOOKS:
-        if not is_published(b):
-            continue
-        genre = plain(re.sub(r'<span class="editor-note">.*?</span>', "", b["genre"]))
-        rows.append('        <li><a href="%scases/%s.html"><span class="begin-hook">%s</span>'
-                    '<span class="begin-meta">%s &middot; %s</span><span class="begin-genre">%s</span></a></li>'
-                    % (rel(depth), b["slug"], b["hook"], b["case_tag"], b["title"], genre))
-    return """    <section class="section wrap begin" id="begin">
-      <h2>Where to begin</h2>
-      <p class="begin-lede">There is no first book. Every case stands alone, and every case is connected to the rest. Open any of them cold &mdash; choose the promise that pulls at you.</p>
-      <ul class="begin-list">
-%s
-      </ul>
-    </section>
-""" % "\n".join(rows)
 
 
 def featured_html():
