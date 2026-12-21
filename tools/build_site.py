@@ -13,6 +13,7 @@ from datetime import datetime, timezone, timedelta
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTHOR = "Dzulfaraaghaini"
+ALTERNATE_NAMES = ["Dzul Faraaghaini"]   # the same pen name written with a space (confirmed by the author, 2026-12-21)
 
 # Absolute address of the live site, WITH a trailing slash. Canonical links, Open Graph
 # tags, share buttons and sitemap.xml are all built from this one value. It is the
@@ -21,7 +22,10 @@ AUTHOR = "Dzulfaraaghaini"
 SITE_URL = "https://killythirsk.github.io/Dzulfaraaghaini/"
 
 # Preview image for pages that have no picture of their own (home, lists, lore, about).
-DEFAULT_OG_IMAGE = "images/backgrounds/hero.jpg"
+LARGE_CARD_MIN_RATIO = 1.45     # width / height at which a page's share image gets the large X/Twitter card
+# Default link preview for every page that has no image of its own (home and the hub pages): a 1200x630 crop of the
+# hero art, made by tools/make_share_images.py, so these links get the large card instead of the small one.
+DEFAULT_OG_IMAGE = "images/share/site.jpg"
 DEFAULT_OG_ALT = "Dzulfaraaghaini — speculative fiction"
 
 # Recomputed every time this script runs, so the footer always reflects the
@@ -10636,6 +10640,7 @@ BIOGRAPHY_PARAGRAPHS = [
     "structures down.",
     "He is particularly interested in the relationship between history and memory: the gap between events "
     "as they occurred, and the stories later generations tell about them.",
+    "The name is also written Dzul Faraaghaini, with a space; both are the same author.",
 ]
 
 
@@ -10729,9 +10734,10 @@ def head_html(title, description, depth, path=None, image=None, image_alt=None, 
         img = image if image and os.path.isfile(os.path.join(OUT, image)) else DEFAULT_OG_IMAGE
         alt = image_alt if (image and img == image and image_alt) else DEFAULT_OG_ALT
         size = jpeg_size(img)
-        # The art here is portrait, so a large-image card would be cropped hard: only
-        # use it for images at least 1.5x wider than tall.
-        card = "summary_large_image" if size and size[0] >= 1.5 * size[1] else "summary"
+        # Most of the art here is portrait, so a large-image card would be cropped hard: only use it for
+        # images clearly wider than tall. The threshold is 1.45, not 1.5, because the 3:2 landscape record
+        # paintings are 1000x667 (1.499), which a strict 1.5 left on the small card.
+        card = "summary_large_image" if size and size[0] >= LARGE_CARD_MIN_RATIO * size[1] else "summary"
         url = abs_url(path)
         og_title = attr(title)
         og_desc = attr(description)
@@ -12104,7 +12110,7 @@ def _clean(html_text):
 
 
 def person_jsonld():
-    return {"@type": "Person", "@id": PERSON_ID, "name": AUTHOR, "url": SITE_URL,
+    return {"@type": "Person", "@id": PERSON_ID, "name": AUTHOR, "alternateName": ALTERNATE_NAMES, "url": SITE_URL,
             "description": "Pen name of an independent writer of speculative fiction.",
             "sameAs": [u for _l, _t, u in SOCIALS]}
 
@@ -12113,6 +12119,13 @@ def home_jsonld():
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": WEBSITE_ID, "name": AUTHOR, "url": SITE_URL, "inLanguage": "en",
          "publisher": {"@id": PERSON_ID}},
+        person_jsonld()]}
+
+
+def about_jsonld():
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "AboutPage", "@id": abs_url("about.html") + "#page", "url": abs_url("about.html"), "name": "About \u2014 " + AUTHOR,
+         "isPartOf": {"@id": WEBSITE_ID}, "mainEntity": {"@id": PERSON_ID}},
         person_jsonld()]}
 
 
@@ -12279,7 +12292,7 @@ write("archive.html", page("Archive \u2014 %s" % AUTHOR,
                          "A glossary of terms and systems from the setting.", 0, "archive.html", lore_body(), path="archive.html"))
 write("about.html", page("About \u2014 %s" % AUTHOR,
                           "%s %s" % (plain(BIOGRAPHY_PARAGRAPHS[0]), plain(BIOGRAPHY_PARAGRAPHS[1]).split(". ")[0] + "."),
-                          0, "about.html", about_body(), path="about.html"))
+                          0, "about.html", about_body(), path="about.html", jsonld=about_jsonld()))
 write("contact.html", page("Contact \u2014 %s" % AUTHOR,
                             "Where to find %s online: %s." % (AUTHOR, ", ".join(label for label, _t, _u in SOCIALS)),
                             0, "contact.html", contact_body(), path="contact.html"))

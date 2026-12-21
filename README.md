@@ -1022,3 +1022,16 @@ Changed:
 - Home page size: **42,974 -> 23,112 bytes**. `tools/build_site.py`, `css/style.css`, `index.html`, `AI-HANDOFF.md` and this file. Footer-stamp-only pages were not committed.
 
 Totals unchanged: 32 cases, 940 subjects, 314 records. The home page's 133 links resolve and it was opened in Chromium at 1280 px and 390 px. **Open for the author:** what is readable on the Royal Road profile (and whether to say "free"); which faces and records the home page features (a rule and one list, `HOME_SUBJECTS_PER_CASE` and `HOME_SCENES`, both editable).
+
+### [PENDING] Update — Metadata (PR-B): link previews and the second spelling of the name
+
+On branch `pr-b-metadata`, as a pull request, built on `main` after PR #61 (the home restructure). The author's message was "Do PR B", and "Sure do Dzul Faraaghaini" when asked whether that spelling should be tied to the site. Nothing changes on screen except one sentence on About.
+
+Changed:
+- **Landscape records share as a large card on X.** The 67 record pages whose painting is 3:2 were just under the 1.5 cut-off and got the small square card; the cut-off is now 1.45. Portrait paintings, covers and subject sheets keep the small card.
+- **A proper preview for the site's own pages.** Home, Cases, Subjects, Principals, Records, Timeline, Gazetteers, Contact, About and the Archive pages now share `images/share/site.jpg` (1200x630, cropped from the hero painting) instead of the tall hero image, so they get the large card too.
+- **"Dzul Faraaghaini"** is added as an alternate name of the author in the structured data (home, About and all 32 case pages), and About says in one line that it is the same author. About also gets its own structured data.
+- `tools/build_site.py`, `tools/make_share_images.py`, the new `images/share/site.jpg`, 122 changed pages in all (67 record pages, 32 case pages, and 23 hub, Archive and About pages), `AI-HANDOFF.md` (§2 and a §3 update) and this file. Footer-stamp-only pages were not committed.
+
+Totals unchanged: 32 cases, 940 subjects, 314 records. On all 1,320 pages the card type matches the image shape, every structured-data block parses (1,312 checked) and the 12,311 local links on the changed pages resolve. **Not tested:** how X, Facebook or WhatsApp actually render the previews (the build environment cannot reach them, and platforms cache old previews by page address until re-fetched). **Open for the author:** the About sentence is Claude's wording.
+
