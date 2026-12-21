@@ -765,8 +765,11 @@ body.lightbox-open { overflow: hidden; }
 }
 .wall span { display: block; margin-top: var(--space-3xs); }
 .wall a:hover span, .wall a:focus-visible span { text-decoration: underline; }
-.wall--scenes { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
-.wall--scenes img { aspect-ratio: auto; object-fit: initial; }
+.wall--scenes { grid-template-columns: repeat(4, 1fr); gap: var(--space-sm); } /* the home Records strip: two even rows of four, like the case grid above it */
+.wall--scenes img { aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+.wall--scenes span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 40rem) { .wall--scenes { grid-template-columns: repeat(2, 1fr); gap: var(--space-xs); } }
+.wall small { display: block; margin-top: 0.1rem; font: 0.62rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 
 .entry-thumb { display: block; flex-shrink: 0; }
 
@@ -953,19 +956,28 @@ body.lightbox-open { overflow: hidden; }
 .btn--ghost { margin-left: 0.4rem; border-color: #6b6552; color: #d8cfb6; }
 .btn--ghost:hover, .btn--ghost:focus-visible { border-color: var(--gold); }
 
-.begin { scroll-margin-top: 5rem; } /* keep the heading clear of the sticky header when jumped to */
-.begin-lede { max-width: 40rem; margin-top: var(--space-xs); font-size: 1.05rem; }
-.begin-list { list-style: none; margin: var(--space-sm) 0 0; padding: 0; border-top: 1px solid var(--rule); }
-.begin-list li { border-bottom: 1px solid var(--rule); }
-.begin-list a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; padding: 0.95rem 0; color: var(--ink); text-decoration: none; }
-.begin-hook { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.3; }
-.begin-meta, .begin-genre { font: 0.68rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
-.begin-meta { color: var(--accent); }
-.begin-list a:hover .begin-hook, .begin-list a:focus-visible .begin-hook { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.2em; }
-@media (min-width: 48rem) {
-  .begin-list a { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--space-md); align-items: baseline; }
-  .begin-hook { grid-row: 1 / span 2; }
-  .begin-meta, .begin-genre { grid-column: 2; }
+/* Home "Published Cases" (also the "where to begin" guide): cover, promise, genres, Read + Open case.
+   #published is the jump target of the hero's "Where to begin" button (and #begin, its older alias). */
+#published { scroll-margin-top: 5rem; } /* keep the heading clear of the sticky header when jumped to */
+#begin { display: block; height: 0; scroll-margin-top: 5rem; }
+.case-lede { max-width: 40rem; margin: calc(-1 * var(--space-xs)) 0 var(--space-md); font-size: 1.05rem; }
+.case-grid--home { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
+.case-card--home { display: flex; flex-direction: column; }
+.case-card--home .case-cover { display: block; }
+.case-card--home .case-body { display: flex; flex: 1; flex-direction: column; }
+.case-card--home .case-title { text-decoration: none; }
+.case-card--home .case-title:hover, .case-card--home .case-title:focus-visible { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.2em; }
+.case-card--home .case-hook { display: block; } /* the promise is the point of this card, so it also shows on phones */
+.case-grid--home + p { margin-top: var(--space-md); }
+.case-genre { display: block; margin-top: 0.45rem; font: 0.62rem/1.5 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: auto; padding-top: 0.8rem; font: 0.68rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.case-card--home .case-actions a { display: inline-block; color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.25em; }
+.case-card--home .case-actions .case-read { padding: 0.4rem 0.85rem; border: 1px solid var(--ink); text-decoration: none; }
+.case-card--home .case-actions .case-read:hover, .case-card--home .case-actions .case-read:focus-visible { background: var(--ink); color: var(--paper); }
+@media (max-width: 40rem) {
+  .case-grid--home { grid-template-columns: 1fr; gap: var(--space-sm); }
+  .case-card--home { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 0 var(--space-xs); align-items: start; }
+  .case-card--home .case-no { margin-top: 0; }
 }
 .standalone-note { margin: 0 0 var(--space-xs); font-size: 0.92rem; font-style: italic; color: var(--ink-soft); }
 

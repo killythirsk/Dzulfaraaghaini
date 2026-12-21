@@ -265,7 +265,7 @@ Merged: 2026-10-07, straight into master at the author's request (no staging cop
 ### [MERGED] Update — where to begin, record lines, share buttons, link previews
 
 Added:
-- Home page **Where to begin** block (`#begin`, the last section of the page, linked from the hero button): says there is no first book, each case stands alone and all are connected, then lists the seven published cases by their hook with case and genre. Published case pages carry a one-line "Stands alone" note; the Cases page says the same under its intro.
+- Home page **Where to begin** block (`#begin`, the last section of the page, linked from the hero button; merged into the home **Published Cases** section on 2026-12-21, see the end of this file): says there is no first book, each case stands alone and all are connected, then lists the seven published cases by their hook with case and genre. Published case pages carry a one-line "Stands alone" note; the Cases page says the same under its intro.
 - Every record (scene) now has a descriptive line, `Subject / Archive` (e.g. *Subject* The Principal Handmaid / *Archive* Case 4099), on the case page, the Records index and its own page. Subjects come from the characters the record's caption links to, or from an optional `"subjects": [slugs]` list on the scene; 36 of 119 records name no subject because their captions link to no one.
 - `records/<slug>.html` — 119 new pages, one per record, so a shared record link has its own preview. Each shows the image, the Subject/Archive line, previous/next record and a link to read the case.
 - One **Share** button on every case page, subject page and record (case page slider, Records index, record page). Uses the device share sheet where there is one, otherwise copies the link; hidden until `js/site.js` runs.
@@ -1009,3 +1009,16 @@ Changed:
 - **Home counter**: Records 302 -> **314**. Cases (32), Subjects (940) and Casualties (997,028) are unchanged. `tools/build_site.py`, 24 images in `images/scenes/`, `AI-HANDOFF.md` (a §3 update and edits to the §6 and §7 text) and this file. Footer-stamp-only pages were not committed.
 
 Totals: 32 cases, 940 subjects, 314 records; sitemap 1,308 -> 1,320 addresses. Every local link on the changed and new pages resolves (3,915 checked), there are no duplicate slugs, and a record page at two widths, the case page's Records carousel and a subject page were opened in Chromium. **Open questions for the author:** (a) Titles, order and captions are Claude's. (b) **Prompts 8 (the Keeper counting) and 9 (the carver's arch) have no painting**; send them to complete the 15. (c) The people were identified from the publication file's prompts and the manuscript, not from the character sheets, so a subject link could be wrong. (d) Where a painting departs from the manuscript (the vault shelf shows five ledgers where the text has six, the Reader sits on the stair, the sea shows more children than the text counts, and others) the caption says so; none was changed.
+
+### [PENDING] Update — Home page restructure (PR-A)
+
+On branch `pr-a-home-restructure`, as a pull request, built on `main` after PR #60 (the Case 4352 records). The author's message was "Do PR-A": the first of four steps of a plan Claude had brought after reading an outside review of the site. Only the home page changes.
+
+Changed:
+- **One cases section.** "Published Cases" and "Where to begin" are now a single section: each of the ten published cards shows the cover, case number, title, one-sentence promise, genres, a **Read** button (Google Books) and **Open case**, under the line "There is no first book...". It is generated from the same data, so a newly published case appears by itself. `#begin` still works.
+- **Hero.** A third button, **Read on Royal Road**, goes to the author's Royal Road profile (the only site-wide Royal Road address). "Where to begin" now jumps to the cases section.
+- **Subjects** on the home page shows 20 faces (the first two principals of each published case) with "View all 940 subjects →", instead of all 174 thumbnails.
+- **Records** on the home page: eight tiles in two even rows, each opening the record itself, with a caption, the case number and proper alt text; only published cases appear (Case 0188's tile was swapped for Case 2365's).
+- Home page size: **42,974 -> 23,112 bytes**. `tools/build_site.py`, `css/style.css`, `index.html`, `AI-HANDOFF.md` and this file. Footer-stamp-only pages were not committed.
+
+Totals unchanged: 32 cases, 940 subjects, 314 records. The home page's 133 links resolve and it was opened in Chromium at 1280 px and 390 px. **Open for the author:** what is readable on the Royal Road profile (and whether to say "free"); which faces and records the home page features (a rule and one list, `HOME_SUBJECTS_PER_CASE` and `HOME_SCENES`, both editable).
