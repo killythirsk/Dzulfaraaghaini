@@ -576,6 +576,16 @@ Everything visual is CSS custom properties at the top of `css/style.css`
   small fixed-size thumbnail in a list row (covers, character-list
   thumbnails). Larger displays keep each image's natural proportions.
 
+**Update (2026-12-25, Case 0987 added: *The Head She Asked For*; home Cases 32 -> 33, Subjects 940 -> 1001, Records 314 -> 329, Casualties 997,028 -> 998,625; branch `case-0987-the-head-she-asked-for`).** The author sent a Google Drive link to the PROMPTWEB folder with "insert the case into the repo". It held the manuscript (`Case_0987_The_Head_She_Asked_For_2026-12-22_1623PM_GMT+7.md`, **revision 8**), the publication-prep file (`The_Head_She_Asked_For_publication.MD`), the cover `0987cover.jpg`, a folder `char` with **64 character sheets** and a folder `record` with **15 painted scenes**. The manuscript, the publication file and the original images are **not committed** (the repo is public).
+- **The cover is a stand-in.** `0987cover.jpg` is 14.5 MB, over the Drive connector's 10 MB download limit. `images/covers/0987.jpg` (900x1350) is a 2:3 slice of record 01 (`the-bell-of-stannick`, the creature at dusk), with no lettering. **To replace it:** overwrite that file, run `python3 tools/make_share_images.py --force` or delete `images/share/cover-0987.jpg` first, then build.
+- **The `0987` entry** is last in `BOOKS`: `coming-soon`, `case_tag` "Case 0987", hook "Courtesy. Bell. Arithmetic. Willow. Lie." (the publication file's cover words), Yield Score 60 (Standard), Casualties 174 direct / 1,597 total, as printed in the manuscript. `pages`, `genre` and `synopsis_html` are `EDITOR_*` placeholders. Catalyst **The Dragon of the Eastern Marches** (a single Therizinosaurus; the manuscript states no class); Envoy **Observer 521**.
+- **61 new subjects, 15 records.** The dragon has two sheets: its dict carries the new `"extra_sheets"` key (subject pages stack the portraits). The Stannick bell's sheet is an object subject, `the-founders-house-bell`. `livia-0987` and `the-duke-of-ironhold-0987` carry the suffix because those names are in use. Bios follow the 4352 shape; every `<em>` phrase and pull-quote was checked against the manuscript by script.
+- **Aurelia and Wren are not new pages.** The manuscript's revision log ties them to Cases 4417 and 0442, so under the one-person-one-page rule they stay under 4417 with `ALSO_IN` rows for 0987, and their 4417 bios gain an "In Case 0987" section. New table **`ALSO_IN_SHEETS`** gives a shared subject a different portrait (and the `ALSO_IN` role line in place of the later epithets) on another case's page: `aurelia-0987`, `wren-0987`. This supersedes the 2026-11-04 note "Soren and Aurelia show only their one on-site case each" for Aurelia. **If the author means them as different people,** remove the two `ALSO_IN` and `ALSO_IN_SHEETS` rows and the two bio sections and file new slugs.
+- **`PRINCIPALS["0987"]`** (Claude's pick, 10): `aurelia`, `bram`, `prince-amaury`, `odo-fenn`, `gautier`, `the-dragon-of-the-eastern-marches`, `shen-yao`, `sabin`, `burr`, `observer-521`.
+- **Also:** one `RELATED_THEMES` row (0987 / 4417); one sentence each on the Cultivator, Catalyst and Threefold Crown pages. No lore entry for the Faith of the Hundred and Eight Seats. **No `TIMELINE` row**, so the case sits under "Not yet dated". No map or gazetteer; no `CONNECTED_CASES` row.
+- **Counts and files:** `sitemap.xml` 1,320 -> 1,397 addresses. 139 new pages and stubs, 160 new images. Footer-stamp-only pages were reverted, and the 15 map share images `make_share_images.py` writes were deleted. Self-check: clean build, 8,659 local links on the 152 new and changed pages with 0 broken, no duplicate search addresses; the case page, Aurelia, the dragon, the bell and one record opened in Chrome at 1280 and 390 px with no missing images or sideways scroll.
+- **Still open for the author:** (a) the cover; (b) Aurelia / Wren; (c) the principals; (d) page count, genre, synopsis, purchase link, map, Timeline placement; (e) record titles and captions are Claude's; (f) **two things to check in the material**: manuscript Chapter Nineteen opens "In the month of Eldren of the year four hundred" where Chapter Eighteen and Epilogue iii point to 395, and King Aubric's sheet has a panel of him killed at his desk, where the manuscript has him die of illness in 401. Neither was changed; the Aubric page says so.
+
 ## 4. Site map
 
 Nav (same on every page): **Home / Cases / Subjects / Principals / Records / Archive / About / Contact / Search.**
@@ -2456,6 +2466,12 @@ sit at the end of `BOOKS`, in the order the author listed them.
   &ldquo;Arithmetic. Regalia. Convergence. Warning. Still uncounted.&rdquo; Nothing else
   is known about it here, and the canon guide has no entry for Case 2114.
 
+### Book: *The Head She Asked For* (Case 0987)
+
+Status: **Coming soon** (no purchase link). Added on branch `case-0987-the-head-she-asked-for` from 64 sheets, 15 paintings, the manuscript (revision 8) and the publication file; none of the originals or texts is committed. Religions in the manuscript: the Faith of the Threefold Crown (lore page) and the Faith of the Hundred and Eight Seats (no lore entry).
+
+The premise, from the manuscript: a feathered browser strayed from a seeded colony is taken for a dragon, because every bell of the eastern marches happens to give the call of males of its line. Princess Aurelia of Solis, asked for in marriage before two hundred witnesses, asks Prince Amaury of Lisarre for its head; the hunt loses 377 of 610 men, mostly not to the animal. The cast is 63 subjects (61 filed here, plus Aurelia and Wren from Case 4417), 15 records. See the §3 update of 2026-12-25 for the judgment calls and open questions.
+
 ## 7. What's placeholder / incomplete right now
 
 - Genres and page counts are settled for Books 1–4: 102 / 99 / 96 / 109
@@ -2569,6 +2585,7 @@ sit at the end of `BOOKS`, in the order the author listed them.
   page; the principals are Claude's pick; all flagged in §3 and §6.
 - **Case 2112** (*The Reclaiming*) is coming-soon with a 68-subject cast, 15 records, a Catalyst card (the Bone of the Sky Serpent, linked to its subject page, **no class stated**), the Envoy Observer 574 and a Timeline row (year 50), but no map or gazetteer. `pages`, `genre` and `synopsis_html` are placeholders; the principals (9) and the title are open.
 - **Case 4352** (*The Ball Does Not Lie*) is coming-soon with a 39-subject cast (16 + 20 + 3), 13 records, a Catalyst card (the Honest Ball, Mundane Class), an Envoy card (Observer 318, the Salt Porter) and a Timeline row (year 200, proposed), but no map and no gazetteer. `pages`, `genre` and `synopsis_html` are placeholders; the principals (10) and the title are open.
+- **Case 0987** (*The Head She Asked For*) is coming-soon with 61 subjects (plus Aurelia and Wren from 4417), 15 records, a Catalyst and an Envoy card. **The cover is a stand-in slice of a painting.** `pages`, `genre` and `synopsis_html` are placeholders; no map, gazetteer or Timeline row.
 - **Case 4181** (*The Sable Skin*) is coming-soon with a 54-subject cast, 15 records and a gazetteer, but no catalyst
   or envoy record, page count, genre, synopsis or purchase link (§6). Higaide is the protagonist per the
   author; his page is `higaide` in Case 2231, linked from here and back (§6). Observer 614 and the

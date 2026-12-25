@@ -114,6 +114,7 @@ PRINCIPALS = {
     "0813": ["baskara", "girindra", "kirana", "wirandaka", "dyah-wisesa", "the-ember-fang", "observer-731"],
     "2112": ["kutamok", "chuen", "ah-ben", "balam", "tzunun", "ix-kab", "ixtal", "the-bone-of-the-sky-serpent", "observer-574"],
     "4352": ["the-honest-ball", "ix-mucuy", "yuk-chan", "balam-tun", "kan-kuy", "chuen-4352", "chak-ek", "lakam-tok", "yax-pasah", "observer-318"],
+    "0987": ["aurelia", "bram", "prince-amaury", "odo-fenn", "gautier", "the-dragon-of-the-eastern-marches", "shen-yao", "sabin", "burr", "observer-521"],
 }
 
 # Hand-written "Related Cases" links, on top of the automatic ones (same catalyst
@@ -131,6 +132,7 @@ RELATED_THEMES = [
     ("4181", "2231", "Same stranger: Tomobe no Higaide, who came out of the Stone of Case 2231, is carried into Case 4181 as its protagonist"),
     ("0277", "0202", "Same hermit: Vara appears in both cases"),
     ("0202", "4181", "Same stranger: Tomobe no Higaide, who came out of the Stone of Case 2231, appears in both cases"),
+    ("0987", "4417", "Same kingdom, years apart: Aurelia and Wren appear in both cases"),
 ]
 
 # Subjects who appear in more than one case. A subject still has ONE page and ONE portrait, filed
@@ -146,6 +148,8 @@ RELATED_THEMES = [
 # In the table today: `higaide` (home 2231, also 0202 and 4181) and `vara` (home 0277, also 0202; the
 # author confirmed on 2026-11-04 that the Vara of Case 0202 and the Vara of Case 0277 are one man, so the
 # two pages were folded into one and the old slug `vara-0277` retired, see RETIRED_SUBJECTS near the end).
+# Also `aurelia` and `wren` (home 4417, also 0987: the manuscript of Case 0987 names Case 4417 as following
+# Aurelia and Wren later in their lives; their 0987 sheets are in ALSO_IN_SHEETS).
 # A subject whose portrait file is not named after its slug carries an optional "image_stem" in its
 # "characters" dict (vara: "vara-0277", so images/characters/vara-0277.jpg / -thumb.jpg stay as they are);
 # every portrait path is built through img_stem(c).
@@ -169,6 +173,29 @@ ALSO_IN = {
              "its marks, and agrees."),
         ],
     },
+    "aurelia": {
+        "home_label": "Queen of Solis",
+        "cases": [
+            ("0987", "Princess of Solis, years before her crown",
+             "Holder of the great seal at twenty-two. A prince asks to marry her before two hundred witnesses, "
+             "and she asks him for the head of the creature in the eastern marches."),
+        ],
+    },
+    "wren": {
+        "home_label": "Chancellor of Solis",
+        "cases": [
+            ("0987", "Secretary of the Chancery, years before the Concord",
+             "Drafts for the crown and does the work of the empty Chancellor\u2019s chair; writes down her terms "
+             "to the Prince without adding a clause of his own."),
+        ],
+    },
+}
+
+# The sheet a shared subject (ALSO_IN) has in one of its other cases. The subject keeps one page; on that
+# case's page its roster row and card show this portrait instead. {slug: {case slug: image stem}}.
+ALSO_IN_SHEETS = {
+    "aurelia": {"0987": "aurelia-0987"},
+    "wren": {"0987": "wren-0987"},
 }
 
 # The Principals page (principals.html): the author's recurring main characters, one card per figure,
@@ -1088,7 +1115,10 @@ BOOKS = [
                 "slug": "wren", "name": "Wren",
                 "epithets": "Chancellor of Solis &middot; served three monarchs &middot; age unknown",
                 "teaser": "Writes the laws, edits the letters, and decides \u2014 quietly \u2014 who doesn't survive the reckoning.",
-                "bio_html": """<p>Chancellor of Solis through three monarchs' reigns, calm even while committing murder. He keeps a private ledger of names, debts, and verdicts no one else is permitted to read, and when <a href="../subjects/corvin.html">Baron Corvin</a>'s scheming is finally laid bare, Wren answers it with a cup of custom poisoned wine rather than a public trial. He ends the war as Head of the Regency Council, ruling both crowns for eleven years afterward \u2014 and privately, in letters he can't quite bring himself to burn, wondering whether the heels were ever really about vanity at all.</p>""",
+                "bio_html": """<p>Chancellor of Solis through three monarchs' reigns, calm even while committing murder. He keeps a private ledger of names, debts, and verdicts no one else is permitted to read, and when <a href="../subjects/corvin.html">Baron Corvin</a>'s scheming is finally laid bare, Wren answers it with a cup of custom poisoned wine rather than a public trial. He ends the war as Head of the Regency Council, ruling both crowns for eleven years afterward \u2014 and privately, in letters he can't quite bring himself to burn, wondering whether the heels were ever really about vanity at all.</p>
+          <h3>In Case 0987: The Head She Asked For</h3>
+          <p>Case 0987 finds him as Secretary of the Chancery, twelve years a drafter for the crown of Solis and doing the work of a Chancellor&rsquo;s chair that has stood empty since winter: <em>a thin, pale, precise man whose gift was for the sentence rather than the sum</em>. To answer the alarm in the eastern marches he proposes a proclamation, a bounty, a company of archers and a blessing from the Order. When <a href="../subjects/aurelia.html">Aurelia</a> names her terms to <a href="../subjects/prince-amaury.html">Prince Amaury</a>, he writes them into the court book without a clause of his own.</p>
+          <p>The sheet from that case makes him forty, with flat dark brown receding hair, grey eyes, sand on his fingers and a black gown with a plain chain. The age is the sheet&rsquo;s own.</p>""",
                 "quote": "Power is not seized with a sword, but written in ink no one dares to read.",
             },
             {
@@ -1166,7 +1196,11 @@ BOOKS = [
                 "epithets": "Queen of Solis &middot; reigning eleven years",
                 "teaser": "Four borrowed inches of height end a duke's life and her own reign in the same afternoon.",
                 "bio_html": """<p>Queen of Solis, and the first person <a href="../subjects/the-chrome-heels.html">the chrome heels</a> are ever placed on. They add four unmistakable inches, catch and distort every reflection near them, and hide a needle-sharp spike beneath each sole \u2014 and over the following months they turn, for her, from a private vanity into something closer to a need. She wears them into <a href="../subjects/the-great-concord.html">the Great Concord</a> and refuses <a href="../subjects/beatrice.html">Beatrice</a>'s later ultimatum outright; by the time she kills <a href="../subjects/aldous.html">Duke Aldous</a> with one of them in the Great Hall, the war they started has already outgrown her ability to end it. She's deposed shortly after, and lives out what's left of her reign &ldquo;retired&rdquo; under guard.</p>
-          <p>Others touch the story of the heels at its edges. Three mornings before the Concord <a href="../subjects/the-kitchen-girl.html">a kitchen girl</a> finds a box at the base of the eastern gate and reports it untouched; <a href="../subjects/nella.html">Nella</a>, a servant girl dismissed for knocking a heel from its stand, comes back before dawn and brings an iron poker down on it without leaving a mark; <a href="../subjects/aldric.html">Aldric</a>, her physician, suggests a plainer boot for the tower stairs and is told to keep to what he has been asked; <a href="../subjects/the-envoy-4417.html">an envoy</a> from a distant prince proposes a marriage and watches her face for hope; <a href="../subjects/the-third-rider.html">a rider</a> she sends north by a route no one at the table has spoken aloud reaches <a href="../subjects/vell.html">Lord Vell</a>&rsquo;s hall and puts the question that moves the cavalry; and after her fall <a href="../subjects/the-jailer.html">her jailer</a> leaves the heels on her because he does not know what else to do with them. In time the crown goes to <a href="../subjects/the-crowned-cousin.html">a distant cousin of her own line</a>.</p>""",
+          <p>Others touch the story of the heels at its edges. Three mornings before the Concord <a href="../subjects/the-kitchen-girl.html">a kitchen girl</a> finds a box at the base of the eastern gate and reports it untouched; <a href="../subjects/nella.html">Nella</a>, a servant girl dismissed for knocking a heel from its stand, comes back before dawn and brings an iron poker down on it without leaving a mark; <a href="../subjects/aldric.html">Aldric</a>, her physician, suggests a plainer boot for the tower stairs and is told to keep to what he has been asked; <a href="../subjects/the-envoy-4417.html">an envoy</a> from a distant prince proposes a marriage and watches her face for hope; <a href="../subjects/the-third-rider.html">a rider</a> she sends north by a route no one at the table has spoken aloud reaches <a href="../subjects/vell.html">Lord Vell</a>&rsquo;s hall and puts the question that moves the cavalry; and after her fall <a href="../subjects/the-jailer.html">her jailer</a> leaves the heels on her because he does not know what else to do with them. In time the crown goes to <a href="../subjects/the-crowned-cousin.html">a distant cousin of her own line</a>.</p>
+          <h3>In Case 0987: The Head She Asked For</h3>
+          <p>Case 0987 finds her years earlier: Princess of Solis at twenty-two, holder of the great seal and governing through her father&rsquo;s illness. <a href="../subjects/prince-amaury.html">Prince Amaury</a> of Lisarre kneels before two hundred witnesses, and she asks him for the head of <a href="../subjects/the-dragon-of-the-eastern-marches.html">the creature</a> in the eastern marches.</p>
+          <p>When <a href="../subjects/odo-fenn.html">Odo Fenn</a> shows that the bells are calling it, she silences every bell in the marches without giving her reason. The army comes home with 233 of its 610, and the Prince in a cask. The release of the dragon-geld that she writes in six lines, in her own hand, comes a winter too late for those who needed it. Her father dies in the spring of the four hundred and first year, and she is crowned that season: not a popular queen, <em>an exact one</em>.</p>
+          <p>The sheet from that case draws her at twenty-two, silver-fair hair braided and coiled, dark eyes, a slate-blue gown and a ring she turns while counting. The line it gives her about a sum that must balance is the sheet&rsquo;s own.</p>""",
                 "quote": "Height is earned. Power is worn.",
             },
             {
@@ -10003,6 +10037,656 @@ BOOKS = [
             },
         ],
     },
+    {
+        "slug": "0987", "title": "The Head She Asked For",
+        "status": ["coming-soon"],
+        "cover_file": "0987.jpg",
+        "hook": "Courtesy. Bell. Arithmetic. Willow. Lie.",
+        "case_tag": "Case 0987",
+        "catalyst": {
+            "name": "The Dragon of the Eastern Marches",
+            "meta": "A single Therizinosaurus, taken for a dragon",
+            "page": "subjects/the-dragon-of-the-eastern-marches.html",
+            "img": "characters/the-dragon-of-the-eastern-marches-thumb.jpg",
+            "html": "<p>One male, not yet full grown, strayed from a seeded colony three valleys deep in the country the marchfolk call the Green. It browses willow, hunts nothing, and answers a call that every bell of the marches happens to give. The kingdom that rings its bells against it is calling it in.</p>"
+        },
+        "envoy": {
+            "name": "Observer 521",
+            "meta": "A herder on the eastern fringe of the Green",
+            "page": "subjects/observer-521.html",
+            "img": "characters/observer-521-thumb.jpg",
+            "html": "<p><em>Posted as a herder to the eastern fringe</em> of the Green, she counts the colony, files three field notes and a closing Archival Log, corrects no misreading, and twice records something she notes she is not supposed to have remarked upon.</p>"
+        },
+        "pages": EDITOR_PAGES,
+        "genre": EDITOR_GENRE,
+        # Scores of record, copied as printed from the manuscript header and closing Archival Log
+        # (Case 0987, revision 8, 2026-12-22). Never computed here.
+        "yield_score": {"score": 60, "band": "Standard"},
+        "casualties": {"direct": 174, "total": 1597},
+        "synopsis_html": EDITOR_SYNOPSIS,
+        "characters": [
+            {
+                "slug": "the-dragon-of-the-eastern-marches", "name": "The Dragon of the Eastern Marches",
+                "epithets": "Catalyst of Case 0987 &middot; a single Therizinosaurus, taken for a dragon &middot; a subadult male, the eighth hatched of the third clutch of the fifty-fifth year &middot; strayed from a valley beyond the second ridge",
+                "teaser": "Comes because something called, breaks what rings, eats what grows, and dies a day&rsquo;s feeding from its own kind.",
+                "extra_sheets": [("the-dragon-of-the-eastern-marches-2", "A second sheet: claws, leaf teeth and banding")],
+                "bio_html": """<p>The Catalyst of Case 0987. It is taller than the bell-tower of Stannick, with a very small head on a long neck, a great round body under <em>a shag of drooping quills the color of last year&rsquo;s thatch</em>, two legs as thick as gate-posts, and on each forelimb three claws, curved and ash-dark, each longer than a man&rsquo;s arm. <a href="../subjects/observer-521.html">Observer 521</a> counts it among a colony of fifty-five adults in three valleys of the Green, a lineage extinct elsewhere and synthesized from recovered sequence, its plumage banded so that a rigorous enough subject might one day infer that it had been made. It left the western valley in the rains, following a flood that brought down the willow there, and lost the line of its own return.</p>
+          <p>It comes to <a href="../subjects/the-founders-house-bell.html">the bell</a> of Stannick because the bell&rsquo;s doubled note falls within the contact call of males of its line: <em>something had called, and it was answering</em>. It searches with its feet for the caller it cannot find, the village&rsquo;s own hearths set the thatch alight, and thirty people die. Thorley and Gaunt Hythe follow. <a href="../subjects/odo-fenn.html">Odo Fenn</a> hangs a cracked bell in an open meadow and watches it walk past a sack of barley to settle beside a bundle of willow. <em>It breaks what rings</em>, he reports. <em>It eats what grows.</em></p>
+          <p>The hunt that follows it loses men to the river, the powder, fever and want, and only thirteen to the animal, all but the <a href="../subjects/prince-amaury.html">Prince</a> and three spearmen caught with him having gone at it first. At the fork of the river in Iverin it recovers its way and walks east for twenty-three days. It is a day&rsquo;s ordinary feeding from the second ridge when a bell sounds behind it, and it turns round. Deafened by <a href="../subjects/shen-yao.html">Shen Yao</a>&rsquo;s charge, it hooks down a young willow, and <a href="../subjects/bram.html">Bram</a> puts his spear into its side while it looks at him <em>with one round amber eye, still chewing</em>. What becomes of its skull is <a href="../subjects/king-hugues.html">King Hugues</a>&rsquo;s business.</p>
+          <p>The two sheets add a length of about seven metres, which the manuscript does not give, thatch-coloured quills with dark bands, an amber eye and, on the second, three curved claws, leaf-shaped teeth and bands counted five, eight and thirteen. Their moods (Calm, Alert, Roaring, Aggressive, Wounded, Wearied) are the sheets&rsquo; own.</p>""",
+                "quote": "It breaks what rings",
+            },
+            {
+                "slug": "the-founders-house-bell", "name": "The Bell",
+                "epithets": "Second key element of Case 0987 &middot; bells from one founder&rsquo;s house on the coast &middot; every one of them speaks twice",
+                "teaser": "Hung to save lives, it calls the very thing it warns against, and one of its family goes east as a token of love.",
+                "bio_html": """<p>The bells of one founder&rsquo;s house on the coast, hung in the villages of the eastern marches. The Stannick bell was paid for by <a href="../subjects/the-grandfather-of-hobb-ruel.html">the grandfather of Hobb Ruel</a> in the year the village was granted its market, and <a href="../subjects/the-bellfounder-from-the-coast.html">the founder</a> gave it a high, carrying note with a long double tail, so that <em>the second voice of each stroke arrived a heartbeat behind the first</em>. <a href="../subjects/observer-521.html">Observer 521</a> records that every bell of these marches gives a doubled partial that lies, by chance, within the contact call of males of the strayed animal&rsquo;s line.</p>
+          <p><a href="../subjects/the-high-cleric.html">The High Cleric</a> orders them rung at dawn and at dusk against the evil. Thorley and Gaunt Hythe ring faithfully and are flattened. The cracked bell of Withy Cross, carried into an open meadow by <a href="../subjects/odo-fenn.html">Odo Fenn</a>, proves what is calling the creature, and <a href="../subjects/aurelia.html">Aurelia</a> silences every bell in the marches without giving her reason. Months later she sends <a href="../subjects/prince-amaury.html">Amaury</a> the bell of the north chapel, small enough for eight porters to carry on poles, with written orders to strike it only by daylight, on open ground, with every man under arms. He hangs it from a tree at dusk and rings it himself.</p>
+          <p>The sheet draws a cast bronze bell with an iron clapper and rope, brown-gold with green in its creases, gives its traits as those of the north chapel bell, and adds panels at rest, in motion, after the second fall and from below. Its scene of a hooded figure under a tower, captioned as the bell calling the creature to Stannick, is the sheet&rsquo;s own.</p>""",
+                "quote": "the second voice of each stroke arrived a heartbeat behind the first",
+            },
+            {
+                "slug": "hobb-ruel", "name": "Hobb Ruel",
+                "epithets": "Bell-Warden of Stannick &middot; thirty-four years on the rope",
+                "teaser": "Does what thirty-four years have trained him to do, and calls the danger to his own tower.",
+                "bio_html": """<p>The Bell-Warden of Stannick, who has rung <a href="../subjects/the-founders-house-bell.html">the bell</a> through two fevers, one flood, the burning of a tithe-barn and a false alarm about wolves, and who holds one private article of doctrine: that <em>a bell rung in time was the difference between a village and a graveyard</em>. He oils the pin on the first of every month and has been heard to apologize to the bell.</p>
+          <p>On the fourth evening of Carren he hears a long grinding call from the reed-beds, leaves his turnip soup and climbs the tower. He rings three and three and three, and on the second three sees <a href="../subjects/the-dragon-of-the-eastern-marches.html">the thing</a> come out of the willows. The closer it comes the harder he rings, and with every answering voice it lengthens its stride. It draws down the iron frame as it would a high bough, and he comes with it. His neighbours find him next morning still holding the rope and bury him with the middle length in his grip.</p>
+          <p>The manuscript gives no age. The sheet makes him fifty-eight and adds a spare, stooped, strong-shouldered build, grizzled hair, brown eyes, a short grey beard, rope-hardened hands and a brown cloak. Its line about ringing the alarm that calls the creature is the sheet&rsquo;s own summary.</p>""",
+                "quote": "a bell rung in time was the difference between a village and a graveyard",
+            },
+            {
+                "slug": "the-grandfather-of-hobb-ruel", "name": "Grandfather of Hobb Ruel",
+                "epithets": "Villager of Stannick &middot; paid for the bell in the year of the market",
+                "teaser": "Buys his village an alarm, two generations before it answers back.",
+                "bio_html": """<p>The grandfather of <a href="../subjects/hobb-ruel.html">Hobb Ruel</a>. He paid <a href="../subjects/the-bellfounder-from-the-coast.html">a founder from the coast</a> to cast <a href="../subjects/the-founders-house-bell.html">the bell</a> of Stannick <em>in the year the village was granted its market</em>. That is all the manuscript says of him.</p>
+          <p>The sheet gives him white hair and stubble, blue eyes, a brown coat and a purse of market coin, and shows him paying for the bell. The appearance is the sheet&rsquo;s own.</p>""",
+                "quote": "in the year the village was granted its market",
+            },
+            {
+                "slug": "the-bellfounder-from-the-coast", "name": "The Bellfounder from the Coast",
+                "epithets": "Founder of the bells that speak twice &middot; long dead by the story",
+                "teaser": "Does his work well, which is the whole of the trouble.",
+                "bio_html": """<p>The coast founder who cast <a href="../subjects/the-founders-house-bell.html">the Stannick bell</a> for <a href="../subjects/the-grandfather-of-hobb-ruel.html">Hobb Ruel&rsquo;s grandfather</a>. <em>The founder had made it well.</em> His house&rsquo;s bells hang at Stannick, Thorley and Gaunt Hythe, and the chapel records say the same house made the bell of the north chapel in Solis.</p>
+          <p>The sheet draws a thick-armed man of forty at the casting, with a broad scorched brow, a red-brown cropped head, a singed beard and old burns. All of that, and the line it gives him about pouring a voice that will outlast him, is the sheet&rsquo;s own.</p>""",
+                "quote": "The founder had made it well.",
+            },
+            {
+                "slug": "the-coopers-child", "name": "The Cooper&rsquo;s Child",
+                "epithets": "Child of Stannick &middot; in the cooper&rsquo;s doorway",
+                "teaser": "Stands open-mouthed with bread in her fist while the thing walks past her to the tower.",
+                "bio_html": """<p>When <a href="../subjects/the-dragon-of-the-eastern-marches.html">the creature</a> comes out of the willows it does not look at the people in the lane, or at the pigs, or at the child who stands open-mouthed in the doorway of <a href="../subjects/the-cooper-of-stannick.html">the cooper</a>&rsquo;s house <em>with a heel of bread in her fist</em>. It looks at the tower.</p>
+          <p>The manuscript says no more of her. The sheet makes her six, small and thin, straw-haired and blue-eyed in a flax shift; those details are the sheet&rsquo;s own.</p>""",
+                "quote": "with a heel of bread in her fist",
+            },
+            {
+                "slug": "the-cooper-of-stannick", "name": "The Cooper of Stannick",
+                "epithets": "Cooper &middot; owner of two hogs the dragon did not eat",
+                "teaser": "Loses a house twice walked through, and keeps the two hogs that set a quartermaster thinking.",
+                "bio_html": """<p><a href="../subjects/the-dragon-of-the-eastern-marches.html">The creature</a>, hunting for the voice under its feet, walks twice through the cooper&rsquo;s house. It leaves his <em>two fat hogs standing in their pen, untouched</em>, squealing, with the roof fallen all about them, and it is those hogs, a line in <a href="../subjects/odo-fenn.html">Odo Fenn</a>&rsquo;s ledger, that will not let the quartermaster alone.</p>
+          <p>The manuscript does not say what became of the cooper. The sheet draws a barrel-chested man of thirty-eight with a flat nose, thinning black hair, a leather apron and a drawknife, and calls the appearance invented.</p>""",
+                "quote": "two fat hogs standing in their pen, untouched",
+            },
+            {
+                "slug": "the-millers-widow", "name": "The Miller&rsquo;s Widow",
+                "epithets": "Widow of Stannick &middot; saw it leave",
+                "teaser": "Watches the dragon eat willow leaves for the better part of an hour, and is told she has had a shock.",
+                "bio_html": """<p>One woman of Stannick sees the creature leave. Unharmed, with nothing left to lose but her mill, she watches from the far bank of the pond as <a href="../subjects/the-dragon-of-the-eastern-marches.html">it</a> ambles back among the willows and stands for the better part of an hour feeding the young leaves delicately into its mouth. <em>She did not mention this to anyone for eleven days.</em> When she does, to <a href="../subjects/the-tinker.html">a travelling tinker</a>, she is told that she has had a great shock, and agrees.</p>
+          <p>The sheet gives her forty-four years, a solid build, black hair streaked white, a dun gown and shawl marked with flour and ash. The appearance is the sheet&rsquo;s own.</p>""",
+                "quote": "She did not mention this to anyone for eleven days.",
+            },
+            {
+                "slug": "the-tinker", "name": "The Tinker",
+                "epithets": "Travelling tinker &middot; the first to hear the truth about the dragon",
+                "teaser": "Hears the one accurate account of the night, and explains it away.",
+                "bio_html": """<p>A travelling tinker, the first person <a href="../subjects/the-millers-widow.html">the miller&rsquo;s widow</a> tells what she saw from the far bank of the pond. She is told <em>that she had had a great shock</em>, and agrees that she had.</p>
+          <p>The sheet gives him fifty-three years, frizzed grey hair, brown eyes, a patched coat of many colours and a clattering pack of pans, with panels after the shock, mending and on the road. The line it quotes him as saying is not in the manuscript.</p>""",
+                "quote": "that she had had a great shock",
+            },
+            {
+                "slug": "bram", "name": "Bram",
+                "epithets": "Farmer of Withy Cross &middot; spear of the marches levy &middot; keeper, against his will, of one goat",
+                "teaser": "Counts his children&rsquo;s feet, kills the one creature he knows to be harmless, and says only that he was close by.",
+                "bio_html": """<p>A farmer of Withy Cross who holds two furlongs of bean ground, a strip of barley and a nanny-goat of indiscriminate appetite, and who each night lifts the hem of the blanket and counts his children&rsquo;s feet. When the news of Stannick comes he works out that there is barley enough, if nothing goes wrong, by about nine days. He thinks of the cracked bell by the ford, and does not offer it.</p>
+          <p>On the fourteenth of Deyren <a href="../subjects/sabin.html">a tracker</a>&rsquo;s fire turns on the wind and takes the village. Bram goes back into the smoke for <a href="../subjects/burr.html">Burr</a> because <a href="../subjects/col.html">the boy</a> is screaming for her. <a href="../subjects/prince-amaury.html">The Prince</a> weeps over what the monster has done and presses a gold coin into his palm, and the coin is in Bram&rsquo;s hand before <a href="../subjects/hild.html">Hild</a> can say what she saw. With no barley and no roof, and a new tax on every man who stays behind, he signs the levy with a short stroke and a crossbar and marches for a measure of barley a week.</p>
+          <p>In the Green he finds <a href="../subjects/the-dragon-of-the-eastern-marches.html">the dragon</a> across a brown pool, eating exactly as his goat eats, and knows that it has never hunted anything. He tries to say so to <a href="../subjects/the-corporal-of-the-coast.html">his corporal</a>, and stops. At first light on the seventh of Jorren he is the nearest man to it in the yellow smoke. <em>I am sorry</em>, he says, to nobody who can hear him, and drives the spear in. He picks up a small leaf-shaped tooth. When <a href="../subjects/sir-renaud.html">Sir Renaud</a> sets the Prince&rsquo;s sword in the wound and tells him he will have seen His Highness strike first, he weighs a knight&rsquo;s word against his family and says that he has.</p>
+          <p>Five summers on, <a href="../subjects/wenna.html">his daughter</a> asks whether he truly saw the Prince strike it. <em>I was close by</em>, says Bram.</p>
+          <p>The manuscript gives no age. The sheet makes him thirty-two, lean, with corded arms, a short brown beard, grey-brown eyes and blistered palms, and shows him counting feet.</p>""",
+                "quote": "I was close by",
+            },
+            {
+                "slug": "hild", "name": "Hild",
+                "epithets": "Bram&rsquo;s wife &middot; from a fishing family on the far side of the marches",
+                "teaser": "Sees the fire lit in five places, hears the story of the knight, and says nothing at all.",
+                "bio_html": """<p><a href="../subjects/bram.html">Bram</a>&rsquo;s wife, quick-handed, short-tempered, with a sense of proportion so severe that the neighbours consult her before quarrels and avoid her after them. She asks the question that matters, without looking up from her mending: what, if a thing that size wanted them, would they do to stop it?</p>
+          <p>From her doorway she sees smoke rise in five places in a tidy line, and she has lived long enough to know that lightning does not count to five. By the time <a href="../subjects/prince-amaury.html">the Prince</a> has wept and paid she says nothing, because the coin is in her husband&rsquo;s hand, and <a href="../subjects/sabin.html">Sabin</a> rides over to explain the difference between hunter&rsquo;s fire and dragon-fire. When Bram signs the levy she gives him the one thing she will say: <em>Come back with the barley, or come back without it</em>, but the one thing he will not do is stay out there. Years later she watches him from the doorway, having heard the story he told the night he came home.</p>
+          <p>The sheet gives her thirty years, a small quick frame, a level face, dark blond hair under a kerchief and blue-grey eyes, and shows her keeping the household&rsquo;s sums by candlelight.</p>""",
+                "quote": "Come back with the barley, or come back without it",
+            },
+            {
+                "slug": "wenna", "name": "Wenna",
+                "epithets": "Bram&rsquo;s daughter &middot; eight when the story begins, thirteen in the fifth summer",
+                "teaser": "Wears a small leaf-shaped tooth on a yarn and sings a ballad that has no willow in it.",
+                "bio_html": """<p><a href="../subjects/bram.html">Bram</a> and <a href="../subjects/hild.html">Hild</a>&rsquo;s daughter, who has inherited her mother&rsquo;s sense of proportion without the temper. She sleeps in a cousin&rsquo;s byre after the fire. When <a href="../subjects/odo-fenn.html">Odo Fenn</a> comes asking, she is grinding meal in the new yard with a small pale thing hung at her throat on a twist of her mother&rsquo;s yarn; he takes it away for a time, and gives it back into her own hand.</p>
+          <p>In the fifth summer after the hunt she is thirteen, <em>had lately acquired a voice</em>, and sorts beans on the step singing the whole ballad, got from a pedlar who sells it with ribbons. It occurs to her, as it does perhaps twice a year, that her own father was there.</p>
+          <p>The sheet adds a slight, straight-backed build, a grave open face, freckles, a brown braid, grey eyes and a shawl.</p>""",
+                "quote": "had lately acquired a voice",
+            },
+            {
+                "slug": "col", "name": "Col",
+                "epithets": "Bram&rsquo;s son &middot; five &middot; the goat&rsquo;s favourite",
+                "teaser": "Screams for the goat while the thatch burns, and his father goes back for her.",
+                "bio_html": """<p><a href="../subjects/bram.html">Bram</a> and <a href="../subjects/hild.html">Hild</a>&rsquo;s son, who has inherited neither her proportion nor her temper and is <em>universally preferred by the goat</em>: <a href="../subjects/burr.html">Burr</a> follows him into the house, onto the pallet and once halfway up the ladder to the loft. He is the reason his father goes back into the smoke at Withy Cross.</p>
+          <p>The sheet gives him tousled light brown hair, grey-blue eyes, bare feet and a smock, and shows him calling for the goat.</p>""",
+                "quote": "universally preferred by the goat",
+            },
+            {
+                "slug": "burr", "name": "Burr",
+                "epithets": "Nanny-goat of Withy Cross &middot; one torn ear &middot; the goat not issued",
+                "teaser": "Eats her master&rsquo;s hat, then her own tether, and at last the leaves from the dead dragon&rsquo;s mouth.",
+                "bio_html": """<p>A nanny-goat of extraordinary and indiscriminate appetite, named as a kid for the way she clings to whatever she cannot eat. She eats <a href="../subjects/bram.html">Bram</a>&rsquo;s hat while he is counting barley, comes out of the burning house across his shoulders with a new torn ear, survives two stones thrown wide and a post she chews free of, and marches into the Green level with his knee. <a href="../subjects/odo-fenn.html">The quartermaster</a> writes her into the muster: <em>Also one goat, not issued</em>.</p>
+          <p>It is watching her eat, with the dragon eating the same way across the water, that tells Bram what the dragon is. She is milked at the far end of the camp when the last bell rings, coughs beside the dead animal, takes the green spray from its mouth and eats it, and comes home. In the fifth summer, old and nearly blind, she still finds the end of the yarn at <a href="../subjects/wenna.html">Wenna</a>&rsquo;s throat and begins to chew.</p>
+          <p>The sheet draws her at six years, small and hard-bellied, brown-grey with yellow eyes, the torn ear and a twist of rope.</p>""",
+                "quote": "Also one goat, not issued",
+            },
+            {
+                "slug": "the-salt-carter", "name": "The Salt-Carter",
+                "epithets": "Carter of the low road &middot; brings the news to Withy Cross",
+                "teaser": "Tells of claws like scythes and a voice like the end of the world, and has not thought to look at the grain.",
+                "bio_html": """<p>He passes the ruin of Stannick on the low road and tells it at Withy Cross on the sixth of Carren, <em>with more weight on his own nearness than on the dead</em>: claws like scythes, a tower torn down, fire breathed on the roofs, a bell stamped flat. <a href="../subjects/bram.html">Bram</a> asks whether the thing ate the grain stores, and he has to confess that he did not look.</p>
+          <p>The sheet gives him forty-eight years, a round back, salt-grey hair, blue eyes, a heavy moustache, a sack cloak and a cart. The walled town behind him is the sheet&rsquo;s own.</p>""",
+                "quote": "with more weight on his own nearness than on the dead",
+            },
+            {
+                "slug": "the-headman-of-withy-cross", "name": "The Headman of Withy Cross",
+                "epithets": "Keeper of the cracked bell by the ford &middot; died in the following Lorren",
+                "teaser": "Is remembered as a coward for the one thing he did right.",
+                "bio_html": """<p>He rings the small cracked bell by the ford for fire, for flood and for the tax-reeve. On the day Withy Cross burns he has heard what became of <a href="../subjects/hobb-ruel.html">Hobb Ruel</a> and will not go near it, so it is perhaps the only bell in the marches that day not rung on <a href="../subjects/the-high-cleric.html">the High Cleric</a>&rsquo;s order. The village calls it cowardice. He dies of an unrelated sickness and never learns that <em>it was the one thing he did right</em>. By nightfall of the fire he is also among those who saw the dragon breathe upon them.</p>
+          <p>The sheet gives him fifty-two years, a paunch, a high colour, a drooping moustache, a blue-grey cloak and a staff he fidgets with.</p>""",
+                "quote": "it was the one thing he did right",
+            },
+            {
+                "slug": "the-herald-at-ansty-ford", "name": "The Herald of the Crown",
+                "epithets": "Cries the levy at Ansty Ford &middot; wishes to be home before dark",
+                "teaser": "Reads the barley loudly and the dragon-geld in a smaller voice.",
+                "bio_html": """<p>Sent out from Solis with a drum and a sealed commission, he cries the levy on the sixteenth of Deyren: a measure of barley for every week of service and a full sack on the day the beast is taken. Then, from lower on the parchment, a new tax of one sack on every man who does not come, <em>to be called the dragon-geld</em>. <a href="../subjects/bram.html">Bram</a> listens to the second part twice. The clause is <a href="../subjects/wren.html">Wren</a>&rsquo;s words, and its terms hold the whole army in the field until the animal is dead.</p>
+          <p>The sheet gives him twenty-eight years, a slim pale figure, hazel eyes, a deep blue tabard with a crown, the drum and the parchment.</p>""",
+                "quote": "to be called the dragon-geld",
+            },
+            {
+                "slug": "the-cousin-of-hild", "name": "Hild&rsquo;s Cousin",
+                "epithets": "Smallholder at Ansty Ford &middot; lodges four beside his cows",
+                "teaser": "Does his sums with increasing unhappiness, and the winter proves them.",
+                "bio_html": """<p><a href="../subjects/hild.html">Hild</a>&rsquo;s cousin, in whose byre the family sleep among the cows after the fire, while he does his own sums <em>with a visible and increasing unhappiness</em>. The winter after the hunt he sells the cows by the second month and buries a daughter in the fourth, which <a href="../subjects/the-woman-at-the-ansty-well.html">a woman at the well</a> tells the quartermaster exactly.</p>
+          <p>The sheet draws a spare, round-shouldered man of thirty-six with dun hair, hazel eyes, a patchy beard, a grey hood and a hayfork. The appearance is the sheet&rsquo;s own.</p>""",
+                "quote": "with a visible and increasing unhappiness",
+            },
+            {
+                "slug": "goody-ames", "name": "Goody Ames",
+                "epithets": "Alewife of the Crooked Pail &middot; widow &middot; thirty years behind a board",
+                "teaser": "Says the one right thing about the Princess, sees that nobody can use it, and refills a cup.",
+                "bio_html": """<p>The widow who runs the Crooked Pail at Ansty Ford, stout, loud and shrewd, with the finest supply of information in the eastern marches and no interest in sorting the true from the rest. In the third week of Deyren her house argues why the dragon comes for bells and why a princess should send a handsome prince to fetch its head, and it is she, leaning on her elbows with a cloth over one shoulder, who settles it: a girl who wanted a husband <em>would have asked him for a ring</em>. The room finds this very clever and impossible. She does not press the point.</p>
+          <p>The sheet gives her fifty-five years, a stout build, auburn hair going grey, green eyes, a russet dress and a ladle. Its panel of news spreading through a city street is the sheet&rsquo;s own.</p>""",
+                "quote": "would have asked him for a ring",
+            },
+            {
+                "slug": "the-drover-from-the-coast", "name": "The Drover from the Coast",
+                "epithets": "Drover &middot; holds the Order&rsquo;s view at the Crooked Pail",
+                "teaser": "Explains the dragon by Heaven, very nearly as the priests do.",
+                "bio_html": """<p>At <a href="../subjects/goody-ames.html">the Crooked Pail</a> he holds that the creature comes for bells <em>because the bell is the voice of Heaven</em>, and a stolen crown cannot endure to hear that voice and must destroy it.</p>
+          <p>The sheet gives him forty-five years, a rangy build, greying black hair, a missing front tooth, an oiled cloak and a stick.</p>""",
+                "quote": "because the bell is the voice of Heaven",
+            },
+            {
+                "slug": "the-reed-cutter-at-the-crooked-pail", "name": "The Reed-Cutter at the Tavern",
+                "epithets": "Reed-cutter &middot; of the jealous-dragon school",
+                "teaser": "Holds that the thing hates bells for having a voice it lacks.",
+                "bio_html": """<p>A reed-cutter drinking at <a href="../subjects/goody-ames.html">the Crooked Pail</a> who holds that the dragon comes for bells <em>because it was jealous of them</em>, having no voice of its own that anyone would wish to hear twice.</p>
+          <p>The sheet gives him twenty-nine years, a sinewy freckled frame, red hair, green eyes, a wet-hemmed smock and a reed hook.</p>""",
+                "quote": "because it was jealous of them",
+            },
+            {
+                "slug": "the-eel-seller", "name": "The Eel-Seller",
+                "epithets": "Old woman at the Crooked Pail &middot; sells eel",
+                "teaser": "Knows on a grandmother&rsquo;s authority that dragons eat brass.",
+                "bio_html": """<p>An old woman who sells eel, and who holds at <a href="../subjects/goody-ames.html">the Crooked Pail</a>, with a firmness that brooks no contradiction, that the creature comes for bells because it is hungry: <em>bells are brass, and brass is what dragons eat</em>, as anyone knows who has ever had a grandmother.</p>
+          <p>The sheet draws a tiny bent woman of seventy with white wisps of hair, layered shawls, a gutting knife and an eel basket. The words it quotes her in are its own.</p>""",
+                "quote": "bells are brass, and brass is what dragons eat",
+            },
+            {
+                "slug": "the-man-who-saw-it-eating-willow", "name": "The Man Who Saw It Eating Willow",
+                "epithets": "Drinker at the Crooked Pail &middot; laughed out of the truth",
+                "teaser": "Says he saw it standing in a pond like a great stupid cow, pays for his own beer, and never says it again.",
+                "bio_html": """<p>One man at <a href="../subjects/goody-ames.html">the Crooked Pail</a> says that he saw the dragon, not a fortnight since, standing to its knees in the mill-pond at Stannick and eating willow leaves. He is laughed at so long that he pays for his own beer, which has never happened before, and does not mention it again. In his last years, when the ballads have made the thing all malice, he is sometimes heard muttering that <em>it had seemed to him a very quiet sort of animal</em>.</p>
+          <p>The sheet gives him forty-seven years, a stoop, shaggy mouse-brown hair, pale brown eyes and a frayed smock.</p>""",
+                "quote": "it had seemed to him a very quiet sort of animal",
+            },
+            {
+                "slug": "odo-fenn", "name": "Odo Fenn",
+                "epithets": "Quartermaster of the Eastern Marches &middot; about fifty &middot; carries his ledger everywhere",
+                "teaser": "Notices that nothing was eaten, proves what the dragon is from a ditch, and feeds the army that goes to kill it.",
+                "bio_html": """<p>Quartermaster of the Eastern Marches, broad, slow and grizzled, with the squint of a man who has read tallies by poor light. He brings the report of Stannick to court himself and turns the ledger so that <a href="../subjects/aurelia.html">Aurelia</a> reads it standing, the lines set down in that order on purpose: grain found eaten, none; pigs found eaten, none; bell, one, flattened.</p>
+          <p>He breaks open seven heaps along the stream-banks and finds no tooth or bone. He finds quills banded in groups of five, eight and thirteen, as regular as no living thing is, and understands that he has been looking at workmanship. Then, at fifty-one, he lies in a wet ditch pulling a cord on a cracked bell until the animal comes, ignores the barley and settles to the willow. <em>It eats what grows</em>, he tells the holder of the great seal, and writes what she asks in a book to be shown to no one.</p>
+          <p>He builds a stockade above the river Brown and feeds the hunt from it, entering every name. After his nine days of fever he recovers enough to walk with a stick. When <a href="../subjects/king-hugues.html">King Hugues</a>&rsquo;s silver-mounted fang arrives he feels a file&rsquo;s scratches under the polish, borrows <a href="../subjects/wenna.html">Wenna</a>&rsquo;s tooth, lays the two side by side, and on the Princess&rsquo;s word shuts the cover and ties the tapes.</p>
+          <p>The sheet keeps the manuscript&rsquo;s build and squint and adds hazel eyes, ink-stained cuffs, three quills and a brown leather coat, with panels of him after the fever, on a stick. The skull on his table in one view is the sheet&rsquo;s own.</p>""",
+                "quote": "It eats what grows.",
+            },
+            {
+                "slug": "the-wife-of-odo-fenn", "name": "Wife of Odo Fenn",
+                "epithets": "Dead before the story &middot; remembered for one remark",
+                "teaser": "Names her husband&rsquo;s narrowness his chief fault and his only one.",
+                "bio_html": """<p><a href="../subjects/odo-fenn.html">Odo Fenn</a>&rsquo;s wife, who is dead when the story begins. In the years when she was living she called the narrowness with which he kept to his business <em>his chief fault and his only one</em>.</p>
+          <p>The sheet draws her from memory: a comfortable, wry woman of forty-five with chestnut hair, brown eyes, a dimple, a blue gown and a coif. All of that is the sheet&rsquo;s own.</p>""",
+                "quote": "his chief fault and his only one",
+            },
+            {
+                "slug": "the-woman-at-the-ansty-well", "name": "The Woman at the Ansty Well",
+                "epithets": "Of the marches &middot; gives the quartermaster the winter&rsquo;s figure",
+                "teaser": "Supposes a quartermaster will want the number, and gives it exactly.",
+                "bio_html": """<p>When <a href="../subjects/odo-fenn.html">Odo Fenn</a> rides back to Ansty Ford after the winter, a woman at the well, <em>who supposed that a quartermaster would want the figure</em>, tells him how <a href="../subjects/the-cousin-of-hild.html">Hild&rsquo;s cousin</a> sold his cows by the second month and buried a daughter in the fourth.</p>
+          <p>The sheet draws a gaunt woman of forty with faded brown hair, cracked hands, a dun hood and a water jar. The longer count it has her recite is the sheet&rsquo;s own.</p>""",
+                "quote": "who supposed that a quartermaster would want the figure",
+            },
+            {
+                "slug": "king-aubric", "name": "King Aubric",
+                "epithets": "King of Solis &middot; in his chamber with a wasting cough",
+                "teaser": "Signs what is brought to him, including the order that rings the dragon in.",
+                "bio_html": """<p>King of Solis and <a href="../subjects/aurelia.html">Aurelia</a>&rsquo;s father, who has not left his chamber since the first week of Averin. He signs what is brought to him with a hand that grows less like his own, the order to ring every bell among it, unread. He spends a good part of this year telling his daughter that she is <em>too particular about her sums to make a popular queen</em>, and has the great seal put into her hands on the twentieth of Deyren. He dies in the spring of the four hundred and first year, less than two years after his son.</p>
+          <p>The sheet makes him sixty-three, once tall and now wasted, with hollow cheeks, thin grey hair, a short grey beard and dark eyes like his daughter&rsquo;s. Its last panel, captioned as his being killed at his desk, is not in the manuscript, which gives him a long illness and no violent death.</p>""",
+                "quote": "too particular about her sums to make a popular queen",
+            },
+            {
+                "slug": "livia-0987", "name": "Livia",
+                "epithets": "Queen of Solis &middot; Aurelia&rsquo;s mother",
+                "teaser": "Touches her left ear once, and asks a prince how his mother is.",
+                "bio_html": """<p>Queen of Solis. Her daughter&rsquo;s silver hair was hers first. At the proposal feast she sits in the Queen&rsquo;s chair beside the King&rsquo;s empty one, touches her left ear once, which <a href="../subjects/aurelia.html">Aurelia</a> counts, and as the hall applauds asks <a href="../subjects/prince-amaury.html">the Prince</a>, <em>in the warmest voice in the hall</em>, whether his mother is keeping well: a question her daughter has been tallying since she was nine. She dies of an inflammation of the lungs in the winter of the year 398.</p>
+          <p>The sheet gives her forty-eight years, a straight back, silver hair, dark eyes and a violet gown, and shows the hand at the ear. She is not the Livia of <a href="../cases/2365.html">Case 2365</a>.</p>""",
+                "quote": "in the warmest voice in the hall",
+            },
+            {
+                "slug": "lucan", "name": "Lucan",
+                "epithets": "Prince of Solis and heir &middot; twenty-three",
+                "teaser": "Loves his sister without reservation and a column of figures not at all, and passes her the great seal.",
+                "bio_html": """<p><a href="../subjects/aurelia.html">Aurelia</a>&rsquo;s brother and the heir, a tall, warm, clumsy young man, long in the wrist. Within a week of her coming home he settles it that <em>anything with a sum at the bottom of it should go to her first</em>. Offered the great seal, he declines it with every sign of relief. A horse throws him in the second week of Iverin of the year 399, and he does not rise.</p>
+          <p>The sheet adds soft light brown hair, dark eyes, a thin beard and a green cloak, and shows him giving away his purse, which is the sheet&rsquo;s own.</p>""",
+                "quote": "anything with a sum at the bottom of it should go to her first",
+            },
+            {
+                "slug": "aurelias-tutor", "name": "Aurelia&rsquo;s Tutor",
+                "epithets": "Tutor at the court of Solis",
+                "teaser": "Is the reason a princess first opened the crown&rsquo;s accounts.",
+                "bio_html": """<p><a href="../subjects/aurelia.html">Aurelia</a> began reading the accounts of the crown at fifteen, <em>at first to irritate her tutor</em>, and kept on because they turned out to be the only documents in the palace that did not flatter her. The manuscript says nothing else of him.</p>
+          <p>The sheet draws a thin, stooped man of fifty-five with sparse white hair, pale blue eyes, chalk on his sleeve, a brown gown and wax tablets. All of it is the sheet&rsquo;s own.</p>""",
+                "quote": "at first to irritate her tutor",
+            },
+            {
+                "slug": "the-high-cleric", "name": "The High Cleric",
+                "epithets": "Head of the Order of the Pale Cloth &middot; rules the dragon a stolen crown",
+                "teaser": "Orders every bell in the marches rung twice a day against the evil.",
+                "bio_html": """<p>Head of the Order of the Pale Cloth, the priesthood of <a href="../archive/threefold-crown.html">the Threefold Crown</a> in Solis. He <em>ruled that the dragon was a stolen crown</em>, the only ruling doctrine left open to him, and ordered the temple bells of every village in the marches rung at dawn and at dusk. <a href="../subjects/wren.html">Wren</a> drafted the order and <a href="../subjects/king-aubric.html">the King</a> signed it unread.</p>
+          <p>He endures <a href="../subjects/aurelia.html">Aurelia</a>&rsquo;s ban on bells with outrage for a year, is profoundly moved when she sends for one, blesses it with oil, and asks nothing. When the cart comes home he looks into the cask with official discomfort, then takes her stillness for piety and begins the office for those who die against a stolen crown.</p>
+          <p>The sheet gives him sixty-six years, a tall soft body, a white tonsure, watery blue eyes and white and gold robes.</p>""",
+                "quote": "ruled that the dragon was a stolen crown",
+            },
+            {
+                "slug": "the-priest-of-the-pale-cloth", "name": "The Priest of the Order",
+                "epithets": "Order of the Pale Cloth &middot; rides a mule and complains of it",
+                "teaser": "Rings his handbell twice a day, and takes the silence for its virtue.",
+                "bio_html": """<p>The priest added to the muster roll, who rides a mule and complains of it. Consulted when <a href="../subjects/the-reed-cutter-of-gaunt-hythe.html">a reed-cutter</a> proposes a bell as bait, he says that he has rung his handbell at dawn and dusk since the column left the last of the marches and nothing has come of it, <em>which he took for the bell&rsquo;s virtue</em>. Nobody asks why a handbell that speaks once should be unlike a tower bell that speaks twice.</p>
+          <p>The sheet gives him forty-six years, a plump figure, a brown tonsure, small eyes, a pale bitten skin, the mule and the handbell.</p>""",
+                "quote": "which he took for the bell&rsquo;s virtue",
+            },
+            {
+                "slug": "the-duke-of-ironhold-0987", "name": "The Duke of Ironhold",
+                "epithets": "Lord of the duchy of forges in the ironsand hills",
+                "teaser": "The neighbour a crown has in mind when it decides that something must be seen to be done.",
+                "bio_html": """<p>His duchy of forges lies north of Solis and has never in living memory missed a chance <em>to remark upon the weakness of a neighbor</em>. It is the thought of explaining to him why it cannot protect its own villages that moves <a href="../subjects/wren.html">Wren</a> to propose a proclamation, a bounty, archers and a blessing. He does not appear in the case himself, and the manuscript does not name him.</p>
+          <p>The sheet draws a massive man of fifty with iron-grey hair, a square beard, a forge burn on the cheek and a hammer. The line it gives him is its own.</p>""",
+                "quote": "to remark upon the weakness of a neighbor",
+            },
+            {
+                "slug": "the-tax-farmer", "name": "The Tax-Farmer from Ironhold",
+                "epithets": "Tax-farmer &middot; once wished a safe road",
+                "teaser": "Proof that a princess&rsquo;s good wishes mean nothing in particular.",
+                "bio_html": """<p><a href="../subjects/aurelia.html">Aurelia</a> wishes everyone a safe road. Holding <a href="../subjects/prince-amaury.html">Amaury</a>&rsquo;s green book, which records one such wish as a favour, she remembers that she has wished one to a tax-farmer from Ironhold <em>whom she intended to have investigated on his return</em>.</p>
+          <p>The sheet gives him thirty-nine years, slicked fair hair, pale blue eyes, a fur-trimmed cloak and an abacus. It calls him soft and short but draws him tall, and its panel of him taking the hand of a crowned woman shows something the manuscript does not: she is not crowned for another seven years.</p>""",
+                "quote": "whom she intended to have investigated on his return",
+            },
+            {
+                "slug": "prince-amaury", "name": "Prince Amaury",
+                "epithets": "Prince of Lisarre &middot; twenty &middot; only son of King Hugues",
+                "teaser": "Hears a yes where there was a refusal, and goes into the Green to earn it.",
+                "bio_html": """<p>Only son of <a href="../subjects/king-hugues.html">King Hugues</a>, twenty, all eagerness and length of limb, with fair hair that will not lie flat. He is no fool: he reads, rides, remembers birds and once sat up three nights with a hurt merlin. What he lacks is the faculty of telling what a person says from what she means. He keeps a small green book of <a href="../subjects/aurelia.html">Aurelia</a>&rsquo;s favours, with four entries.</p>
+          <p>At the feast he kneels and asks her to marry him or name a deed. She asks for the head of his dragon, and he hears a promise. He marches ahead of his army, weeps over the ruin of Withy Cross, hires <a href="../subjects/shen-yao.html">a wizard</a>, goes into the river in his mail after <a href="../subjects/the-footman-of-the-coast-levy.html">a drowning boy</a>, and writes to her every evening about birds. <a href="../subjects/gautier.html">Gautier</a> finds that his charge is happier in those months than he has ever seen him.</p>
+          <p>On the sixth of Jorren a bell reaches him with her letter telling him to use it by daylight and come home. <em>She has sent me a bell</em>, he says, and he has not misread a word. He will not wait for daylight. The animal comes before midnight, and he runs in under its raised arms with one boot on. He asks Gautier whether it is dead, is told that it is, says that in that case she will count it, and dies.</p>
+          <p>The sheet keeps his age, fair hair and pale blue and adds bright blue eyes, a surcoat over mail, fingers inked from drawing birds and his broken bootlaces.</p>""",
+                "quote": "She has sent me a bell",
+            },
+            {
+                "slug": "gautier", "name": "Gautier",
+                "epithets": "Guardian to the Prince &middot; sixty &middot; keeps the spare bootlaces",
+                "teaser": "Understands the refusal the moment it is spoken, and does not say so.",
+                "bio_html": """<p>A heavy, silent, scrupulous knight of sixty who held <a href="../subjects/prince-amaury.html">the Prince</a> in his arms the night he was born and has inspected every roof he has slept under since. He folds his cloak into exact thirds and carries a spare bootlace, because the Prince breaks them and is always astonished to find another. At the feast he looks directly at <a href="../subjects/aurelia.html">Aurelia</a>, and each of them knows what has happened and that neither will say it.</p>
+          <p>In the Green he holds the light for the letters, goes into a river after his charge though he cannot swim, and has resolved that when the laces run out he will tie the Prince to a mule and take him home. Asked whether the dragon is dead, he tells the first untruth of twenty years: <em>yes, my boy, yes, it is dead</em>. He lays the body out correctly, finds one foot bare, puts on the boot, and the lace breaks. He threads lace after lace waiting to be called a marvel.</p>
+          <p>He comes home facing backward on the tail of the cart, gives Aurelia the green book with its fifth entry, and says nothing countable again. He outlives his king&rsquo;s son by many years on a bench at the foot of the tomb, drawing from his pouch at evening something that is not there.</p>
+          <p>The sheet adds iron-grey hair and beard, pale grey eyes, a dark grey-blue cloak, mail and the pouch of laces.</p>""",
+                "quote": "yes, my boy, yes, it is dead",
+            },
+            {
+                "slug": "sir-renaud", "name": "Sir Renaud",
+                "epithets": "Knight of the Prince&rsquo;s household &middot; afflicted by a bad tooth",
+                "teaser": "The one man who reads the orders twice, and the one who writes the lie the ballads keep.",
+                "bio_html": """<p>A practical, sharp-nosed young man of <a href="../subjects/prince-amaury.html">the Prince</a>&rsquo;s household with a bad tooth, who writes to <a href="../subjects/the-mother-of-renaud.html">his mother</a> every seventh day to complain of it and regards the spring feast as an expensive way of getting his master refused. He is the first to remark that the smoke is coming towards them.</p>
+          <p>When the bell arrives his tooth has at last been drawn, and for the first time in the campaign he can give a matter his whole attention: the paper says daylight and open ground three times, and he asks the Prince to wait until dawn. He is not heeded. At first light, with command falling to him, he goes to the wizard for whatever remains in the packs, sets the Prince&rsquo;s sword in the dead animal&rsquo;s wound, draws out <a href="../subjects/bram.html">Bram</a>&rsquo;s spear and tells him that His Highness struck first: <em>You were close by. You will have seen it.</em> He cannot write to the boy&rsquo;s mother that her son died of a blunted stroke.</p>
+          <p>The sheet gives him twenty-six years, dark cropped hair, brown eyes, a neat moustache, a swollen jaw with a clove, mail and an undyed surcoat.</p>""",
+                "quote": "You were close by. You will have seen it.",
+            },
+            {
+                "slug": "the-mother-of-renaud", "name": "Mother of Renaud",
+                "epithets": "In Lisarre &middot; receives a letter every seventh day",
+                "teaser": "Hears about the tooth, and once about a river.",
+                "bio_html": """<p><a href="../subjects/sir-renaud.html">Sir Renaud</a> <em>wrote to his mother every seventh day to complain of</em> his tooth. After the crossing of the river Brown he cannot decide whether to tell her first that he did not feel it for a quarter of an hour, or that it was the most dreadful quarter of an hour of his life. She is never seen.</p>
+          <p>The sheet draws a small woman of fifty with a patient face, greying brown hair, a reading-stone on a cord and a plain green gown. All of it is the sheet&rsquo;s own.</p>""",
+                "quote": "wrote to his mother every seventh day to complain of",
+            },
+            {
+                "slug": "the-mother-of-amaury", "name": "Mother of Amaury",
+                "epithets": "Wife of King Hugues &middot; a fond mother",
+                "teaser": "Is asked after, very warmly, across a banqueting hall.",
+                "bio_html": """<p>The Prince&rsquo;s mother appears only at the edges. She is the <em>fond mother</em> among those who let <a href="../subjects/prince-amaury.html">Amaury</a> grow up without learning that words and meanings can differ; her health is what <a href="../subjects/livia-0987.html">Queen Livia</a> asks after at the feast; and it is to her that <a href="../subjects/sir-renaud.html">Renaud</a> has composed a letter in his head by the time he reaches the dead dragon.</p>
+          <p>The manuscript does not name her or call her queen. The sheet does, by inference, and gives her forty-five years, fair hair, blue eyes, rings, a saffron gown and a white wimple.</p>""",
+                "quote": "fond mother",
+            },
+            {
+                "slug": "sabin", "name": "Sabin",
+                "epithets": "Tracker hired at the Gates &middot; about forty &middot; paid by the day",
+                "teaser": "Knows within a week what the creature eats, and takes five months not to find it.",
+                "bio_html": """<p>A lean, weathered, soft-spoken tracker who has hunted boar for a vintner, wolves for an abbey and runaway bondsmen for anyone who would pay. He insists on a day rate, explaining that <em>a man paid by the day may search with all the patience the quarry deserves</em>.</p>
+          <p>He finds the trail in two days and fires the brush north of Withy Cross with the wind in the south. It turns. He does not apologize, it not being an item on the account, and tells <a href="../subjects/hild.html">Hild</a> that no one has ever paid him for hunter&rsquo;s fire when dragon-fire was available. In the Green he reads the heaps, knows that the animal eats leaves, and keeps the column two or three days behind it, once backing away on tiptoe from where it lies asleep. Twice he talks the army out of hanging <a href="../subjects/the-founders-house-bell.html">a bell</a>. He is paid for two hundred and forty-four days, buys the house on the coast, plants the pear and paints the door green.</p>
+          <p>The sheet adds dark hair greying at the temples, pale brown eyes, stubble, a felt hat, an oiled leather jerkin, a knife and a boar spear.</p>""",
+                "quote": "a man paid by the day may search with all the patience the quarry deserves",
+            },
+            {
+                "slug": "the-steward-of-lisarre", "name": "The Steward of Lisarre",
+                "epithets": "Steward of the Prince&rsquo;s household &middot; settles the account",
+                "teaser": "Hires a tracker he thinks very conscientious, and goes over the bill three times.",
+                "bio_html": """<p><a href="../subjects/prince-amaury.html">The Prince</a>&rsquo;s steward hires <a href="../subjects/sabin.html">Sabin</a> at the Gates and thinks his day rate very conscientious. When the account comes due he has ridden up to settle it, goes over the figure three times and remarks that <em>it seemed a very long while to spend in finding so large an animal</em>. A steward of Lisarre also offers <a href="../subjects/shen-yao.html">Shen Yao</a> a house, a pension and the title of Thunder-Master if he will produce his spell each year before the pilgrims; the manuscript does not say the two are one man, and the sheet treats them as one.</p>
+          <p>The sheet gives him forty-nine years, a neat fleshy build, oiled hair, a forked beard, keys and a russet gown. Its panel of the offer to Shen in a hall of Lisarre differs from the manuscript, where Shen leaves from Solis.</p>""",
+                "quote": "it seemed a very long while to spend in finding so large an animal",
+            },
+            {
+                "slug": "observer-521", "name": "Observer 521",
+                "epithets": "Envoy of Case 0987 &middot; posted as a herder on the fringe of the Green",
+                "teaser": "Has a field for population and none for the spearman who understood what he was killing.",
+                "bio_html": """<p>The <a href="../archive/cultivator.html">Cultivators</a>&rsquo; observer on the case, posted as a herder to the eastern fringe of the Green, to watch a study of long-run coexistence. She counts fifty-five and one strayed, explains what <a href="../subjects/the-founders-house-bell.html">the bell</a> of Stannick said to <a href="../subjects/the-dragon-of-the-eastern-marches.html">the animal</a>, and takes no action: the Prime Directive bars retrieving an introduced organism and correcting a subject&rsquo;s misreading.</p>
+          <p>She moves her flock to keep the specimen in view, which the form neither provides for nor forbids. Asked by <a href="../subjects/odo-fenn.html">Odo Fenn</a> whether she has seen a large animal, she indicates that she has not understood. After the kill <a href="../subjects/bram.html">Bram</a> comes up the slope for clean water and asks by signs whether anything beyond is worth the climb. The colony lies just over the ridge. She returns no sign of any kind, and he takes this to mean nothing.</p>
+          <p>Her closing Archival Log files the case at a Yield Score of 60 (Standard). <em>The form provides a line for population and it has been completed.</em></p>
+          <p>The sheet makes her forty in appearance, lean and upright, with unusually steady grey eyes, ash-brown hair, a coarse hooded cloak, a crook and goats.</p>""",
+                "quote": "The form provides a line for population and it has been completed.",
+            },
+            {
+                "slug": "shen-yao", "name": "Shen Yao",
+                "epithets": "Seller of remedies from the Great Tang &middot; about fifty &middot; called the wizard",
+                "teaser": "Carries a recipe he cannot bear to use or throw away, and warns everyone against it twice.",
+                "bio_html": """<p>A small, spare, very clean traveller who walks into Ansty Ford leading two mules, the foremost carrying a glazed pot with one green shoot of ginger. He served twelve years an old <a href="../subjects/the-old-master-of-the-furnace.html">master of the furnace</a> who, seeking the medicine of long life, found saltpeter, brimstone and willow charcoal and died of it. Shen has carried the recipe westward for seven years, selling honest remedies and asking the ninety-sixth seat of the Faith of the Hundred and Eight Seats to hold it as hers.</p>
+          <p>He explains that the powder cannot be aimed and killed the only man who understood it, and <a href="../subjects/prince-amaury.html">the Prince</a> engages him on the spot. When a keg goes up and thirty die, and the camp says the dragon turned the spell, he says that nothing was turned: <em>It did what it does.</em> He sits till morning giving the dead to the Lady of the Last Accounting one at a time, and lets <a href="../subjects/bram.html">Bram</a> bind his cracked pot with a strip of shirt.</p>
+          <p>At the end he has one short joint of bamboo left, weighs the fever against the animal, asks pardon of the Lord of Fire and throws it. He leaves Solis in the spring by the southern road, declining a house and a title twice, with seven shoots in the pot and the paper still in his pack.</p>
+          <p>The sheet adds a black head-cloth, dark brown eyes, scorched hands and a quilted dun coat. Its panel of the wizard healing the sick is its own.</p>""",
+                "quote": "It did what it does.",
+            },
+            {
+                "slug": "shens-daughter", "name": "Shen&rsquo;s Daughter",
+                "epithets": "In the capital of the Great Tang &middot; last seen at nine",
+                "teaser": "Is the one thing her father does not allow himself to think of in the mornings.",
+                "bio_html": """<p><a href="../subjects/shen-yao.html">Shen Yao</a> has a daughter somewhere in the capital of his own country whom he has not seen since she was a child of nine. <em>He did not allow himself to think of her in the mornings at all.</em> She does not appear.</p>
+          <p>The sheet imagines her about sixteen beside a memory of her at nine: two looped plaits, dark brown eyes, a gap-toothed smile, a short plum jacket and a high-waisted skirt. All of it is the sheet&rsquo;s own.</p>""",
+                "quote": "He did not allow himself to think of her in the mornings at all.",
+            },
+            {
+                "slug": "the-old-master-of-the-furnace", "name": "The Old Master of the Furnace",
+                "epithets": "Scholar of the Great Tang &middot; compounder of long life &middot; dead before the story",
+                "teaser": "Looks for long life, finds thunder, and repeats the experiment in a larger quantity.",
+                "bio_html": """<p><a href="../subjects/shen-yao.html">Shen Yao</a>&rsquo;s master, a scholar of great learning and poor judgment who tried cinnabar, pearl and gold ground to flour, and once was taken up a cold mountain to try a wooden figure on which fire had no purchase. His mixture of saltpeter, brimstone and willow charcoal took his eyebrows, most of his beard and the west wall of the workroom. A month later, certain he had felt a sensation of remarkable vigour, he repeated it larger, and <em>it took the rest of him</em>. He was unfailingly kind to Shen.</p>
+          <p>The sheet gives him seventy-two years, a frail bent frame, a thin white topknot, clouded eyes, a mostly burnt beard, a scorched indigo robe and cinnabar jars. The words it gives him are its own.</p>""",
+                "quote": "it took the rest of him",
+            },
+            {
+                "slug": "the-emperor-of-the-great-tang", "name": "The Emperor of the Great Tang",
+                "epithets": "Son of Heaven &middot; far to the east",
+                "teaser": "A rumour attached to the price of silk.",
+                "bio_html": """<p>The ruler of <a href="../subjects/shen-yao.html">Shen Yao</a>&rsquo;s country, which the clerks of Solis know only as a rumour attached to the price of silk. He is <em>said to be the Son of Heaven in a sense far more administrative</em> than any priest of the Threefold would be willing to allow. He is mentioned and no more.</p>
+          <p>The sheet draws a man of forty-five with a black topknot, a long beard and a yellow dragon robe. All of it is the sheet&rsquo;s own.</p>""",
+                "quote": "said to be the Son of Heaven in a sense far more administrative",
+            },
+            {
+                "slug": "the-marshal-of-lisarre", "name": "The Marshal of Lisarre",
+                "epithets": "Wounded in two wars &middot; at the unveiling of the head",
+                "teaser": "Survives two wars and steps back from a thing made of limewood and boar.",
+                "bio_html": """<p>When <a href="../subjects/king-hugues.html">King Hugues</a> shows the court the built-up head in the third week of Carren, three ladies faint, and a marshal who has been wounded in two wars is <em>observed to step backwards</em>.</p>
+          <p>The sheet gives him fifty-five years, a rigid broad frame, short white hair and moustache, grey eyes, a stiff knee and a dark blue mantle.</p>""",
+                "quote": "observed to step backwards",
+            },
+            {
+                "slug": "the-mounter-of-stags", "name": "The Mounter of Stags",
+                "epithets": "Mounter for the royal hall of Lisarre",
+                "teaser": "Builds a dragon worthy of a prince around a skull no longer than a horse&rsquo;s.",
+                "bio_html": """<p>King Hugues sends for the masons, the tanners, the goldsmith and <em>the man who mounted stags for the royal hall</em>. In eleven weeks in a shuttered room they build the little skull out to the length of a man with limewood, horsehair and gesso, the horns of two oxen, scales cut from a third ox&rsquo;s hide and saucer-wide eyes of gilded glass. For the mouth he sends to every huntsman in the kingdom and collects sixty-two boar tusks. The beak is cut away.</p>
+          <p>The sheet gives him fifty-seven years, short thick fingers, a bald crown, a squint, a magnifying crystal on a cord and an apron. The line about a worthy head is its own.</p>""",
+                "quote": "the man who mounted stags for the royal hall",
+            },
+            {
+                "slug": "the-mounters-apprentice", "name": "The Mounter&rsquo;s Apprentice",
+                "epithets": "Apprentice to the mounter of stags",
+                "teaser": "Pulls the only honest thing out of the relic and drops it in a saucer.",
+                "bio_html": """<p>The little leaf-shaped teeth are in the way of the boar tusks, so <a href="../subjects/the-mounter-of-stags.html">the mounter</a>&rsquo;s apprentice draws them out one by one with a small pair of pincers and drops them into a saucer on the bench, <em>and the saucer was afterwards used for tacks</em>.</p>
+          <p>The sheet gives him fifteen years, a small narrow frame, a brown bowl cut, grey eyes, freckles and glue under the nails. The manuscript describes none of it.</p>""",
+                "quote": "the saucer was afterwards used for tacks",
+            },
+            {
+                "slug": "king-hugues", "name": "King Hugues",
+                "epithets": "King of Lisarre &middot; large, warm and loud",
+                "teaser": "Cannot have his son die under something like an enormous fowl, and builds him a better dragon.",
+                "bio_html": """<p>King of Lisarre and <a href="../subjects/prince-amaury.html">Amaury</a>&rsquo;s father, who has laughed at his own jests for fifty years and wept at every wedding in his kingdom. He receives the cart alone among the pruned vines, holds the trophy to the winter light, and his face does what the boy&rsquo;s did, <em>showing every thing as it came</em>. A prince who died slaying a horror would be sung; one who died under an enormous fowl would be a jest. He covers the head with his cloak and sends for craftsmen.</p>
+          <p>The thing they make goes in procession to the temple and hangs over the tomb, and pilgrims come. Later he sends <a href="../subjects/aurelia.html">Aurelia</a> its longest tooth in a silver collar, so that no one shall say his son failed of his vow, and adds that he will hold himself bound by whatever she chooses to remember. He sits out his winters beside the tomb, and with him the line of nine generations closes.</p>
+          <p>The sheet gives him sixty years, grey-fair curls and beard, blue eyes and a wine-red fur mantle.</p>""",
+                "quote": "showing every thing as it came",
+            },
+            {
+                "slug": "the-successor-of-hugues", "name": "The Successor of Hugues",
+                "epithets": "Grandson of an uncle &middot; later King of Lisarre",
+                "teaser": "Inherits a crown after nine generations and cares nothing for quests.",
+                "bio_html": """<p>At <a href="../subjects/king-hugues.html">Hugues</a>&rsquo;s death the crown of Lisarre passes to the grandson of an uncle, <em>a prudent young man of the northern valleys who cared nothing for quests</em>, and the old line is entered in the temple register as closed.</p>
+          <p>The sheet gives him thirty years, mid-brown hair, grey eyes, a clean shave, gloves and grey-blue wool. It calls him compact and draws him tall and slender.</p>""",
+                "quote": "a prudent young man of the northern valleys who cared nothing for quests",
+            },
+            {
+                "slug": "the-corporal-of-the-coast", "name": "The Corporal of the Coast",
+                "epithets": "File-leader of the coast levy &middot; face like a boiled ham",
+                "teaser": "Hears the whole truth with great attention, and asks who would like to tell the Prince.",
+                "bio_html": """<p><a href="../subjects/bram.html">Bram</a>&rsquo;s file-leader. He hears the account of the goat and the dragon to the end and asks whether Bram supposes the Princess sent a prince and six hundred men into the Green <em>to murder a cow</em>, and whether he would like to explain the matter to His Highness himself. Bram says that he would not.</p>
+          <p>The sheet gives him forty-one years, a heavy short neck, cropped sandy hair, small pale eyes, a blue cord and a padded jack. The words it gives him are its own.</p>""",
+                "quote": "to murder a cow",
+            },
+            {
+                "slug": "the-reed-cutter-of-gaunt-hythe", "name": "The Reed-Cutter of Gaunt Hythe",
+                "epithets": "Reed-cutter of the marches levy &middot; heard it answer his own tower",
+                "teaser": "Proposes the one plan that would have ended the hunt early, and is laughed at.",
+                "bio_html": """<p>A man of Gaunt Hythe who has heard the creature answer his village&rsquo;s bell, and the explanation commonly given of why. One evening late in the first months of the march he proposes hanging a bell in a clearing to see what comes. <a href="../subjects/sabin.html">Sabin</a> observes that to set out the voice of Heaven as bait would be heresy, <a href="../subjects/the-priest-of-the-pale-cloth.html">the priest</a> agrees, and <em>The reed-cutter was laughed at.</em> It costs the column the better part of four months.</p>
+          <p>The sheet gives him thirty-one years, a wiry build, dark tied hair, a trimmed beard, a healed cut over one eyebrow and a blue jack.</p>""",
+                "quote": "The reed-cutter was laughed at.",
+            },
+            {
+                "slug": "the-porter-who-rode-with-odo", "name": "The Porter Who Rode with Odo",
+                "epithets": "Porter &middot; went with a basket to find what the beast ate",
+                "teaser": "Stands well off and looks at the sky while the proof is gathered.",
+                "bio_html": """<p><a href="../subjects/odo-fenn.html">Odo Fenn</a> rides east with a single porter and a basket to find what the animal eats. While the quartermaster squats beside heap after heap with a stick, the porter <em>stood well off and looked at the sky</em>.</p>
+          <p>The sheet gives him thirty-three years, a lanky build, dirty blond hair, blue eyes, freckles, a patched cloak and his sleeve over his nose.</p>""",
+                "quote": "stood well off and looked at the sky",
+            },
+            {
+                "slug": "the-footman-of-the-coast-levy", "name": "The Footman of the Coast Levy",
+                "epithets": "Youth of the coast levy &middot; pulled out of the river Brown",
+                "teaser": "Is saved by a prince beyond any question, and dies of fever raving about the water.",
+                "bio_html": """<p>A skinny youth of the coast levy, one of forty-three on the rope when a tree takes it. <a href="../subjects/prince-amaury.html">Amaury</a> holds him by the hair with one hand and a root with the other, crying that no one is going to be left behind. The boy dies of marsh fever eleven weeks later, <em>raving about the river</em>, and the Prince, dead before him, never learns it.</p>
+          <p>The sheet gives him seventeen years, protruding ears, wet dark hair and green-grey eyes. The reeds it has him die among are its own.</p>""",
+                "quote": "raving about the river",
+            },
+            {
+                "slug": "the-riverman", "name": "The Riverman",
+                "epithets": "Strong swimmer of the column &middot; takes the rope across",
+                "teaser": "Swims the Brown with the line that six hundred men are to follow.",
+                "bio_html": """<p>The column crosses the river Brown <em>by a single line of rope that a strong swimmer had taken over and made fast to a trunk</em>. For two hours it goes better than the quartermaster feared. The manuscript does not name him or follow him further.</p>
+          <p>The sheet calls him the Riverman, gives him twenty-five years, wet black hair and blue-grey eyes, and puts walls and banners on the far bank, which the manuscript&rsquo;s forest does not have.</p>""",
+                "quote": "a strong swimmer had taken over and made fast to a trunk",
+            },
+            {
+                "slug": "the-porter-who-set-the-keg", "name": "The Porter Who Set the Keg",
+                "epithets": "A conscientious porter &middot; night of the eighth of Havren",
+                "teaser": "Heeds the instruction about thirty paces, and improves on it by ten.",
+                "bio_html": """<p>He notices that one keg is damp and that the evening is dry, and reasons that <a href="../subjects/shen-yao.html">the wizard</a> would wish to be spared the trouble. He does not set it by the fire. He sets it <em>a full twenty paces, with the lid off</em>, and goes to get his supper.</p>
+          <p>The manuscript does not say what became of him. The sheet gives him twenty-four years, a stocky build, curly brown hair, a light beard and a sleeveless jerkin.</p>""",
+                "quote": "a full twenty paces, with the lid off",
+            },
+            {
+                "slug": "the-one-eyed-cook", "name": "The One-Eyed Cook",
+                "epithets": "Army cook &middot; thirty-two years managing fires",
+                "teaser": "Has never needed instruction from a wizard.",
+                "bio_html": """<p>The cook with one eye, who hears <a href="../subjects/shen-yao.html">Shen Yao</a>&rsquo;s rules with folded arms and a ladle in his fist and says that he has never yet required instruction from a wizard. He takes thirty paces for the sort of number learned persons say to seem careful, and throws on the fire an armful of green cane, which bursts, as he has known for thirty-two years. He is never found. <em>His ladle was recovered from the branch of a tree.</em></p>
+          <p>The sheet gives him fifty-two years, a big belly, an old scar over the closed eye, a grey tail of hair and salt-and-pepper stubble.</p>""",
+                "quote": "His ladle was recovered from the branch of a tree.",
+            },
+            {
+                "slug": "the-sergeant-at-the-stockade", "name": "The Sergeant at the Stockade",
+                "epithets": "Sergeant of the coast levy &middot; on his back with his boots off",
+                "teaser": "Gives the true account once, flatly, and declines to have seen anything.",
+                "bio_html": """<p>Over the quartermaster&rsquo;s second count, unasked, he tells <a href="../subjects/odo-fenn.html">Odo Fenn</a> that the beast was put down by a spearman of the marches, the one with the goat; that the knights have it otherwise; and that he himself was lying on his face, saw nothing, and <em>did not propose to begin</em>.</p>
+          <p>The sheet gives him thirty-seven years, a thick-set build, a brown crop, grey eyes, a padded jack, a spear and bare feet. The watchtower on its stockade and its short form of his words are its own.</p>""",
+                "quote": "did not propose to begin",
+            },
+            {
+                "slug": "the-surgeon-who-drew-the-tooth", "name": "The Surgeon",
+                "epithets": "One of the army&rsquo;s two surgeons &middot; drew Renaud&rsquo;s tooth",
+                "teaser": "Gives one knight his whole attention back, a fortnight before it is needed.",
+                "bio_html": """<p>Two surgeons march with the column and later quarrel over their dwindling willow-bark at the stockade. One of them draws <a href="../subjects/sir-renaud.html">Sir Renaud</a>&rsquo;s tooth <em>with a pair of farrier&rsquo;s pincers</em>, a fortnight before the bell arrives.</p>
+          <p>The sheet gives him forty-four years, broad wrists, tied black hair, a short beard, bloody cuffs and a linen apron, working by firelight.</p>""",
+                "quote": "with a pair of farrier&rsquo;s pincers",
+            },
+            {
+                "slug": "the-reeve-at-ansty-ford", "name": "The Reeve at Ansty Ford",
+                "epithets": "Holder of the dragon-geld roll",
+                "teaser": "Would rather not be seen showing what the roll says.",
+                "bio_html": """<p><a href="../subjects/odo-fenn.html">Odo Fenn</a> reads the roll of the dragon-geld over the shoulder of <em>a reeve who did not wish to be seen showing it</em>: one sack from every household whose man has not completed his service, and a man who lies in the Green has completed nothing.</p>
+          <p>The sheet gives him forty-three years, a narrow furtive look, flat black hair, a thin moustache, a grey gown and a ring of keys.</p>""",
+                "quote": "a reeve who did not wish to be seen showing it",
+            },
+        ],
+        "scenes": [
+            {
+                "slug": "the-bell-of-stannick",
+                "title": "The bell of Stannick",
+                "alt": "At dusk a hooded old man with a grey beard hauls on the rope of a bronze bell in a timber tower, while a feathered animal taller than the cottages, with long curved claws, stands before it and a child holding bread stares from a lamp-lit doorway",
+                "caption_html": "<a href=\"../subjects/hobb-ruel.html\">Hobb Ruel</a> rings, and the thing comes out of the willows. It does not look at <a href=\"../subjects/the-coopers-child.html\">the child in the doorway</a> with her bread. <em>It looked at the tower.</em>",
+                "subjects": ["hobb-ruel", "the-dragon-of-the-eastern-marches", "the-founders-house-bell", "the-coopers-child"],
+            },
+            {
+                "slug": "four-feet-under-one-blanket",
+                "title": "Four feet under one blanket",
+                "alt": "By firelight in a one-room cottage a bearded man kneels and lifts the hem of a blanket over two sleeping children to count their feet, while a woman in a kerchief mends beside the hearth",
+                "caption_html": "Before he lies down, <a href=\"../subjects/bram.html\">Bram</a> counts. There are four feet. <a href=\"../subjects/hild.html\">Hild</a> mends by the last of the fire and asks what they would do, if a thing that size wanted them.",
+                "subjects": ["bram", "hild", "wenna", "col"],
+            },
+            {
+                "slug": "grain-eaten-none",
+                "title": "Grain eaten, none",
+                "alt": "In a stone room lined with rolls, a broad grizzled man in a brown coat holds open a large ledger on a table while a young woman with silver-fair hair in a dark gown stands reading it",
+                "caption_html": "<a href=\"../subjects/odo-fenn.html\">Odo Fenn</a> turns the ledger so that the writing faces <a href=\"../subjects/aurelia.html\">Aurelia</a>. <em>Grain found eaten, none. Pigs found eaten, none.</em> She reads the last three lines twice.",
+                "subjects": ["odo-fenn", "aurelia"],
+            },
+            {
+                "slug": "the-head-she-asked-for",
+                "title": "The head she asked for",
+                "alt": "In a banqueting hall a fair young man in pale blue rises from his knees with a joyful face, upsetting a dish of quinces, while a silver-haired young woman and a heavy grey-bearded knight stand behind the high table and the court applauds",
+                "caption_html": "<a href=\"../subjects/prince-amaury.html\">Amaury</a> hears <em>yes</em>. <a href=\"../subjects/gautier.html\">Gautier</a> and <a href=\"../subjects/aurelia.html\">Aurelia</a> look at one another, understand what has happened, and do not say it.",
+                "subjects": ["prince-amaury", "aurelia", "gautier"],
+            },
+            {
+                "slug": "hunters-fire",
+                "title": "Hunter&rsquo;s fire",
+                "alt": "A bearded man carries a goat across his shoulders out of a thatched doorway, beside a woman with a small boy on her hip leading a girl by the hand, as a wall of fire burns behind the roofs and a rider in a hat watches from a rise",
+                "caption_html": "<a href=\"../subjects/bram.html\">Bram</a> comes out with <a href=\"../subjects/burr.html\">Burr</a> across his shoulders. The village will say the dragon breathed on it. <a href=\"../subjects/sabin.html\">Sabin</a> has another name for a fire that drives a beast somewhere else.",
+                "subjects": ["bram", "burr", "hild", "col", "wenna", "sabin"],
+            },
+            {
+                "slug": "a-stranger-from-the-great-tang",
+                "title": "A stranger from the Great Tang",
+                "alt": "On a muddy road a thin man in a black head-cloth and long dark coat leads loaded mules, a potted green shoot riding on the first pack, through a crowd of staring villagers",
+                "caption_html": "<a href=\"../subjects/shen-yao.html\">Shen Yao</a> walks into Ansty Ford, and the marchfolk crowd him so thickly that he cannot reach the quartermaster for the better part of the morning.",
+                "subjects": ["shen-yao"],
+            },
+            {
+                "slug": "the-crooked-pail",
+                "title": "The Crooked Pail",
+                "alt": "In a low candle-lit tavern a stout woman with auburn hair under a white cap leans on the board among men and an old woman with clay cups, while a man drinks alone by the far fire",
+                "caption_html": "<a href=\"../subjects/goody-ames.html\">Goody Ames</a> leans on her elbows: <em>would have asked him for a ring</em>. The room considers it and returns to the question of the brass.",
+                "subjects": ["goody-ames", "the-eel-seller", "the-drover-from-the-coast", "the-reed-cutter-at-the-crooked-pail"],
+            },
+            {
+                "slug": "five-eight-thirteen",
+                "title": "Five, eight, thirteen",
+                "alt": "A grizzled man lies in a muddy ditch in the foreground; beyond a bell hung on three poles in a wet meadow, a great feathered animal sits beside a bundle of willow, a spray of leaves in its beak and a sack of grain untouched",
+                "caption_html": "From the ditch <a href=\"../subjects/odo-fenn.html\">Odo Fenn</a> watches it go past the barley and settle to the willow. The title is the count of the bands on its quills.",
+                "subjects": ["odo-fenn", "the-dragon-of-the-eastern-marches", "the-founders-house-bell"],
+            },
+            {
+                "slug": "across-the-brown-pool",
+                "title": "Across the brown pool",
+                "alt": "In dense green forest a man with a spear squats on a root while a goat rears to pull down a leafy branch, and across a brown pool a huge feathered animal rears against a tree to feed in the same way",
+                "caption_html": "<a href=\"../subjects/burr.html\">Burr</a> eats on one side of the water and <a href=\"../subjects/the-dragon-of-the-eastern-marches.html\">the dragon</a> on the other, in precisely the same manner, and <a href=\"../subjects/bram.html\">Bram</a> knows that it has never in its life hunted anything.",
+                "subjects": ["bram", "burr", "the-dragon-of-the-eastern-marches"],
+            },
+            {
+                "slug": "the-river-takes-its-share",
+                "title": "The river takes its share",
+                "alt": "In a brown flood a fair young man in mail and a blue surcoat holds a drowning youth by the hair with one hand and a branch of a fallen tree with the other, as soldiers cling to a rope behind them",
+                "caption_html": "<a href=\"../subjects/prince-amaury.html\">Amaury</a> holds <a href=\"../subjects/the-footman-of-the-coast-levy.html\">the footman</a> by the hair and will not let go. Thirty-four others drown.",
+                "subjects": ["prince-amaury", "the-footman-of-the-coast-levy"],
+            },
+            {
+                "slug": "a-love-token-of-bronze",
+                "title": "A love token of bronze",
+                "alt": "At evening a laughing young man with a letter held to his chest pulls the rope of a bronze bell slung from a tree limb above a camp in a long green valley, while an old bearded knight watches from behind",
+                "caption_html": "<a href=\"../subjects/prince-amaury.html\">Amaury</a> will not let any other hand take the cord. The letter said daylight. <a href=\"../subjects/gautier.html\">Gautier</a> lets him ring a long time before making him stop and eat.",
+                "subjects": ["prince-amaury", "gautier", "the-founders-house-bell"],
+            },
+            {
+                "slug": "leaves-in-its-mouth",
+                "title": "Leaves in its mouth",
+                "alt": "In thick yellow smoke a man holding a spear stands a few paces from a huge feathered animal that regards him with a spray of willow leaves in its beak; a ruined tower shows faintly in the haze",
+                "caption_html": "<a href=\"../subjects/bram.html\">Bram</a> can see where to put it. <em>I am sorry</em>, he says, to nobody who can hear him. The ruin in the haze is the painting&rsquo;s own; the manuscript&rsquo;s clearing has none.",
+                "subjects": ["bram", "the-dragon-of-the-eastern-marches"],
+            },
+            {
+                "slug": "one-cart",
+                "title": "One cart",
+                "alt": "On a grey square a silver-haired young woman in grey stands upright holding a small book, a stooped old knight beside her and a white-robed priest praying, over a cart carrying a wrapped body and an open cask, with a silent crowd behind",
+                "caption_html": "<a href=\"../subjects/aurelia.html\">Aurelia</a> closes the green book and holds it to the front of her gown. <a href=\"../subjects/the-high-cleric.html\">The High Cleric</a> takes her stillness for piety. <em>I have not counted it.</em>",
+                "subjects": ["aurelia", "gautier", "the-high-cleric"],
+            },
+            {
+                "slug": "close-the-book",
+                "title": "Close the book",
+                "alt": "By one candle a silver-haired young woman reaches toward a small leaf-shaped tooth lying on a sheet beside three banded quills and a curved tusk in a silver collar, while a grizzled man with a stick and a closed book looks on",
+                "caption_html": "<a href=\"../subjects/aurelia.html\">Aurelia</a>&rsquo;s hand stops an inch short of the little tooth. <a href=\"../subjects/odo-fenn.html\">Odo Fenn</a> does what he has never done to a book before its column was carried forward.",
+                "subjects": ["aurelia", "odo-fenn"],
+            },
+            {
+                "slug": "i-was-close-by",
+                "title": "I was close by",
+                "alt": "In a sunlit yard by water a bearded man sits on an upturned basket mending a strap with an old goat lying at his feet, a girl with a long braid sings as she sorts beans, and a woman watches from the cottage door",
+                "caption_html": "<a href=\"../subjects/wenna.html\">Wenna</a> asks whether he truly saw the Prince strike it. <em>I was close by</em>, says <a href=\"../subjects/bram.html\">Bram</a>, and <a href=\"../subjects/hild.html\">Hild</a> watches him from the doorway.",
+                "subjects": ["bram", "wenna", "hild", "burr"],
+            },
+        ],
+    },
 ]
 
 LORE = [
@@ -10011,7 +10695,7 @@ LORE = [
         "teaser": "The observers who deliver Catalysts to chosen subjects across worlds, and the Yield Score they file for every case.",
         "definition_html": """<p>A loose, still-forming collective of offices and field agents &mdash; simply &ldquo;observers&rdquo; in the earliest records &mdash; who select subjects across many worlds and deliver a Catalyst directly into their hands, then spend the rest of that subject's life quietly filing reports on what the world does with it. The name &ldquo;Cultivator&rdquo; wasn't settled on until long after the practice began.</p>
           <p>Their field agents are called Envoys, or Observers. Nearly every case has its own, and &mdash; with a single exception on file, an Envoy posted to two cases in succession &mdash; no two are the same person: each works through a numbered &ldquo;deployment archetype&rdquo; and a disguise suited to the world they enter &mdash; a woman on a hilltop, a traveling confectioner, an ordinary old man at the bottom of a hole, a wandering hermit, an ascetic kneeling at a drainage ditch, a court astronomer-priest who keeps a kingdom's calendar from a tower, a shipwreck survivor who has kept the same flooded ruin for a hundred and forty years. Every Envoy on file is listed below.</p>
-          <p>Not every case resolves within a single lifetime: in at least one instance on file, a Catalyst sat untouched in one family's keeping for four centuries before its case ever closed, and the Envoy assigned to it counts eleven centuries of comparable postings behind him. Redundancy is standard practice on others: one Envoy's own field notes cite several thousand comparable seedings, on the reasoning that a single object left in open ground is recovered by its intended finder only slightly more often than it's carried off by a flood, a jackdaw, or a passing child who simply wants it for its color. One Envoy on file sells her entire remaining stock to a single buyer in an ordinary afternoon of trade and is three postings distant before anyone drinks what she sold them. Another looks like a child of twelve, has not aged in four generations, and is forbidden by protocol to do anything about what she logs. A third is recalled from a tower parapet on the one evening he exceeds his instructions, and leaves a lamp burning behind him. Another, a mute stonecutter, dresses both ends of a matched pair of stones, spends thirty-one years as a quarry-hand beside the one that receives, and is asked, in notches drawn in the dust, the one question he may not answer. Another, a rat-catcher with a bait-spoon, breaks open a single clay pot in the broom-scrub of a mountain pass, files three notes, sells nothing, and passes that stonecutter on a quarry road with an exact courtesy. Another, a shrine-keeper whose watch the valley below cannot date, sits beside a spring that copies one man's whole life into the next to drink, and says the same two words to the master who comes to die at it and to the disciple who comes looking for what he left. Another, an Auditor who speaks to no one in the case, watches a marker for more than a decade, keeps finding reasons not to file the one variable that will not fit any category, and closes the terrarium with the variable open. Another, a thin, grey-eyed, slightly lame fletcher, asks a mountain Warden for bread, leaves a bow on her shelf with a guest's courtesy, and then keeps a stall of plain ash arrows at one city gate for more than thirty years, selling every one at the same price, answering every question put to him with the same three words, and withholding, under the Directive, the one true sentence. Another, a tall, gray sexton at a fence of split stakes beside a pit of black stone, unnumbered and embedded in one hollow, waves at the first boat, asks the name of every party that stops, and sets a stone for each, whether or not anything is left to bury, while his duty is to be present, to log, and to let the specimen do what it was built to do. Another, a pilgrim guide in a grey road-cloak, hands a knight at a pilgrims&rsquo; gate a mask wrapped in undyed linen, files three notes the form has no field for, and stands all night in the rain at a muster-field gate with the one word he can only strike through. Another, a mute scavenger with a cart of salvage, sets one grey ingot at a smith&rsquo;s gate for a morning&rsquo;s rice, files two interludes and a closing note in a voice that is not supposed to feel anything, and on three mornings feeds a cat that was never his to feed. Another, an itinerant jade-carver camped against a city wall, is gone before anyone thinks to look for him, keeps three field notes he never submits to the primary record, and sets one finished jade animal, its eyes carved shut, at the corner of his desk. Another, a mute salt porter on a coastal road, lets one pressurized sphere slip from his pack into a ditch beside a roadside cairn, sits at the fortieth riser of a stair of verdicts through three matches and cheers for neither side, files three field notes, and carries a four-second puncture patch that he never uses. And one, a clockmaker in two successive postings, goes on watching his second subject from a rented room two valleys away for eighteen years after the posting has formally ended. One case has none posted in person at all: a network of probes does the delivering, and an analytical office, not a field agent, files the closing log.</p>""",
+          <p>Not every case resolves within a single lifetime: in at least one instance on file, a Catalyst sat untouched in one family's keeping for four centuries before its case ever closed, and the Envoy assigned to it counts eleven centuries of comparable postings behind him. Redundancy is standard practice on others: one Envoy's own field notes cite several thousand comparable seedings, on the reasoning that a single object left in open ground is recovered by its intended finder only slightly more often than it's carried off by a flood, a jackdaw, or a passing child who simply wants it for its color. One Envoy on file sells her entire remaining stock to a single buyer in an ordinary afternoon of trade and is three postings distant before anyone drinks what she sold them. Another looks like a child of twelve, has not aged in four generations, and is forbidden by protocol to do anything about what she logs. A third is recalled from a tower parapet on the one evening he exceeds his instructions, and leaves a lamp burning behind him. Another, a mute stonecutter, dresses both ends of a matched pair of stones, spends thirty-one years as a quarry-hand beside the one that receives, and is asked, in notches drawn in the dust, the one question he may not answer. Another, a rat-catcher with a bait-spoon, breaks open a single clay pot in the broom-scrub of a mountain pass, files three notes, sells nothing, and passes that stonecutter on a quarry road with an exact courtesy. Another, a shrine-keeper whose watch the valley below cannot date, sits beside a spring that copies one man's whole life into the next to drink, and says the same two words to the master who comes to die at it and to the disciple who comes looking for what he left. Another, an Auditor who speaks to no one in the case, watches a marker for more than a decade, keeps finding reasons not to file the one variable that will not fit any category, and closes the terrarium with the variable open. Another, a thin, grey-eyed, slightly lame fletcher, asks a mountain Warden for bread, leaves a bow on her shelf with a guest's courtesy, and then keeps a stall of plain ash arrows at one city gate for more than thirty years, selling every one at the same price, answering every question put to him with the same three words, and withholding, under the Directive, the one true sentence. Another, a tall, gray sexton at a fence of split stakes beside a pit of black stone, unnumbered and embedded in one hollow, waves at the first boat, asks the name of every party that stops, and sets a stone for each, whether or not anything is left to bury, while his duty is to be present, to log, and to let the specimen do what it was built to do. Another, a pilgrim guide in a grey road-cloak, hands a knight at a pilgrims&rsquo; gate a mask wrapped in undyed linen, files three notes the form has no field for, and stands all night in the rain at a muster-field gate with the one word he can only strike through. Another, a mute scavenger with a cart of salvage, sets one grey ingot at a smith&rsquo;s gate for a morning&rsquo;s rice, files two interludes and a closing note in a voice that is not supposed to feel anything, and on three mornings feeds a cat that was never his to feed. Another, an itinerant jade-carver camped against a city wall, is gone before anyone thinks to look for him, keeps three field notes he never submits to the primary record, and sets one finished jade animal, its eyes carved shut, at the corner of his desk. Another, a mute salt porter on a coastal road, lets one pressurized sphere slip from his pack into a ditch beside a roadside cairn, sits at the fortieth riser of a stair of verdicts through three matches and cheers for neither side, files three field notes, and carries a four-second puncture patch that he never uses. Another, a herder posted to the eastern fringe of a forest, counts a colony of feathered giants, files three field notes and corrects no one when a kingdom takes the one that strays for a dragon. And one, a clockmaker in two successive postings, goes on watching his second subject from a rented room two valleys away for eighteen years after the posting has formally ended. One case has none posted in person at all: a network of probes does the delivering, and an analytical office, not a field agent, files the closing log.</p>""",
         # Reader-facing explainer for the Yield Score (canon: Master Guide Section 2.6). Rendered between the
         # Definition and the Envoy roster by lore_detail_body(). Deliberately left out, as secret canon or
         # not scores of record: why the Cultivators keep the score, the top mythologization rung and its
@@ -10131,7 +10815,7 @@ LORE = [
         "slug": "catalyst", "name": "Catalyst", "roster": "catalyst",
         "teaser": "The single object at the center of every case.",
         "definition_html": """<p>The one object a Cultivator puts into a society to see what the society does with it. A Catalyst is rarely dangerous in itself &mdash; a jar of candy, a pair of shoes, a sword no one else can lift, a hole in a hillside, a flask that never lets its contents go cold, a traffic cone, an eight-foot electric eel &mdash; and it arrives with no explanation and no instructions. What matters is everything that happens after: the miracle someone declares, the heresy someone else does, the pride that takes offense, and the office that quietly writes it all down.</p>
-          <p>Each Catalyst belongs to one case, is placed by one Envoy, and is filed under a number and a class of its own. Some are handed to one person, some are slipped into a court, and one is a hundred-level structure left in a hillside for someone to find, and one is a living animal, released into a flooded ruin and left to be found. Redundancy is standard on some cases: one Catalyst was seeded three times over in the same ditch, so that a single unit lost to a flood or an incurious passerby wouldn't end the case before it began. One Catalyst on file grants nothing but another creature's own perception, on loan for a quarter of an hour at a time, and is never once used by the same hand twice. Another is a buried chamber that rebuilds whatever enters it, exact in everything that can be measured. Another, left beneath a threshing-floor, cuts a circle of clear noon with a ruler's edge out of a sky of ash and holds it open for four hundred and twenty-one days. Another is a pair of stones, one in a shrine and one on a village green, that carries whoever lays a bare palm on the first to the second, and no one ever back. Another is a banded fungus, broken open from one sealed clay pot ahead of a migrating swarm, that turns every animal it takes toward the sun and leaves four hundred feet of cliff hung with the dead. Another is a mountain spring, fed by nothing and drained by nothing, that copies the whole memory and skill of the last person to touch it into the next person who drinks, and overwrites itself each time. Another is a prosthetic left hand with eleven fingers, grafted onto a prince over three nights, that a kingdom spends eighteen years deciding is not a hand at all. Another is not an object but a network: a field of dormant probes in the high air over a kingdom that, on a schedule fixed before they were seeded, lets one village at a time sleep its way up to see the shape of its own world, and gives nothing else. Another, likewise not an object, is a dormant condition in one family's blood that, in the instant of great fright, strikes through every branch that ends in its carrier's death and leaves her the one number remaining, and that no one, the carrier included, can summon by wanting. Another is a grown, living bow with thirteen single-use arrows that returns, to whoever draws it and pictures a weather, exactly the weather the picture, taken literally, requires, and settles the difference against air somewhere nearby that nobody has asked for; the first request on file is a nine-year-old's, for a little rain for her dog. Another is a stand of pale stalks taller than a house in a round pit of black stone, a flower that opens at dusk to whoever bends toward its warmth, takes them in about half a minute, and sings them back the next evening in their own voices. Another is a single grey, glassy, mouthless mask, handed to a knight at a pilgrims&rsquo; gate before a forest fire, that fits any head it is strapped to and gives clean air to one wearer at a time. Another is a grey ingot of lattice alloy, handed over at an empu&rsquo;s gate for a morning&rsquo;s rice, that returns each blow struck against it in proportion and, forged into a pair of thirteen-waved kris, settles its whole account on the hand that paid it the moment a contact leaves it nothing to push against. Another is a twelve-meter structural steel H-beam, fallen into a city plaza on a night of storm, that will not be changed by fire and that a dynasty parts, sows through ordinary iron and spends over four generations. Another is a hollow white-and-black match football, let slip into a roadside ditch at the last bend of a salt road, that does exactly what it is struck to do and that a kingdom&rsquo;s court, ballmakers and record of verdicts cannot survive. Every Catalyst on file is listed below.</p>""",
+          <p>Each Catalyst belongs to one case, is placed by one Envoy, and is filed under a number and a class of its own. Some are handed to one person, some are slipped into a court, and one is a hundred-level structure left in a hillside for someone to find, and one is a living animal, released into a flooded ruin and left to be found. Redundancy is standard on some cases: one Catalyst was seeded three times over in the same ditch, so that a single unit lost to a flood or an incurious passerby wouldn't end the case before it began. One Catalyst on file grants nothing but another creature's own perception, on loan for a quarter of an hour at a time, and is never once used by the same hand twice. Another is a buried chamber that rebuilds whatever enters it, exact in everything that can be measured. Another, left beneath a threshing-floor, cuts a circle of clear noon with a ruler's edge out of a sky of ash and holds it open for four hundred and twenty-one days. Another is a pair of stones, one in a shrine and one on a village green, that carries whoever lays a bare palm on the first to the second, and no one ever back. Another is a banded fungus, broken open from one sealed clay pot ahead of a migrating swarm, that turns every animal it takes toward the sun and leaves four hundred feet of cliff hung with the dead. Another is a mountain spring, fed by nothing and drained by nothing, that copies the whole memory and skill of the last person to touch it into the next person who drinks, and overwrites itself each time. Another is a prosthetic left hand with eleven fingers, grafted onto a prince over three nights, that a kingdom spends eighteen years deciding is not a hand at all. Another is not an object but a network: a field of dormant probes in the high air over a kingdom that, on a schedule fixed before they were seeded, lets one village at a time sleep its way up to see the shape of its own world, and gives nothing else. Another, likewise not an object, is a dormant condition in one family's blood that, in the instant of great fright, strikes through every branch that ends in its carrier's death and leaves her the one number remaining, and that no one, the carrier included, can summon by wanting. Another is a grown, living bow with thirteen single-use arrows that returns, to whoever draws it and pictures a weather, exactly the weather the picture, taken literally, requires, and settles the difference against air somewhere nearby that nobody has asked for; the first request on file is a nine-year-old's, for a little rain for her dog. Another is a stand of pale stalks taller than a house in a round pit of black stone, a flower that opens at dusk to whoever bends toward its warmth, takes them in about half a minute, and sings them back the next evening in their own voices. Another is a single grey, glassy, mouthless mask, handed to a knight at a pilgrims&rsquo; gate before a forest fire, that fits any head it is strapped to and gives clean air to one wearer at a time. Another is a grey ingot of lattice alloy, handed over at an empu&rsquo;s gate for a morning&rsquo;s rice, that returns each blow struck against it in proportion and, forged into a pair of thirteen-waved kris, settles its whole account on the hand that paid it the moment a contact leaves it nothing to push against. Another is a twelve-meter structural steel H-beam, fallen into a city plaza on a night of storm, that will not be changed by fire and that a dynasty parts, sows through ordinary iron and spends over four generations. Another is a hollow white-and-black match football, let slip into a roadside ditch at the last bend of a salt road, that does exactly what it is struck to do and that a kingdom&rsquo;s court, ballmakers and record of verdicts cannot survive. Another is a single feathered browser taller than a bell-tower, strayed from a seeded colony into a kingdom that takes it for a dragon and rings its bells against it, which calls it in. Every Catalyst on file is listed below.</p>""",
     },
     {
         "slug": "faith-of-ardwen", "name": "The Faith of Ardwen", "group": "Religion",
@@ -10145,7 +10829,7 @@ LORE = [
         "teaser": "Three gods, or one god wearing three faces &mdash; the Crown has never resolved which.",
         "definition_html": """<p>An old pagan faith built around three supreme gods who may, or may not, be one god wearing three faces &mdash; a contradiction its own believers call the Threefold Mystery and have never been in any hurry to resolve. <strong>Auron</strong> the Father governs heaven, law, kingship, judgment, and oaths; <strong>Elara</strong> the Mother governs earth, birth, fertility, harvest, and hearth; <strong>Solan</strong> the Son governs the sun, fire, youth, passion, and sacrifice. A believer may favor one god over the other two without ever quite denying that all three are, somehow, the same throne. The formula recited at its temples leaves the contradiction standing on purpose: <em>Father above. Mother beneath. Son beside us. Three crowns. One Heaven.</em></p>
           <p>Ritual-heavy and elaborately hierarchical, with wine treated as sacred and pork freely eaten, the Threefold Crown holds that its own throne is the one true one &mdash; a claim that makes its temple politics every bit as susceptible to ambition as any earthly court, and its priesthood just as capable of turning a private grief, or a private embezzlement, into doctrine.</p>""",
-        "appears_html": """<p>Vantashen's state religion in <a href="../cases/0157.html">The Stolen Prince War</a>, where Hierarch <a href="../subjects/doreth.html">Doreth</a> turns a private grief into a war he tells himself is a monument, and the guardian at Level 40 is known to delvers as <a href="../subjects/the-ember-judge.html">the Trial of Solan</a>. In <a href="../cases/4417.html">The Iron Stiletto War</a>, the Order of the Pale Cloth's High Cleric <a href="../subjects/ambrose.html">Ambrose</a> declares a pair of shoes heretical on the Crown's own authority. In <a href="../cases/2140.html">The Third Grain</a>, a legal claim over a county mill is argued and won entirely inside the Crown's own law, under a courtroom ceiling painted with <a href="../subjects/eldest-witness-of-the-writ.html">a judge</a> who has spent thirty years complaining that Auron's three scales were never painted quite level. And in <a href="../cases/2231.html">The Stone of the Clean Hand</a>, a hearth-priest's honest report of a stranger's bow to Solan's Fire and refusal of the feast-pig reaches Hierarch <a href="../subjects/odilo.html">Odilo</a> at Castelmaur, who lays the temple's interdict on a whole lane until its idol is cast down. And in <a href="../cases/1153.html">The Second Hand</a>, the kingdom of Sarkveti keeps the Crown as its faith the way it keeps its terraces, and Hierarch <a href="../subjects/demna.html">Demna</a> of Auron's temple in Tavgora rules, on <a href="../subjects/the-doctrine-of-the-unbroken-hand.html">the Doctrine of the Unbroken Hand</a>, that a prince's grafted hand is not his own. And in <a href="../cases/1268.html">Independent Observation</a>, the Crown is Aldemark's actual government, its Triarchs <a href="../subjects/ansovald.html">Ansovald</a>, <a href="../subjects/adaltrude.html">Adaltrude</a> and <a href="../subjects/sigward.html">Sigward</a> holding the seats of Auron, Elara and Solan, until a decade of dreams of a round world, and an eleventh selection that falls on their own capital, leave them three answers to one fact and the Crown a faith rather than a government. And in <a href="../cases/0202.html">Fossa</a>, the kingdom of Auvarre keeps the Threefold Crown at its temple of Auron in Castelmaur, where Hierarch <a href="../subjects/odilo.html">Odilo</a> weeps sincerely at every response, declares <a href="../subjects/the-accord-of-montclar.html">the Accord of Montclar</a> void on the fifth of Iverin, and is believed by eleven of the realm's seventeen barons. And in <a href="../cases/4181.html">The Sable Skin</a>, the kingdom of Austrenne keeps the Crown as its law of oaths: the Hierarch <a href="../subjects/rothari.html">Rothari</a>, who has presided over the Ordeal of the Third Stroke on the black oak Altar of Oaths eleven times, finds in the Eleventh Clause of the Third Book that if both blades are sound the cause is not for the altar, and after the Law of the Oath-Blade is repealed declares void the verdict of forsworn that <a href="../subjects/landings-priest.html">the Landing's Priest</a> gave against the stranger of <a href="../cases/2231.html">Case 2231</a> with the words &ldquo;He was merely early.&rdquo; The kingdom's map is filed as the <a href="sable-skin.html">Gazetteer of the Sable Skin</a>. And in <a href="../cases/0277.html">The Uncounted Variable</a>, the usurping duke <a href="../subjects/otwin.html">Otwin</a>'s house has kept the Crown through four generations of nominal Vigil piety the way other houses keep an unmarried cousin, and on a sleepless night he kneels, out of practice, not to Auron but to the unhastening goddess of the kingdom he took by force. And in <a href="../cases/0233.html">Only a Little</a>, the Crown sits at Samaghvto, the Place of the Gods, in three temples built within a short walk of one another and a Triple Synod that meets four times a year under protest: <a href="../subjects/gurgen.html">Gurgen</a>, Hierarch of Auron, who keeps a small bronze fountain by his bed; <a href="../subjects/mzia.html">Mzia</a> of Elara, who bakes the feast bread with her own hands; and <a href="../subjects/otar-0233.html">Otar</a> of Solan, who sings the Dawn Hymn and is slightly afraid of the sound of it. Between them they share out twelve living arrows four to a god, as the arithmetic invites, and hand the dead thirteenth, in a velvet casket, to <a href="../subjects/ketevan.html">Ketevan</a>, the Warden of the poorest of thirteen valleys, together with the casting voice, which they think a delicious joke. In <a href="../cases/4467.html">The Mouthless Knight</a>, the three thrones of Auron, Elara and Solan sit in the Hall of Three Seats, a round timber chamber of three identical oak chairs facing inward so that no god is seen to face the door before the others, and when the Mother&rsquo;s grove takes fire they decide that it is not a calamity visited on the faith but an argument conducted within it: <a href="../subjects/gedimas.html">Gedimas</a>, <a href="../subjects/daumantas.html">Daumantas</a> and <a href="../subjects/laimute.html">Laimute</a> proclaim the Rite of the Open Mouth, which sets one of each hearth at its door with the mouth uncovered, and the Mother-Warden signs it knowing exactly what the ink is.</p>""",
+        "appears_html": """<p>Vantashen's state religion in <a href="../cases/0157.html">The Stolen Prince War</a>, where Hierarch <a href="../subjects/doreth.html">Doreth</a> turns a private grief into a war he tells himself is a monument, and the guardian at Level 40 is known to delvers as <a href="../subjects/the-ember-judge.html">the Trial of Solan</a>. In <a href="../cases/4417.html">The Iron Stiletto War</a>, the Order of the Pale Cloth's High Cleric <a href="../subjects/ambrose.html">Ambrose</a> declares a pair of shoes heretical on the Crown's own authority. In <a href="../cases/2140.html">The Third Grain</a>, a legal claim over a county mill is argued and won entirely inside the Crown's own law, under a courtroom ceiling painted with <a href="../subjects/eldest-witness-of-the-writ.html">a judge</a> who has spent thirty years complaining that Auron's three scales were never painted quite level. And in <a href="../cases/2231.html">The Stone of the Clean Hand</a>, a hearth-priest's honest report of a stranger's bow to Solan's Fire and refusal of the feast-pig reaches Hierarch <a href="../subjects/odilo.html">Odilo</a> at Castelmaur, who lays the temple's interdict on a whole lane until its idol is cast down. And in <a href="../cases/1153.html">The Second Hand</a>, the kingdom of Sarkveti keeps the Crown as its faith the way it keeps its terraces, and Hierarch <a href="../subjects/demna.html">Demna</a> of Auron's temple in Tavgora rules, on <a href="../subjects/the-doctrine-of-the-unbroken-hand.html">the Doctrine of the Unbroken Hand</a>, that a prince's grafted hand is not his own. And in <a href="../cases/1268.html">Independent Observation</a>, the Crown is Aldemark's actual government, its Triarchs <a href="../subjects/ansovald.html">Ansovald</a>, <a href="../subjects/adaltrude.html">Adaltrude</a> and <a href="../subjects/sigward.html">Sigward</a> holding the seats of Auron, Elara and Solan, until a decade of dreams of a round world, and an eleventh selection that falls on their own capital, leave them three answers to one fact and the Crown a faith rather than a government. And in <a href="../cases/0202.html">Fossa</a>, the kingdom of Auvarre keeps the Threefold Crown at its temple of Auron in Castelmaur, where Hierarch <a href="../subjects/odilo.html">Odilo</a> weeps sincerely at every response, declares <a href="../subjects/the-accord-of-montclar.html">the Accord of Montclar</a> void on the fifth of Iverin, and is believed by eleven of the realm's seventeen barons. And in <a href="../cases/4181.html">The Sable Skin</a>, the kingdom of Austrenne keeps the Crown as its law of oaths: the Hierarch <a href="../subjects/rothari.html">Rothari</a>, who has presided over the Ordeal of the Third Stroke on the black oak Altar of Oaths eleven times, finds in the Eleventh Clause of the Third Book that if both blades are sound the cause is not for the altar, and after the Law of the Oath-Blade is repealed declares void the verdict of forsworn that <a href="../subjects/landings-priest.html">the Landing's Priest</a> gave against the stranger of <a href="../cases/2231.html">Case 2231</a> with the words &ldquo;He was merely early.&rdquo; The kingdom's map is filed as the <a href="sable-skin.html">Gazetteer of the Sable Skin</a>. And in <a href="../cases/0277.html">The Uncounted Variable</a>, the usurping duke <a href="../subjects/otwin.html">Otwin</a>'s house has kept the Crown through four generations of nominal Vigil piety the way other houses keep an unmarried cousin, and on a sleepless night he kneels, out of practice, not to Auron but to the unhastening goddess of the kingdom he took by force. And in <a href="../cases/0233.html">Only a Little</a>, the Crown sits at Samaghvto, the Place of the Gods, in three temples built within a short walk of one another and a Triple Synod that meets four times a year under protest: <a href="../subjects/gurgen.html">Gurgen</a>, Hierarch of Auron, who keeps a small bronze fountain by his bed; <a href="../subjects/mzia.html">Mzia</a> of Elara, who bakes the feast bread with her own hands; and <a href="../subjects/otar-0233.html">Otar</a> of Solan, who sings the Dawn Hymn and is slightly afraid of the sound of it. Between them they share out twelve living arrows four to a god, as the arithmetic invites, and hand the dead thirteenth, in a velvet casket, to <a href="../subjects/ketevan.html">Ketevan</a>, the Warden of the poorest of thirteen valleys, together with the casting voice, which they think a delicious joke. In <a href="../cases/4467.html">The Mouthless Knight</a>, the three thrones of Auron, Elara and Solan sit in the Hall of Three Seats, a round timber chamber of three identical oak chairs facing inward so that no god is seen to face the door before the others, and when the Mother&rsquo;s grove takes fire they decide that it is not a calamity visited on the faith but an argument conducted within it: <a href="../subjects/gedimas.html">Gedimas</a>, <a href="../subjects/daumantas.html">Daumantas</a> and <a href="../subjects/laimute.html">Laimute</a> proclaim the Rite of the Open Mouth, which sets one of each hearth at its door with the mouth uncovered, and the Mother-Warden signs it knowing exactly what the ink is. In <a href="../cases/0987.html">The Head She Asked For</a>, the Order of the Pale Cloth is the priesthood of Solis, and its <a href="../subjects/the-high-cleric.html">High Cleric</a> rules that the creature in the eastern marches is a stolen crown and orders every village bell rung against it at dawn and at dusk.</p>""",
     },
     {
         "slug": "decree-of-luminescence", "name": "The Decree of Luminescence", "group": "Religion",
@@ -10909,13 +11593,27 @@ def img_stem(c):
     return c.get("image_stem") or c["slug"]
 
 
+def stem_in(c, case=None):
+    """img_stem, or the subject's sheet for `case` where ALSO_IN_SHEETS gives it one."""
+    return ALSO_IN_SHEETS.get(c["slug"], {}).get(case) or img_stem(c)
+
+
+def epithets_in(c, case=None):
+    """The subject's epithets; on another case's page, a subject with its own sheet there (ALSO_IN_SHEETS)
+    carries the ALSO_IN role line instead, so a later title is not printed on an earlier case."""
+    note = appearance_note(c["slug"], case) if case else None
+    if note and case in ALSO_IN_SHEETS.get(c["slug"], {}):
+        return note[0]
+    return c["epithets"]
+
+
 def character_entry_html(c, depth, case=None):
     """One roster row. `case` is the case whose page the row sits on; when the subject is filed
     under another case (ALSO_IN), the row carries that case's note and says where the file is."""
     r = rel(depth)
     href = "%ssubjects/%s.html" % (r, c["slug"])
-    full_src = "%simages/characters/%s.jpg" % (r, img_stem(c))
-    thumb_src = "%simages/characters/%s-thumb.jpg" % (r, img_stem(c))
+    full_src = "%simages/characters/%s.jpg" % (r, stem_in(c, case))
+    thumb_src = "%simages/characters/%s-thumb.jpg" % (r, stem_in(c, case))
     teaser, link = c["teaser"], "Read the full entry"
     note = appearance_note(c["slug"], case) if case else None
     if note:
@@ -10929,7 +11627,7 @@ def character_entry_html(c, depth, case=None):
           <p>%s</p>
           <p class="entry-links"><a class="entry-link" href="%s">%s</a></p>
         </div>
-      </article>""" % (full_src, thumb_src, c["name"], href, c["name"], c["epithets"], teaser, href, link)
+      </article>""" % (full_src, thumb_src, c["name"], href, c["name"], epithets_in(c, case), teaser, href, link)
 
 
 def characters_index_html(book, depth):
@@ -11092,14 +11790,14 @@ def principals_of(b):
     return main, [c for c in chars if c["slug"] not in keep]
 
 
-def character_rec_html(c, depth):
+def character_rec_html(c, depth, case=None):
     r = rel(depth)
-    img = img_stem(c) + "-thumb.jpg"
+    img = stem_in(c, case) + "-thumb.jpg"
     if not os.path.isfile(os.path.join(OUT, "images", "characters", img)):
-        img = img_stem(c) + ".jpg"
+        img = stem_in(c, case) + ".jpg"
     return ('<li class="rec"><a href="%ssubjects/%s.html"><img src="%simages/characters/%s" alt="" loading="lazy">'
             '<span><span class="rec-name">%s</span><span class="rec-meta">%s</span></span></a></li>'
-            % (r, c["slug"], r, img, c["name"], c["epithets"]))
+            % (r, c["slug"], r, img, c["name"], epithets_in(c, case)))
 
 
 def subjects_section_html(b):
@@ -11121,7 +11819,7 @@ def subjects_section_html(b):
             <p><a href="../subjects.html?case=%s">Open the subject index for %s &rarr;</a></p>
           </div>
         </details>""" % (len(extra), "subject" if len(extra) == 1 else "subjects",
-                         "\n".join("              " + character_rec_html(c, 1) for c in extra), b["slug"], b["case_tag"])
+                         "\n".join("              " + character_rec_html(c, 1, b["slug"]) for c in extra), b["slug"], b["case_tag"])
     return out
 
 
@@ -11837,10 +12535,22 @@ def character_detail_body(c, book):
         more += '\n      <section class="subsection related">\n        <h2>Related Subjects</h2>\n        <ul class="recs recs--cast">\n%s\n        </ul>\n      </section>' % "\n".join("          " + character_rec_html(x, 1) for x in subj)
     if recs:
         more += '\n      <section class="subsection related">\n        <h2>Related Records</h2>\n        %s\n      </section>' % related_records_html(recs, 1)
+    portrait = '<a class="lightbox-link" data-group="characters" href="#" data-full="%s"><img class="character-portrait" src="%s" alt="Character reference sheet for %s"></a>' % (full_src, full_src, c["name"])
+    # Further sheets of the same subject: its "extra_sheets", then its ALSO_IN_SHEETS ones.
+    more_sheets = list(c.get("extra_sheets", []))
+    case_tags = dict((x["slug"], x["case_tag"]) for x in BOOKS)
+    more_sheets += [(stem, "Sheet from %s" % case_tags[cs]) for cs, stem in ALSO_IN_SHEETS.get(c["slug"], {}).items()]
+    if more_sheets:
+        parts = [portrait]
+        for stem, label in more_sheets:
+            src = "%simages/characters/%s.jpg" % (r, stem)
+            parts.append('<p class="sheet-label">%s</p>' % label)
+            parts.append('<a class="lightbox-link" data-group="characters" href="#" data-full="%s"><img class="character-portrait" src="%s" alt="Character reference sheet for %s. %s" loading="lazy"></a>' % (src, src, c["name"], label))
+        portrait = '<div class="character-sheets">\n          %s\n        </div>' % "\n          ".join(parts)
     return """    <div class="wrap page-content">
       <a class="back-link" href="%s">&larr; %s &middot; %s</a>
       <div class="character-entry">
-        <a class="lightbox-link" data-group="characters" href="#" data-full="%s"><img class="character-portrait" src="%s" alt="Character reference sheet for %s"></a>
+        %s
         <div>
           <h1>%s</h1>
           <p class="character-epithets">%s</p>
@@ -11851,7 +12561,7 @@ def character_detail_body(c, book):
       </div>
 %s
     </div>
-""" % (book_href, book["case_tag"], book["title"], full_src, full_src, c["name"], c["name"], c["epithets"],
+""" % (book_href, book["case_tag"], book["title"], portrait, c["name"], c["epithets"],
        share_btn("subjects/%s.html" % c["slug"], "%s — %s" % (c["name"], book["case_tag"]), plain(c["teaser"])),
        c["bio_html"], quote_html, more)
 
