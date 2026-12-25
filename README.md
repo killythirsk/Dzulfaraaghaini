@@ -1035,3 +1035,14 @@ Changed:
 
 Totals unchanged: 32 cases, 940 subjects, 314 records. On all 1,320 pages the card type matches the image shape, every structured-data block parses (1,312 checked) and the 12,311 local links on the changed pages resolve. **Not tested:** how X, Facebook or WhatsApp actually render the previews (the build environment cannot reach them, and platforms cache old previews by page address until re-fetched). **Open for the author:** the About sentence is Claude's wording.
 
+### [PENDING] Update — Case 0987 (*The Head She Asked For*): new case with 61 subjects and 15 records
+
+On branch `case-0987-the-head-she-asked-for`, as a pull request. The author shared the Google Drive folder PROMPTWEB and said "insert the case into the repo". The manuscript, the publication file and the original images are not committed, since the repo is public.
+
+Added:
+- **Case 0987** (coming soon): 61 subject pages, 15 records, a Catalyst card (the Dragon of the Eastern Marches) and an Envoy card (Observer 521). Yield Score 60 (Standard), Casualties 174 direct / 1,597 total.
+- **Aurelia and Wren** of Case 4417 are listed on the new case too, keep one page each, and show their Case 0987 sheets there.
+- **The cover is a stand-in** cut from the first painting: the cover file was too large to download.
+- **Home counters:** 33 cases, 1001 subjects, 329 records, 998,625 casualties. Sitemap 1,320 -> 1,397 addresses.
+
+Open questions for the author are listed in `AI-HANDOFF.md` §3 (2026-12-25).

@@ -505,6 +505,10 @@ main { display: block; }
   border: 1px solid var(--rule);
 }
 .character-entry > div { flex: 1 1 14rem; min-width: 0; max-width: 32rem; }
+/* A subject with more than one sheet: the portraits stack in the portrait column. */
+.character-entry > div.character-sheets { flex: 0 0 300px; max-width: 100%; display: flex; flex-direction: column; gap: var(--space-2xs); }
+.character-sheets .character-portrait { width: 100%; }
+.sheet-label { margin: var(--space-xs) 0 0; font: 0.68rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
 .character-epithets {
   font-size: 0.9rem;
   color: var(--ink-soft);
