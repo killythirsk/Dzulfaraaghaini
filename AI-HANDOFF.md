@@ -586,6 +586,14 @@ Everything visual is CSS custom properties at the top of `css/style.css`
 - **Counts and files:** `sitemap.xml` 1,320 -> 1,397 addresses. 139 new pages and stubs, 160 new images. Footer-stamp-only pages were reverted, and the 15 map share images `make_share_images.py` writes were deleted. Self-check: clean build, 8,659 local links on the 152 new and changed pages with 0 broken, no duplicate search addresses; the case page, Aurelia, the dragon, the bell and one record opened in Chrome at 1280 and 390 px with no missing images or sideways scroll.
 - **Still open for the author:** (a) the cover; (b) Aurelia / Wren; (c) the principals; (d) page count, genre, synopsis, purchase link, map, Timeline placement; (e) record titles and captions are Claude's; (f) **two things to check in the material**: manuscript Chapter Nineteen opens "In the month of Eldren of the year four hundred" where Chapter Eighteen and Epilogue iii point to 395, and King Aubric's sheet has a panel of him killed at his desk, where the manuscript has him die of illness in 401. Neither was changed; the Aubric page says so.
 
+**Update (2026-12-26, Case 0987: the real cover, a Timeline row, and one gazetteer shared with Case 4417; branch `case-0987-cover-timeline-gazetteer`).** The author: "i update the cover, its in the folder, and give 0987 the timeline, check the timeline also there is a gazetter too in the folder, it also applied to 4417 gazetter, so delete 4417 current gazetter".
+- **Cover.** The new `0987@0.5x.jpg` (2048x3072) is under the connector's limit; `images/covers/0987.jpg` and its share image are remade from it. The stand-in noted on 2026-12-25 is gone.
+- **Timeline, re-read from T.E_v8 (Chronology tab) on 2026-12-26.** `0987` added at year 737, proposed (band 700-749). Two other rows had moved in the workbook and were brought in line: `4442` 675 -> **740** (band 650 -> 700) and `3001` 850 -> **750** (band 850 -> 750). `4417` 775 -> 753 (same band). `0987` is no longer under "Not yet dated". The workbook's second `1153` row (a continuation not on the site) was again ignored.
+- **Gazetteer.** `iron-stiletto-war` (entry, two map images, share image) is **deleted**; the new entry `solis-and-the-six-provinces` ("Gazetteer of Solis and the Six Provinces", 1254x1254 map) covers Cases 4417 and 0987 and shows a card on both. `archive/` and `lore/` `iron-stiletto-war.html` are now redirect stubs to it.
+- **Place notes** (21, one per label on the map) use only the 4417 pages and the 0987 manuscript. **Nothing on file yet** for: the northern and eastern passes, the northern marches, the Wood, the Six Provinces, the Western Shire, the river parishes, Sedge, Red Stone, Ashmere, the salt coast and Silent Valley. Each says no case filed here describes it.
+- **From the old gazetteer:** its Ironhold, Stonewic and Solis text is carried over; House Vell and the Great Hall are not printed on the new map, so what happens there is now a sentence in the Solis note. "Unknown Lands" and the Greywater crossing are not on the new map and are dropped.
+- **Judgment call to confirm:** the "open marches" note treats the eastern marches of Case 0987 as that open country, and mentions 4417's Corvin, Baron of the Eastern Marches, there. The map prints no "eastern marches".
+
 ## 4. Site map
 
 Nav (same on every page): **Home / Cases / Subjects / Principals / Records / Archive / About / Contact / Search.**
@@ -2266,7 +2274,7 @@ again for slug and image collisions (none).
 
 The author sent two map images and asked for them to go "into something else", not into the subjects or
 records: *Illumaria* (shared by Cases 2365 and 4555) and *The Iron Stiletto War — Gazetteer* (Case 4417).
-They are two new `LORE` entries (`illumaria`, `iron-stiletto-war`) in a new `group: "Gazetteers"`, so
+They are two new `LORE` entries (`illumaria`, `iron-stiletto-war`; the second was replaced on 2026-12-26 by `solis-and-the-six-provinces`, shared with Case 0987) in a new `group: "Gazetteers"`, so
 they are listed on `gazetteers.html` (the Archive and the home page carry one link to it, not the maps). A
 gazetteer entry carries two extra fields: **`map`** (`file`, the image slug under `images/maps/`, and
 `alt`) and **`places`** (a list of `(name, note_html)` pairs). `lore_detail_body` hands any entry with a
@@ -2470,7 +2478,7 @@ sit at the end of `BOOKS`, in the order the author listed them.
 
 Status: **Coming soon** (no purchase link). Added on branch `case-0987-the-head-she-asked-for` from 64 sheets, 15 paintings, the manuscript (revision 8) and the publication file; none of the originals or texts is committed. Religions in the manuscript: the Faith of the Threefold Crown (lore page) and the Faith of the Hundred and Eight Seats (no lore entry).
 
-The premise, from the manuscript: a feathered browser strayed from a seeded colony is taken for a dragon, because every bell of the eastern marches happens to give the call of males of its line. Princess Aurelia of Solis, asked for in marriage before two hundred witnesses, asks Prince Amaury of Lisarre for its head; the hunt loses 377 of 610 men, mostly not to the animal. The cast is 63 subjects (61 filed here, plus Aurelia and Wren from Case 4417), 15 records. See the §3 update of 2026-12-25 for the judgment calls and open questions.
+The premise, from the manuscript: a feathered browser strayed from a seeded colony is taken for a dragon, because every bell of the eastern marches happens to give the call of males of its line. Princess Aurelia of Solis, asked for in marriage before two hundred witnesses, asks Prince Amaury of Lisarre for its head; the hunt loses 377 of 610 men, mostly not to the animal. The cast is 63 subjects (61 filed here, plus Aurelia and Wren from Case 4417), 15 records. See the §3 update of 2026-12-25 for the judgment calls and open questions, and 2026-12-26 for the cover, the Timeline row and the gazetteer shared with Case 4417.
 
 ## 7. What's placeholder / incomplete right now
 
@@ -2585,7 +2593,7 @@ The premise, from the manuscript: a feathered browser strayed from a seeded colo
   page; the principals are Claude's pick; all flagged in §3 and §6.
 - **Case 2112** (*The Reclaiming*) is coming-soon with a 68-subject cast, 15 records, a Catalyst card (the Bone of the Sky Serpent, linked to its subject page, **no class stated**), the Envoy Observer 574 and a Timeline row (year 50), but no map or gazetteer. `pages`, `genre` and `synopsis_html` are placeholders; the principals (9) and the title are open.
 - **Case 4352** (*The Ball Does Not Lie*) is coming-soon with a 39-subject cast (16 + 20 + 3), 13 records, a Catalyst card (the Honest Ball, Mundane Class), an Envoy card (Observer 318, the Salt Porter) and a Timeline row (year 200, proposed), but no map and no gazetteer. `pages`, `genre` and `synopsis_html` are placeholders; the principals (10) and the title are open.
-- **Case 0987** (*The Head She Asked For*) is coming-soon with 61 subjects (plus Aurelia and Wren from 4417), 15 records, a Catalyst and an Envoy card. **The cover is a stand-in slice of a painting.** `pages`, `genre` and `synopsis_html` are placeholders; no map, gazetteer or Timeline row.
+- **Case 0987** (*The Head She Asked For*) is coming-soon with 61 subjects (plus Aurelia and Wren from 4417), 15 records, a Catalyst and an Envoy card. It has the author's cover, a Timeline row (year 737, proposed) and the gazetteer shared with Case 4417 (2026-12-26). `pages`, `genre` and `synopsis_html` are placeholders.
 - **Case 4181** (*The Sable Skin*) is coming-soon with a 54-subject cast, 15 records and a gazetteer, but no catalyst
   or envoy record, page count, genre, synopsis or purchase link (§6). Higaide is the protagonist per the
   author; his page is `higaide` in Case 2231, linked from here and back (§6). Observer 614 and the
@@ -2610,7 +2618,8 @@ The premise, from the manuscript: a feathered browser strayed from a seeded colo
   Kaneyoshi's days in the loft and the Stone's last use disagree with Case 2231 and
   are flagged on the pages and in §6; Vara's hair colour (sheet vs. package notes)
   is open.
-- **Gazetteers** (`illumaria`, `iron-stiletto-war`): six places on these two maps have no
+- **Gazetteer of Solis and the Six Provinces** (4417 and 0987): 12 of its 21 places are unfiled (§3, 2026-12-26).
+- **Gazetteers** (`illumaria`, and `iron-stiletto-war` until it was replaced on 2026-12-26): six places on these two maps had no
   case-file text yet (§6); add notes as manuscripts name them. The 4420 map's six unfiled places
   (Kettish, House Varga, House Tolvin, Thornfield, the western march, the lowlands) were filled
   from the manuscript on 2026-12-01 (§3). The 4420 map's banner still prints the old title (§6).

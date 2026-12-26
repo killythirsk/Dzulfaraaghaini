@@ -1046,3 +1046,15 @@ Added:
 - **Home counters:** 33 cases, 1001 subjects, 329 records, 998,625 casualties. Sitemap 1,320 -> 1,397 addresses.
 
 Open questions for the author are listed in `AI-HANDOFF.md` §3 (2026-12-25).
+
+### [PENDING] Update — Case 0987 cover and Timeline place, and one gazetteer for Cases 4417 and 0987
+
+On branch `case-0987-cover-timeline-gazetteer`, as a pull request, built on `main` after PR #63. The author sent a new cover and a new map in the PROMPTWEB folder and asked for Case 0987 to go on the Timeline and for the new gazetteer to replace the Case 4417 one.
+
+Changed:
+- **Case 0987 cover:** the author's cover replaces the stand-in.
+- **Timeline:** Case 0987 is in Years 700–749. Re-reading the author's workbook also moved Case 4442 from 650–699 to 700–749 and Case 3001 from 850–899 to 750–799.
+- **Gazetteer of Solis and the Six Provinces** (`archive/solis-and-the-six-provinces.html`) replaces the Gazetteer of the Iron Stiletto War and is shared by Cases 4417 and 0987. The old address redirects to it.
+
+Places on the new map that no case on the site describes are marked as such. Details and the open question are in `AI-HANDOFF.md` §3 (2026-12-26).
+

@@ -10871,25 +10871,37 @@ LORE = [
         "appears_html": """<p>Vallombra, at the founding of its religion, is the kingdom of <a href="../cases/2365.html">The Decree of Luminescence</a> (Case 2365). The same kingdom, long after and under the name Illumaria, is the kingdom of <a href="../cases/4555.html">The Vessel of Unmediated Grace</a> (Case 4555). Their shared faith is <a href="decree-of-luminescence.html">the Decree of Luminescence</a>.</p>""",
     },
     {
-        "slug": "iron-stiletto-war", "name": "Gazetteer of the Iron Stiletto War", "group": "Gazetteers",
-        "teaser": "The map of Case 4417: Solis, Ironhold, and the country between them.",
+        "slug": "solis-and-the-six-provinces", "name": "Gazetteer of Solis and the Six Provinces", "group": "Gazetteers",
+        "teaser": "The map of Cases 4417 and 0987: Solis, Ironhold, the Green and Lisarre.",
         "map": {
-            "file": "iron-stiletto-war",
-            "alt": "Parchment map titled The Iron Stiletto War, Gazetteer. The coastal kingdom of Solis, with a castle and Great Hall on the Greywater river, lies south-west; the mountain country of Ironhold lies north-east, with House Vell's keep on the forest line between them; the Stonewic Hills lie to the south, the eastern marches to the east, and a sea with ships lies to the west",
+            "file": "solis-and-the-six-provinces",
+            "alt": "Parchment map titled Solis and the Six Provinces. The sea lies to the west, with Solis on the coast below the river Greywater. Ironhold, the Stonewic Hills, a great wood and the northern, western and eastern passes fill the north; the northern marches, the Green and the open marches stretch east; the Six Provinces, Red Stone and Ashmere lie beyond a dashed border; the Western Shire, the river parishes, Sedge, the salt coast and Silent Valley lie south of Solis, and Lisarre lies at the foot of the map beyond the Gates",
         },
-        "definition_html": """<p>The country of <a href="../cases/4417.html">Case 4417</a>, drawn from the sea inland: Solis on the coast, Ironhold in the mountains to the north-east, and the forest line and the river between them. It is filed here as a gazetteer, not as a subject or a record. The places below are the ones printed on the map; each note is drawn from the case file, and a place the file never mentions is said to be unfiled rather than guessed at.</p>""",
+        "definition_html": """<p>The country of <a href="../cases/4417.html">Case 4417</a> and <a href="../cases/0987.html">Case 0987</a> on one map: Solis on the western sea, Ironhold and the passes to the north, the open marches and the Green to the east, and Lisarre beyond the Gates to the south, with the Six Provinces across the eastern border. It is filed here as a gazetteer, not as a subject or a record. The places below are the ones printed on the map; each note is drawn from the case files, and a place neither file describes is said to be unfiled rather than guessed at.</p>""",
         "places": [
-            ("Unknown Lands", """Printed along the map's northern and southern margins. No case file describes them."""),
-            ("House Vell", """Shown as a keep north of Solis. House Vell commits to Solis in secret, and its Lord, <a href="../subjects/vell.html">Vell</a>, is the brother of <a href="../subjects/isolde.html">Isolde</a> of Ironhold, a connection that matters more to the war than she first realizes. <a href="../subjects/the-third-rider.html">The third rider</a> reaches its hall in Chapter Ten-C."""),
-            ("Ironhold", """The mountain country of Duke <a href="../subjects/aldous.html">Aldous</a> and Duchess <a href="../subjects/beatrice.html">Beatrice</a>, whose steward <a href="../subjects/osric.html">Osric</a> has kept its accounts for three dukes and whose Lord of the Western Passes is <a href="../subjects/fenric.html">Fenric</a>. Beatrice's humiliation at the Great Concord is the war's original grievance. In the siege its army fields <a href="../subjects/the-captain-who-held-the-fire.html">the Captain Who Held the Fire</a>, <a href="../subjects/the-plaster-dust-captain.html">the Plaster-Dust Captain</a>, <a href="../subjects/the-vanguard-captain.html">the Vanguard Captain</a>, <a href="../subjects/the-quartermaster.html">the Quartermaster</a> and the soldiers <a href="../subjects/perrin.html">Perrin</a> and <a href="../subjects/the-second-scalded-soldier.html">the Second Scalded Soldier</a>; <a href="../subjects/the-gate-guard.html">a gate guard</a> carries the sermon's gossip to Osric, having had it from <a href="../subjects/the-wool-merchant.html">a passing wool merchant</a>. A century earlier a minor noblewoman of Ironhold, <a href="../subjects/sera.html">Sera</a>, rode to her own wedding on a sixteen-hand stallion; her marriage was annulled and her name survives as a cautionary footnote."""),
-            ("Solis", """The coastal kingdom of Queen <a href="../subjects/aurelia.html">Aurelia</a>, where <a href="../subjects/vane.html">Vane</a> arrives disguised as a wandering hermit and leaves a pair of chrome heels, and where Chancellor <a href="../subjects/wren.html">Wren</a> has served three monarchs. The siege reaches its walls at the war's end. Its people in the case include the physician <a href="../subjects/aldric.html">Aldric</a>, the baker <a href="../subjects/costa.html">Costa</a>, <a href="../subjects/the-kitchen-girl.html">a kitchen girl</a>, <a href="../subjects/the-jailer.html">a jailer</a> and, after the regency, <a href="../subjects/the-crowned-cousin.html">the Crowned Cousin</a>."""),
-            ("Great Hall", """Shown beneath Solis's castle. Duke <a href="../subjects/aldous.html">Aldous</a> goes into the war's final confrontation here unarmed and offering terms, and is killed in it. <a href="../subjects/aldouss-guard.html">His guard</a>, drawn by the sound past the doors, finds him dead on the floor."""),
-            ("Greywater", """The river that runs west to the sea below Solis's castle. No case file names it."""),
-            ("The Greywater crossing", """Marked with a cross on the river's course. No case file describes it."""),
-            ("Stonewic Hills", """The hills in the south, the quarry barony of <a href="../subjects/rathmore.html">Baron Rathmore</a>, bound to Ironhold by four generations of shared quarrying. He pledges his levies to <a href="../subjects/aldous.html">Aldous</a>&rsquo;s banner in Chapter Eight. The case file places the hills on the same ridge as Ironhold."""),
-            ("The eastern marches", """The country of <a href="../subjects/corvin.html">Baron Corvin</a>, Baron of the Eastern Marches, patient and outwardly neutral while he works every side of the war he helps prolong. <a href="../subjects/corvins-steward.html">His steward</a> finds him the next morning in a study littered with his correspondence, and his lands pass to <a href="../subjects/corvins-cousin.html">a cousin twice removed</a>."""),
+            ("Northern passes", """Marked on the map; no case filed here describes them yet."""),
+            ("Western passes", """The passes held by <a href="../subjects/fenric.html">Fenric</a>, Lord of the Western Passes of Ironhold and husband of <a href="../subjects/isolde.html">Isolde</a>, about as close to a voice for peace as either crown has in Case 4417."""),
+            ("Eastern passes", """Marked on the map; no case filed here describes them yet."""),
+            ("Ironhold", """The mountain country north of Solis. Case 0987 files it as a duchy of forges in the ironsand hills, whose <a href="../subjects/the-duke-of-ironhold-0987.html">Duke</a> never misses a chance to remark upon a neighbour&rsquo;s weakness. In Case 4417 it is the country of Duke <a href="../subjects/aldous.html">Aldous</a> and Duchess <a href="../subjects/beatrice.html">Beatrice</a>, whose steward <a href="../subjects/osric.html">Osric</a> has kept its accounts for three dukes; Beatrice&rsquo;s humiliation at the Great Concord is the war&rsquo;s original grievance. In the siege its army fields <a href="../subjects/the-captain-who-held-the-fire.html">the Captain Who Held the Fire</a>, <a href="../subjects/the-plaster-dust-captain.html">the Plaster-Dust Captain</a>, <a href="../subjects/the-vanguard-captain.html">the Vanguard Captain</a>, <a href="../subjects/the-quartermaster.html">the Quartermaster</a> and the soldiers <a href="../subjects/perrin.html">Perrin</a> and <a href="../subjects/the-second-scalded-soldier.html">the Second Scalded Soldier</a>; <a href="../subjects/the-gate-guard.html">a gate guard</a> carries the sermon&rsquo;s gossip to Osric, having had it from <a href="../subjects/the-wool-merchant.html">a passing wool merchant</a>. A century earlier a minor noblewoman of Ironhold, <a href="../subjects/sera.html">Sera</a>, rode to her own wedding on a sixteen-hand stallion; her marriage was annulled and her name survives as a cautionary footnote."""),
+            ("Stonewic Hills", """The quarry barony of <a href="../subjects/rathmore.html">Baron Rathmore</a>, bound to Ironhold by four generations of shared quarrying. He pledges his levies to <a href="../subjects/aldous.html">Aldous</a>&rsquo;s banner in Chapter Eight of Case 4417, whose file places the hills on the same ridge as Ironhold."""),
+            ("Northern marches", """Marked on the map; no case filed here describes them yet."""),
+            ("Wood", """Marked on the map; no case filed here describes it yet."""),
+            ("Green", """The country the marchfolk call simply the Green, a long day&rsquo;s walk past the last ploughland, which nobody had needed to think about. In Case 0987 <a href="../subjects/the-dragon-of-the-eastern-marches.html">the dragon</a> comes out of it, <a href="../subjects/prince-amaury.html">Prince Amaury</a> goes in after it, and more than half of the army&rsquo;s lost men remain there."""),
+            ("Greywater", """The river that runs west to the sea. Case 0987 places the kingdom of Solis in a fertile bowl south of it."""),
+            ("Solis", """The coastal kingdom, nearly four hundred years old in Case 0987, where <a href="../subjects/aurelia.html">Aurelia</a> is still a princess, <a href="../subjects/king-aubric.html">King Aubric</a> reigns and <a href="../subjects/wren.html">Wren</a> is Secretary of the Chancery. In Case 4417 Aurelia is its Queen and Wren its Chancellor; <a href="../subjects/vane.html">Vane</a> arrives disguised as a wandering hermit and leaves a pair of chrome heels, House Vell commits to the crown in secret, and the siege reaches the walls at the war&rsquo;s end. Duke <a href="../subjects/aldous.html">Aldous</a> walks into the Great Hall unarmed, offering terms, and is killed there. Its people in the case include the physician <a href="../subjects/aldric.html">Aldric</a>, the baker <a href="../subjects/costa.html">Costa</a>, <a href="../subjects/the-kitchen-girl.html">a kitchen girl</a>, <a href="../subjects/the-jailer.html">a jailer</a> and, after the regency, <a href="../subjects/the-crowned-cousin.html">the Crowned Cousin</a>."""),
+            ("Open marches", """The open country east of Solis: the eastern marches of Case 0987, with Stannick at their far edge, whose villages ring <a href="../subjects/the-founders-house-bell.html">the bells</a> that call the dragon. Case 4417 files a <a href="../subjects/corvin.html">Baron of the Eastern Marches</a>, Corvin, patient and outwardly neutral while he works every side of the war."""),
+            ("Six Provinces", """Marked on the map; no case filed here describes them yet."""),
+            ("Western Shire", """Marked on the map; no case filed here describes it yet."""),
+            ("River parishes", """Marked on the map; no case filed here describes them yet."""),
+            ("Sedge", """Marked on the map; no case filed here describes it yet."""),
+            ("Red Stone", """Marked on the map; no case filed here describes it yet."""),
+            ("Ashmere", """Marked on the map; no case filed here describes it yet."""),
+            ("Salt coast", """Marked on the map; no case filed here describes it yet."""),
+            ("Silent Valley", """Marked on the map; no case filed here describes it yet."""),
+            ("Gates", """The two passes south of Solis that the muleteers call the Gates. <a href="../subjects/gautier.html">Gautier</a> buys bootlaces in the market there, <a href="../subjects/sabin.html">Sabin</a> is hired there, and it is there that the histories lose sight of <a href="../subjects/shen-yao.html">Shen Yao</a> (Case 0987)."""),
+            ("Lisarre", """The kingdom beyond the Gates, a country of vineyards, chalk valleys and small fortified manors, and the home of <a href="../subjects/prince-amaury.html">Prince Amaury</a> and his father <a href="../subjects/king-hugues.html">King Hugues</a> (Case 0987)."""),
         ],
-        "appears_html": """<p>The country of <a href="../cases/4417.html">The Iron Stiletto War</a> (Case 4417).</p>""",
+        "appears_html": """<p>The country of <a href="../cases/4417.html">The Iron Stiletto War</a> (Case 4417) and of <a href="../cases/0987.html">The Head She Asked For</a> (Case 0987).</p>""",
     },
     {
         "slug": "vessel-of-the-betrayed-host", "name": "Gazetteer of the Vessel of the Betrayed Host", "group": "Gazetteers",
@@ -12712,7 +12724,7 @@ def gazetteers_page_body():
 
 # ---- timeline page ------------------------------------------------------------------------
 # The working order of the cases that are on this site, curated from the author's timeline workbook
-# (T.E_v8, Chronology tab, read 2026-12-04). Only three things are carried over: the placement, the working
+# (T.E_v8, Chronology tab, read 2026-12-26). Only three things are carried over: the placement, the working
 # grid's own culture label, and whether the placement is the author's or provisional. The workbook's working
 # notes, conflicts and open questions are NOT copied: they discuss unreleased story detail, and the site is public.
 # The workbook is a working file, not canon, so every year here is provisional and is never printed as a date.
@@ -12746,17 +12758,18 @@ TIMELINE = [
     ("0113", 600, "Soninke", "grid"),
     ("1268", 650, "Frank", "grid"),
     ("3115", 650, "Tang", "grid"),
-    ("4442", 675, "Slavic", "proposed"),
     ("2140", 700, "Lombards", "grid"),
     ("4099", 725, "Yamato", "proposed"),
+    ("0987", 737, "Not stated / Frank", "proposed"),
+    ("4442", 740, "Slavic", "proposed"),
     ("0277", 750, "Frank", "grid"),
     ("2231", 750, "Aquitanian", "grid"),
     ("4420", 750, "Not stated", "grid"),
-    ("4417", 775, "Not stated", "proposed"),
+    ("3001", 750, "Arab", "grid"),
+    ("4417", 753, "Not stated", "proposed"),
     ("0202", 800, "Frank", "grid"),
     ("0333", 800, "Italy", "grid"),
     ("4181", 800, "Not stated", "proposed"),
-    ("3001", 850, "Arab", "grid"),
     ("3312", 850, "Yamato", "grid"),
     ("2114", 1400, "Italy", "grid"),
     ("3887", 1450, "Coavdi", "proposed"),
@@ -13097,6 +13110,12 @@ for _old, _new in RETIRED_ARCHIVE.items():
     assert _new in CHAR_INDEX, "RETIRED_ARCHIVE[%s] points at an unknown subject %s" % (_old, _new)
     REDIRECTS["archive/%s.html" % _old] = "../subjects/%s.html" % _new
     REDIRECTS["lore/%s.html" % _old] = "../subjects/%s.html" % _new
+# 2026-12-26: 4417's own map was replaced by one shared with Case 0987; the old addresses lead to it.
+for _old, _new in {"iron-stiletto-war": "solis-and-the-six-provinces"}.items():
+    assert not any(l["slug"] == _old for l in LORE), "retired archive slug %s is in LORE again" % _old
+    assert any(l["slug"] == _new for l in LORE), "no gazetteer called %s" % _new
+    REDIRECTS["archive/%s.html" % _old] = "../archive/%s.html" % _new
+    REDIRECTS["lore/%s.html" % _old] = "../archive/%s.html" % _new
 for _old, _new in RETIRED_SUBJECTS.items():
     assert _old not in CHAR_INDEX, "retired subject slug %s is in use again; pick a new slug" % _old
     assert _new in CHAR_INDEX, "RETIRED_SUBJECTS[%s] points at an unknown subject %s" % (_old, _new)
