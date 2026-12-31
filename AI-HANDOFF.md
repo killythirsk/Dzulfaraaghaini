@@ -594,6 +594,18 @@ Everything visual is CSS custom properties at the top of `css/style.css`
 - **From the old gazetteer:** its Ironhold, Stonewic and Solis text is carried over; House Vell and the Great Hall are not printed on the new map, so what happens there is now a sentence in the Solis note. "Unknown Lands" and the Greywater crossing are not on the new map and are dropped.
 - **Judgment call to confirm:** the "open marches" note treats the eastern marches of Case 0987 as that open country, and mentions 4417's Corvin, Baron of the Eastern Marches, there. The map prints no "eastern marches".
 
+**Update (2026-12-31, Case 5314 added: *It Is Only Wrapping*; home Cases 33 -> 34, Subjects 1001 -> 1074, Records 329 -> 344, Casualties 998,625 -> 1,003,316; branch `case-5314-it-is-only-wrapping`).** The author sent a Google Drive folder with "insert the case into the repo". It held `char/` (73 sheets), `scene/` (15 paintings), the cover `5314@0.5x.jpg`, the manuscript (`Case_5314_The_Weight_of_Wrapping_2026-12-22_1648PM_GMT_7.md`, **revision 7**) and `The_Weight_of_Wrapping_publication.MD`. None of the originals or texts is committed. (The same message's new Case 0333 cover went in separately, PR #65.)
+- **Title.** The manuscript and the canon guide call it *The Weight of Wrapping*; the cover and option 1 of the publication file say **It Is Only Wrapping**, which the site uses. The publication file notes that its other parts keep the old title "because no other has been chosen".
+- **The `5314` entry** is last in `BOOKS`: `coming-soon`, hook "Honesty. Rubbish. Gold. Oath. Ice." (the cover words), Yield Score 84 (Strong), Casualties 1,828 direct / 4,691 total, as printed. `pages`, `genre` and `synopsis_html` are `EDITOR_*` placeholders. Catalyst **The Gold-Bright Sheets** (Trash Class); Envoy **Observer 1087** (cover name Tervo).
+- **73 subjects, 15 records.** `the-pilgrims-5314` carries the suffix to keep the generic slug free. Bios give the manuscript first, then what the sheet draws, with looks and unprinted ages marked as the sheet's; every `<em>` phrase taken from the story, every pull-quote and every record title was checked against the manuscript by script (the two `<em>` lines on Kaisa and Hilja's mother are the sheets' own and say so).
+- **`PRINCIPALS["5314"]`** (Claude's pick, 9): `hilja`, `ahti`, `osmo`, `aili`, `kaisa`, `lauri`, `heikki`, `the-gold-bright-sheets`, `observer-1087`.
+- **Timeline.** Year 250, `proposed`, culture "Finnic tribes", from the Chronology tab of T.E_v8 (v8, 2026-12-30).
+- **Lore sentences.** One sentence each on the Cultivator and Catalyst pages.
+- **No** lore entry for the Faith of the Unspoiled or the Kinfire, no map, no `RELATED_THEMES` or `ALSO_IN` row (nothing on the site shares a subject with it; Case 4902, the other stream of the faith, is not on the site).
+- **Record titles, captions and order are Claude's.** Two paintings depart from the text and their captions or alts say what is drawn: record "Two fingers on the shoulder" gives Hilja a fringed golden shawl, not the cloak; "The fourth telling" has a man pouring, where the keeper of the Hearth is a woman.
+- **For the author to check, in the material:** the manuscript's Chapter Five has "a priest of the old ancestor-rites" and Chapter Eleven says the Kinfire "had no priest" (the priest's sheet prints this itself). Neighbour's sheet says he stole the first sheet from the keepers; in the story he flies down off the ridge with it. Ahti's sheet has Musti wait at the shore until spring; in the story the hound dies six days after him. Kaisa and her mother are drawn much younger than 44, as is Pekka's wife for 40.
+- **Drafting text visible on sheets** (images were not edited): Heikki's Keeper "for the rest of the text"; the Lake-Head of the North prints an "Appearance Notes" production note; Heikki's Servant "(Age) 20"; "Proifle" (Tervo, Osmo's Mother); "Remenbance" (Osmo's Mother); "unfaraid" (Pekka's Wife); "silence with is" (Pekka); "Paitent" (Tapio); "She lay two fingers" (Child at the Sealing); stray or missing quotation marks (Aili, the Boy Who Coughed, the Clerks, the Four Mothers, Kaisa's Father).
+
 ## 4. Site map
 
 Nav (same on every page): **Home / Cases / Subjects / Principals / Records / Archive / About / Contact / Search.**
@@ -2479,6 +2491,12 @@ sit at the end of `BOOKS`, in the order the author listed them.
 Status: **Coming soon** (no purchase link). Added on branch `case-0987-the-head-she-asked-for` from 64 sheets, 15 paintings, the manuscript (revision 8) and the publication file; none of the originals or texts is committed. Religions in the manuscript: the Faith of the Threefold Crown (lore page) and the Faith of the Hundred and Eight Seats (no lore entry).
 
 The premise, from the manuscript: a feathered browser strayed from a seeded colony is taken for a dragon, because every bell of the eastern marches happens to give the call of males of its line. Princess Aurelia of Solis, asked for in marriage before two hundred witnesses, asks Prince Amaury of Lisarre for its head; the hunt loses 377 of 610 men, mostly not to the animal. The cast is 63 subjects (61 filed here, plus Aurelia and Wren from Case 4417), 15 records. See the §3 update of 2026-12-25 for the judgment calls and open questions, and 2026-12-26 for the cover, the Timeline row and the gazetteer shared with Case 4417.
+
+### Book: *It Is Only Wrapping* (Case 5314)
+
+Status: **Coming soon** (no purchase link). Added on branch `case-5314-it-is-only-wrapping` from 73 sheets, 15 paintings, the cover, the manuscript (revision 7) and the publication file; none of the originals or texts is committed. Religions in the manuscript: the Wrapping (northern stream of the Faith of the Unspoiled) and the Kinfire; neither has a lore entry.
+
+The premise, from the manuscript: an Envoy's sack of ration wrappers blows away, and a keeper of a measure-stone who has never said anything she did not believe sews 144 of them to her old cloak to keep the wind out. Because she cannot be lying, the lake-country takes her plain "it is a coat" for modesty, swears its oaths on the cloak and then on the Hall's brass copies, and comes apart when the ice breaks. 73 subjects, 15 records. See the §3 update of 2026-12-31 for the judgment calls and the points to check.
 
 ## 7. What's placeholder / incomplete right now
 

@@ -115,6 +115,7 @@ PRINCIPALS = {
     "2112": ["kutamok", "chuen", "ah-ben", "balam", "tzunun", "ix-kab", "ixtal", "the-bone-of-the-sky-serpent", "observer-574"],
     "4352": ["the-honest-ball", "ix-mucuy", "yuk-chan", "balam-tun", "kan-kuy", "chuen-4352", "chak-ek", "lakam-tok", "yax-pasah", "observer-318"],
     "0987": ["aurelia", "bram", "prince-amaury", "odo-fenn", "gautier", "the-dragon-of-the-eastern-marches", "shen-yao", "sabin", "burr", "observer-521"],
+    "5314": ["hilja", "ahti", "osmo", "aili", "kaisa", "lauri", "heikki", "the-gold-bright-sheets", "observer-1087"],
 }
 
 # Hand-written "Related Cases" links, on top of the automatic ones (same catalyst
@@ -10687,6 +10688,746 @@ BOOKS = [
             },
         ],
     },
+    {
+        "slug": "5314", "title": "It Is Only Wrapping",
+        "status": ["coming-soon"],
+        "cover_file": "5314.jpg",
+        "hook": "Honesty. Rubbish. Gold. Oath. Ice.",
+        "case_tag": "Case 5314",
+        "catalyst": {
+            "name": "The Gold-Bright Sheets",
+            "meta": "Three hundred and seventy-seven wafer wrappers, Trash Class",
+            "page": "subjects/the-gold-bright-sheets.html",
+            "img": "characters/the-gold-bright-sheets-thumb.jpg",
+            "html": "<p>Thin gold film, each sheet the size of a man&rsquo;s palm and lighter than a husk of barley: the wrappers of the nutrient wafers an Envoy eats one a day, loosed from their sack when a gale takes the shed roof and a cord tied wet has dried slack. A hundred and forty-four become a keeper&rsquo;s cloak.</p>"
+        },
+        "envoy": {
+            "name": "Observer 1087",
+            "meta": "A tar-burner on the ridge above the Wind&rsquo;s Mouth",
+            "page": "subjects/observer-1087.html",
+            "img": "characters/observer-1087-thumb.jpg",
+            "html": "<p>Posted for eleven years as Tervo, a tar-burner, he files the loss, is barred from recovering it, and tells the keeper who climbs to ask that the sheet is not his.</p>"
+        },
+        "pages": EDITOR_PAGES,
+        "genre": EDITOR_GENRE,
+        # Scores of record, copied as printed from the manuscript header and closing Custodian
+        # Diagnostic Log (Case 5314, revision 7). Never computed here.
+        "yield_score": {"score": 84, "band": "Strong"},
+        "casualties": {"direct": 1828, "total": 4691},
+        "synopsis_html": EDITOR_SYNOPSIS,
+        "characters": [
+            {
+                "slug": "hilja", "name": "Hilja",
+                "epithets": "Keeper of the measure-stone of Susikorpi &middot; 51, in her fifty-second year &middot; the Plain Woman, the Quiet Woman, later the Keeper, the Wrapped, the Honest One",
+                "teaser": "Says exactly what she knows and not a grain more, and is heard as saying everything.",
+                "bio_html": """<p>In the fifty-one years of her life she has <em>never said a thing she did not believe to be true</em>. She is warm with it, not stern, has a gap between her front teeth and hums while she weighs. She was chosen keeper at twenty-two, after <a href="../subjects/hiljas-mother.html">her mother</a>, and once told the Ruhtinas&rsquo;s <a href="../subjects/the-halls-assessor.html">assessor</a> of the rye hidden under the floor of the <a href="../subjects/lauri.html">Hall-Master&rsquo;s</a> sauna, at the price of a winter on bark. Her one private wish is to taste the Great Water and check that it is salt.</p>
+          <p><a href="../subjects/neighbour.html">Neighbour</a> brings her a sheet of <a href="../subjects/the-gold-bright-sheets.html">gold film</a>. She declares it at <a href="../subjects/the-measure-stone-of-susikorpi.html">the stone</a>, waits the week, asks the only other household within a morning&rsquo;s walk, believes <a href="../subjects/observer-1087.html">its answer</a>, and sews a hundred and forty-four sheets to the outside of her mother&rsquo;s old cloak, to keep the wind out. The shore hears every plain word as modesty. At the Moot she defeats <a href="../subjects/heikki.html">Heikki&rsquo;s</a> trap by adding what she has not weighed, and nine lake-heads swear their oath with a hand near the gold.</p>
+          <p>Dying of a lung fever caught nursing her neighbours, she tells <a href="../subjects/osmo.html">Osmo</a> that she thinks the sheets are wrapping, and tells <a href="../subjects/aili.html">Aili</a> to bury her. She is not buried. She is sealed in birch bark and resin with the cloak across her, poured over with wax, and in Year 41 gilded.</p>
+          <p>The sheet gives her age as the manuscript does and draws a woman of medium height, solid from winter work, with an open warm face, broad cheekbones, a long jaw and braided ash-brown hair going grey, in a grey cloak worked in gold spirals over a brown dress, with a knife at her belt, a knotted net in her hand and the crow on her shoulder.</p>""",
+                "quote": "Bury me. It is only wrapping.",
+            },
+            {
+                "slug": "ahti", "name": "Ahti",
+                "epithets": "Ruhtinas of Lahtimaa &middot; fifth son of the house of Kuusela &middot; 39 at the start",
+                "teaser": "Asks everyone what they ate that morning, remembers the answer, and means every kind word he says.",
+                "bio_html": """<p>The fifth son of a man who owned four better ones, he learned under the Hall&rsquo;s long tables that what a man has eaten is very nearly what he is. He is round, pleasant, attentive and sincere, which makes him more dangerous than a man who only seems so. He keeps <a href="../subjects/musti.html">an old elkhound</a>, warms its blanket every winter morning before the household stirs, and has one child, <a href="../subjects/the-ruhtinass-daughter.html">a daughter</a> who wants a small house by a small water.</p>
+          <p>His realm hangs on one custom, the Honest Measure, and he sees in the <a href="../subjects/the-gold-bright-sheets.html">gold sheets</a> a way to give the habit a body. He brings <a href="../subjects/hilja.html">the keeper</a> to the Moot, locks <a href="../subjects/osmo.html">the Scale-Master&rsquo;s</a> finding in the strong-room, has the cold-house sealed with wax, and has brass sheets made for four hundred measure-stones, which he calls not a forgery but a foundation.</p>
+          <p>He lets <a href="../subjects/the-captain-of-the-levy.html">the levy</a> go into the bogs without ever saying yes, refuses <a href="../subjects/kaisa.html">Kaisa&rsquo;s</a> Counting because he cannot bear to have the dead woman looked at, and calls the Moot onto rotten ice. On the third of Eldren in Year 26 he walks out toward the Found with his hands open, and the lake takes him in his old fur.</p>
+          <p>The sheet gives him thinning sandy-brown hair, a short sandy beard greying at the chin, watchful grey-blue eyes and a shaggy fur over a lake-blue tunic, with a cloudberry rolled between finger and thumb, and gives his age at the Ice as fifty.</p>""",
+                "quote": "Then we are fortunate",
+            },
+            {
+                "slug": "osmo", "name": "Osmo",
+                "epithets": "Scale-Master of Kuusela &middot; Master of Weights and Metals &middot; 44 in Year 15, dies at 70",
+                "teaser": "Tells a prince the truth four times, is thanked each time, and weighs one barleycorn every night.",
+                "bio_html": """<p>Narrow, exact and fastidious, the only official anyone has seen apologise to a balance. He has weighed the same grain of barley each evening for nineteen years, ever since <a href="../subjects/the-priest-of-the-ancestor-rites.html">a priest</a> told him that asking the weight of a soul was impious.</p>
+          <p>He borrows three sheets from <a href="../subjects/hilja.html">the keeper&rsquo;s</a> cloak, clips one corner from each, and finds that they weigh a fortieth of a grain, will not streak a touchstone, and carry sixty-one signs with the same flaw in the fortieth. His finding is one word of substance: <em>Made.</em> <a href="../subjects/ahti.html">The Ruhtinas</a> thanks him. At the deathbed he writes down the only sentence about the sheets that costs him nothing to believe, and he later walks to the Great Water and lays salt on her sill.</p>
+          <p>Ordered to have the brass copied, he mends the fortieth sign in his drawing so that one man can still tell, then cannot tell <a href="../subjects/isto.html">the goldbeater</a> that the drawing is true. He measures the ice before the Moot of Year 26 and is asked not to speak of it. In Year 40 he tells <a href="../subjects/kaisa.html">Kaisa</a> everything, and at the Gilding he slides his register and the three borrowed sheets into the hem. He dies with the horn beam in his hand.</p>
+          <p>The sheet draws a narrow upright man with a high careful face, short dark hair, grey eyes and a good dark wool coat with a plain bronze pin, with his balance, silver pans, spoon, ground crystal, register and barley grain in a small box.</p>""",
+                "quote": "It is salt.",
+            },
+            {
+                "slug": "aili", "name": "Aili",
+                "epithets": "Washer and layer-out of the village dead &middot; 50 at the start",
+                "teaser": "Hears the last sentence right and repeats it, unimproved, for the rest of her life.",
+                "bio_html": """<p><a href="../subjects/hilja.html">Hilja&rsquo;s</a> oldest friend and her opposite: lean, dry, unsentimental, speaking of corpses as of weather. They have argued since school whether it is possible to be too honest. When the keeper says she is going to the ice, Aili tells her, in the doorway with her arms folded, not to catch her death out there.</p>
+          <p>She lays out her friend perfectly for half an hour, and then her hands stop and she is on the floor. She washes her face and finishes. At the cold-house door and before the nine lake-heads she says what was said, that the woman asked to be buried and called the business only wrapping. Nobody calls her a liar. They hear a saint&rsquo;s humility, and the Found later strike her name from the wake-roll as a blasphemer.</p>
+          <p>When no one remains to forbid it she comes with a spade, cannot find where to begin to lift a bier that no one else will touch, and digs in the village ground the grave that will wait for her. She is buried there in Year 33, in plain birch bark, feet to the lake.</p>
+          <p>The sheet gives her hazel eyes, iron-streaked brown hair pinned flat under a cloth, a dry narrow face, a grey shawl over a dun dress, hands reddened by lye water and feet wrapped for the walk to Kuusela, with basin, cloth and spade.</p>""",
+                "quote": "it is only wrapping",
+            },
+            {
+                "slug": "kaisa", "name": "Kaisa",
+                "epithets": "Peat-cutter&rsquo;s daughter of the eastern bogs &middot; 19 at the wake &middot; keeper of the cold-house",
+                "teaser": "Tells one thing that is not so, hears it repeated behind her, and builds a faith on keeping count.",
+                "bio_html": """<p>A thin, red-handed, serious girl who walks a day and a night to the cold-house with a sheet in the breast of her dress. <a href="../subjects/kaisas-father.html">Her father</a> had turned it up with his spade and tossed it aside. With nothing of her own to lay, she says that she found it by herself, someone in the dark says <em>found</em>, and by morning there is a line down the shore path.</p>
+          <p>She applies the law of the lost mitten to the gold and it becomes the rite: find it yourself, declare it, wait a week, lay it on the wax. She keeps the tally on knotted flax in the spiral <a href="../subjects/aili.html">Aili</a> teaches her. She calls the Hall&rsquo;s brass <a href="../subjects/the-forged.html">the Forged</a>, loses her father to the levy, and in Year 25 demands the Counting. After the Ice she stands over the wax with her father&rsquo;s peat-knife and does not cut.</p>
+          <p>In the hot summer of Year 40 she sends for <a href="../subjects/osmo.html">Osmo</a>, hears all of it, and says she has always known. It is she who orders the gold. She dies at sixty-eight in the cold-house with the cord in her hand.</p>
+          <p>The sheet draws a thin woman with a long rough braid, a ragged dark shawl and laced boots, and prints her age as 44, the age the manuscript gives her in Year 40, though the figure looks much younger. Its line <em>Count. Always count. It keeps us alive.</em> is the sheet&rsquo;s own.</p>""",
+                "quote": "she had found by herself",
+            },
+            {
+                "slug": "lauri", "name": "Lauri",
+                "epithets": "Hall-Master of Susikorpi &middot; widower &middot; 56 at the start, dies at 69",
+                "teaser": "Keeps a notched stick for every debt of the dead, and has one he can never cut through.",
+                "bio_html": """<p>A broad, slow, careful headman who keeps birch tally-sticks in his rafters, one for each villager dead in his lifetime, notched with the debts left unpaid and cut clean through at burial so that the dead go into the ground owing nothing. He has cut a hundred and twelve, badly, slowly and without being asked.</p>
+          <p>He witnesses <a href="../subjects/hilja.html">Hilja&rsquo;s</a> first declaration, goes with her to the Moot and leads the sealing, where the resin takes the edge of the cloak and he finds he cannot take it off. On her stick he cuts a single notch, for what the village owes her, and cannot cut it through. When <a href="../subjects/aili.html">Aili</a> asks for four men to carry the Keeper to the ground, that stick is why he does not give the word.</p>
+          <p>In the Hungry Winters he cuts a hundred and thirty-four more, the last five with the heel of his hand, and dies with hers still hanging above him.</p>
+          <p>The sheet draws him heavy and square-faced, with cropped grey-brown hair, a short grizzled beard and deep-set dark grey eyes, in a long dark coat with a tin-buckled belt, with his carving knife and sticks.</p>""",
+                "quote": "He could not cut it through.",
+            },
+            {
+                "slug": "heikki", "name": "Heikki",
+                "epithets": "Lake-head of the Eleventh Water &middot; 58 at the Moot, 68 by Year 25",
+                "teaser": "First to try to trap her and first to swear on her; years later, the flame goes green.",
+                "bio_html": """<p>The most powerful of the three southern lake-heads and the only one who has counted the Hall&rsquo;s spears: lean, wary, clever, with a long upper lip. At the Moot he asks <a href="../subjects/hilja.html">the keeper</a> for the rye count of his own water, hoping her answer will certify a short declaration. She adds that she has weighed none of it. He argues with himself for three days and on the fourth evening swears the Honest Measure with his left hand on the gold-faced cloak.</p>
+          <p>In Year 24 <a href="../subjects/heikkis-servant.html">a servant</a> buys him one of the Hall&rsquo;s scraps at a Wake-Fair; in his own sauna he feeds it to the stove, and it burns green. He sends word that he will say at the Moot a thing that cannot be taken back. On the ice he puts his <a href="../subjects/heikkis-granddaughter.html">granddaughter&rsquo;s</a> mittens on <a href="../subjects/the-bog-girl-with-the-mittens.html">a stranger&rsquo;s child</a>, steps into the ring, says <em>green</em>, and the ice opens. He lives one more winter and tells <a href="../subjects/heikkis-keeper.html">his keeper</a>, who nods and goes on swearing.</p>
+          <p>The sheet draws him fairly tall, with swept-back grey hair, a short grey beard, pale hazel eyes, a dark coat with a fur collar and silver-bossed belt, patterned mittens, and the open door of his sauna.</p>""",
+                "quote": "green",
+            },
+            {
+                "slug": "the-gold-bright-sheets", "name": "The Gold-Bright Sheets",
+                "epithets": "Catalyst of Case 5314 &middot; three hundred and seventy-seven nutrient-wafer wrappers &middot; Trash Class &middot; called the Whisper",
+                "teaser": "Rubbish from one Envoy&rsquo;s daily ration, and the only thing in the lake-country that nobody there could have made.",
+                "bio_html": """<p>Thin gold film, each sheet the size of a man&rsquo;s palm and lighter than a husk of barley, with a band of sixty-one signs along one edge and a small dry sound <em>like rain beginning on birch bark</em>. They are the wrappers of the wafers <a href="../subjects/observer-1087.html">the Observer</a> eats one a day, kept in a sealed sack until collection. On the eleventh day of Iverin a gale takes the shed roof, a hemp cord that was tied wet has dried slack, and all three hundred and seventy-seven go up past the ridge.</p>
+          <p>A hundred and forty-four fall by Susikorpi and are sewn to <a href="../subjects/hilja.html">the keeper&rsquo;s</a> cloak; the rest are carried east. The shore calls them the Whisper, angel-scales, the Shed Light, the skins of the Quiet Woman and a sky-fish&rsquo;s scales. <a href="../subjects/osmo.html">The Scale-Master</a> finds them made, not gold, and finite. They become the Moot&rsquo;s oath, the pilgrim&rsquo;s offering, the model for <a href="../subjects/isto.html">the brass copies</a>, the flash that blinds both hosts on the ice, and at last a layer inside the Keeper&rsquo;s shrine.</p>
+          <p>The sheet shows them as palm-sized gold squares, the full sack, children round one and a figure cloaked in them, and notes that their near-square shape with rounded corners is invented for the art.</p>""",
+                "quote": "like rain beginning on birch bark",
+            },
+            {
+                "slug": "observer-1087", "name": "Observer 1087",
+                "epithets": "Envoy of Case 5314 &middot; passing as Tervo, a tar-burner on the ridge &middot; eleventh year of the posting",
+                "teaser": "Tells one direct falsehood, burns one wrapper a day, and is not supposed to mind.",
+                "bio_html": """<p>An Envoy posted to watch how a loose federation of lake-folk holds a country together on the belief that a weight is a weight. As Tervo he burns pine roots into tar in a turf-covered kiln above the Wind&rsquo;s Mouth and eats one nutrient wafer a day, saving <a href="../subjects/the-gold-bright-sheets.html">the wrappers</a>. He ties the sack with a wet cord, and he files the loss when the gale takes it. The answer is that the incident is now a case and retrieval is barred.</p>
+          <p>When <a href="../subjects/hilja.html">Hilja</a> climbs the ridge and asks whether the sheet is his, the truth would end the case, so he says no; she believes him because he sells honest tar. He stands nine minutes at her bier, sees her words about wrapping disbelieved, records four hundred brass sheets carrying a manufacturer&rsquo;s code on four hundred measure-stones, and attends the Gilding as Tervo&rsquo;s own grandson. His margin notes keep recording what the form does not ask for.</p>
+          <p>The sheet, headed Tervo, gives him an apparent age of about 48, and 30 in the grandson cover: a very steady posture, unremarkable features, flat grey eyes, dull brown hair under a hood and a short brown-grey beard, with tar apron, jar, hemp cord and sealed sack.</p>""",
+                "quote": "He was not supposed to have noticed her teeth.",
+            },
+            {
+                "slug": "the-measure-stone-of-susikorpi", "name": "The Measure-Stone of Susikorpi",
+                "epithets": "A flat slab of grey granite with a ruled scale &middot; in Hilja&rsquo;s front room since her mother&rsquo;s time",
+                "teaser": "Where a found thing is declared, a weight is sworn, and later a scrap is fixed with resin.",
+                "bio_html": """<p>Every weight, tithe-count and bargain in Lahtimaa is sworn at a measure-stone, under the hand of a keeper both parties agree to believe: the Honest Measure, a custom with no founder and no text. Susikorpi&rsquo;s stands in <a href="../subjects/hilja.html">Hilja&rsquo;s</a> front room. The sheets are declared on it, one seven-day wait after another, and on the twenty-second of Deyren it serves as the table for her sealing.</p>
+          <p>After the Moot the Hall fixes a brass scrap to the flat of four hundred such stones, and forbids anyone to scratch, wet, weigh or lift it. The oath passes from the keeper to the thing, and when the Ice takes away belief in the thing, the scraps are pried off and the weights go soft.</p>
+          <p>The sheet draws a rectangular granite slab with notches cut along one edge, one corner rubbed smooth by generations of use and old resin drips, shown in use as the measure is sworn.</p>""",
+                "quote": "Most keepers were merely careful.",
+            },
+            {
+                "slug": "neighbour", "name": "Neighbour",
+                "epithets": "Hooded crow &middot; about 5 at the start &middot; later the first beast of the faith",
+                "teaser": "A thief of shining things who brings home the one that unmakes a country.",
+                "bio_html": """<p>A hooded crow that adopted the eave over <a href="../subjects/hilja.html">Hilja&rsquo;s</a> door three summers earlier and is addressed there with perfect seriousness. It steals anything that shines, and she walks each theft back to its owner with the bird on her shoulder. On the twelfth of Iverin it comes down off the ridge on the wind and drops a <a href="../subjects/the-gold-bright-sheets.html">gold sheet</a> into her palm, and it brings more, morning and dusk.</p>
+          <p>It watches the children take over its invention, rides her shoulder to the sick house and paces the beam all the night she dies. It is buried in Year 24 in a box of lacquered birch lined with scraps, under a stone that says only <em>Neighbour</em>, and the children of Susikorpi leave it fish-skins.</p>
+          <p>The sheet draws a compact crow with black hood, ash-grey body, one ragged tail feather and the gold sheet in its beak. One of its captions says he stole the first sheet from the keepers; in the manuscript he flies down off the ridge with it and drops it into her hand.</p>""",
+                "quote": "it stole anything that shone",
+            },
+            {
+                "slug": "hiljas-mother", "name": "Hilja&rsquo;s Mother",
+                "epithets": "Keeper of the measure-stone before Hilja &middot; dead before the story opens",
+                "teaser": "Leaves her daughter a stone, a cloak and a way of counting in spirals.",
+                "bio_html": """<p>The previous keeper of <a href="../subjects/the-measure-stone-of-susikorpi.html">the stone</a>. She taught <a href="../subjects/hilja.html">her daughter</a> to mend nets in coiled rounds, one stitch, then one more, then two, three, five, eight, because that is how the pine cone grows and the pine cone has never been short of seeds. Her old boots walk the pass after the sheets, and her good winter cloak is what they are sewn to.</p>
+          <p>The sheet puts her age at death at about 62 and draws a short, broad woman with a lined, patient face working by the window and teaching the spiral. Its line, <em>Mend, child. Mend, and remember.</em>, is the sheet&rsquo;s own.</p>""",
+                "quote": "this was how the pine cone grew",
+            },
+            {
+                "slug": "marketta", "name": "Marketta",
+                "epithets": "Villager of Susikorpi &middot; widow",
+                "teaser": "Asks an honest woman whether her dead husband was a good man, and weeps, and laughs.",
+                "bio_html": """<p>When her husband dies she asks <a href="../subjects/hilja.html">Hilja</a> whether he was a good man, and is told that he had been a hard husband and a tender grandfather and that both facts were owed their place. She weeps and then, to her own surprise, laughs. Her household receives Hilja&rsquo;s second-best blankets, and the lung fever takes an infant of it first and <a href="../subjects/markettas-husbands-brother.html">her husband&rsquo;s brother</a> three days later.</p>
+          <p>The sheet makes her about 66, small and rounded, with a soft lined face, white hair under a linen cap and pale blue eyes, holding the blankets.</p>""",
+                "quote": "he had been a hard husband and a tender grandfather",
+            },
+            {
+                "slug": "markettas-husband", "name": "Marketta&rsquo;s Husband",
+                "epithets": "Villager of Susikorpi &middot; dead before the story&rsquo;s autumn",
+                "teaser": "A hard husband and a tender grandfather, and both facts owed their place.",
+                "bio_html": """<p>He is in the manuscript only as the question <a href="../subjects/marketta.html">his widow</a> puts to <a href="../subjects/hilja.html">Hilja</a> and the answer she gives, which goes round the shore for a month as an example of what happens when someone asks her what they do not want answered.</p>
+          <p>The sheet gives him 68 years at death and draws a tall, gaunt man with a stern face softened about the eyes, grey hair and a stiff grey beard, remembered teaching a grandchild about the nets.</p>""",
+                "quote": "a hard husband and a tender grandfather",
+            },
+            {
+                "slug": "the-three-salt-traders", "name": "The Three Salt-Traders",
+                "epithets": "Traders met across Hilja&rsquo;s lifetime",
+                "teaser": "Three men say the Great Water is salt, and she thinks two of them are probably lying.",
+                "bio_html": """<p>Three salt-traders in <a href="../subjects/hilja.html">Hilja&rsquo;s</a> lifetime have told her that the Great Water, south beyond the last of the lakes, is salt from edge to edge. She does not like to believe a thing she cannot check. On her last night she asks <a href="../subjects/osmo.html">the Scale-Master</a> to see to it if she cannot.</p>
+          <p>The sheet draws them as one tall, one squat and one middling, between 30 and 60, with grey, red and black hair and weathered, persuasive faces, leaning in to tell it.</p>""",
+                "quote": "Three traders had told her so.",
+            },
+            {
+                "slug": "the-children-of-susikorpi", "name": "The Children of Susikorpi",
+                "epithets": "The first whisperers",
+                "teaser": "They wash their hands, queue at her door and name the cloak.",
+                "bio_html": """<p>They call it the Whisper, for its sound, and beg to touch it, and <a href="../subjects/hilja.html">Hilja</a>, who cannot lie and will not refuse a child, lets them. They queue on cold mornings with washed hands, lay two fingers on the shoulder, listen and run off shrieking.</p>
+          <p>One of them is <a href="../subjects/the-child-at-the-sealing.html">lifted to the bier</a>. They are the ones who know by touch that true sheets whisper and brass does not, and nobody applies to them.</p>
+          <p>The sheet gives their ages as 4 to 11 and draws flax-to-brown heads and cold-pink, eager faces.</p>""",
+                "quote": "They called it the Whisper",
+            },
+            {
+                "slug": "the-four-mothers", "name": "The Four Mothers",
+                "epithets": "Mothers of Susikorpi",
+                "teaser": "They come for their children and stay, with their eyes lowered.",
+                "bio_html": """<p>On an evening early in Mavren four mothers who have come to collect their children stay standing at the door with their eyes lowered, in a manner <a href="../subjects/hilja.html">Hilja</a> does not care for. To show them there is nothing under the gold but grey wool she begins to unpick a sheet. The youngest child howls, the mothers weep with her, the frost is hard, and she sews it back.</p>
+          <p>The sheet gives them 23 to 36 years, with braided hair under linen caps and tired, reverent faces.</p>""",
+                "quote": "with their eyes lowered",
+            },
+            {
+                "slug": "kyllikki", "name": "Kyllikki",
+                "epithets": "Keeper of the Hearth at the Wind&rsquo;s Mouth",
+                "teaser": "Has heard every story, and likes best the ones nobody has checked.",
+                "bio_html": """<p>A broad, shrewd, tired woman who keeps the only truly warm drinking-house between the Ninth Water and the Fourteenth, at the head of the pass. She has come to hold that the finest stories are the ones no one in the room has yet checked. In her house the cloak crowds out every other subject, the price of salt included, and the taverns agree that the keeper of Susikorpi does not feel the cold and cannot be made to lie.</p>
+          <p>The sheet gives her 52 years, a strong build, shrewd tired eyes, a wide mouth and sleeves pushed to the elbow, at the end of a long day.</p>""",
+                "quote": "the only truly warm place",
+            },
+            {
+                "slug": "the-salt-trader-on-the-sledge", "name": "The Salt-Trader on the Sledge",
+                "epithets": "Salt-trader of the shore road",
+                "teaser": "Carries the tavern&rsquo;s conclusion east, to the one man who will weigh it.",
+                "bio_html": """<p>The Hearth concludes that the Honest Measure itself has been blessed. A salt-trader carries the conclusion east to Kuusela on his sledge, where it is read with attention by <a href="../subjects/osmo.html">the Scale-Master</a>.</p>
+          <p>The sheet makes him 36, compact and quick-grinning, with curly dark hair, a short beard, a fox-fur hat and salt-cracked hands, stamping the snow off his boots among his sacks.</p>""",
+                "quote": "on the sledge of a salt-trader",
+            },
+            {
+                "slug": "the-woodcutter-at-the-hearth", "name": "The Woodcutter at the Hearth",
+                "epithets": "Woodcutter from the eastern bogs",
+                "teaser": "Says it is not gold at all but the frozen sun.",
+                "bio_html": """<p>His contribution to the talk at <a href="../subjects/kyllikki.html">the Hearth</a> is that the sheets are the frozen sun, cast down in the last great frost and kept ever since beneath the ice.</p>
+          <p>The sheet gives him 40 years, thick arms, shaggy black-brown hair, a heavy beard and resin on his sleeves.</p>""",
+                "quote": "it was not gold at all but the frozen sun",
+            },
+            {
+                "slug": "the-clerks-of-the-hall", "name": "The Clerks of the Hall",
+                "epithets": "Two clerks of the Ruhtinas&rsquo;s hall, drinking on the Hall&rsquo;s account",
+                "teaser": "Certain it is a fraud, and not to be drawn on whose.",
+                "bio_html": """<p>At <a href="../subjects/kyllikki.html">the Hearth</a> they say that the gold is undoubtedly a fraud and cannot be induced to say whose. It is also a clerk who names the sheets the Shed Light, and the Hall&rsquo;s clerks who, after the Sitting, set down a meeting that decided nothing as a decision.</p>
+          <p>The sheet draws two men of 29 and 33, one plump and one thin, in matching dark hall coats with ale cups, wax tablet and stylus.</p>""",
+                "quote": "undoubtedly a fraud",
+            },
+            {
+                "slug": "the-fur-buyer", "name": "The Fur-Buyer",
+                "epithets": "Fur-buyer at the Hearth &middot; thirty years in the trade",
+                "teaser": "Waits for the fifth telling before he buys stock.",
+                "bio_html": """<p>A lean grey man who has been drinking by the fire since noon and remarks, to no one, that in thirty years of trading he has noticed a thing is always holiest in the fourth telling, and that he means to wait for the fifth.</p>
+          <p>The sheet makes him 58, long-shanked and creased, with pelts on the road.</p>""",
+                "quote": "holiest in the fourth telling",
+            },
+            {
+                "slug": "pekka", "name": "Pekka",
+                "epithets": "Ferryman of the narrow water below Tuulensuu &middot; widower",
+                "teaser": "Sees the whole boat fill with light, and asks someone to pass the ale.",
+                "bio_html": """<p>He rows <a href="../subjects/hilja.html">Hilja</a> across to return a borrowed lamp. The sun comes over the ridge, the water on both sides turns gold, and he thinks of <a href="../subjects/pekkas-wife.html">his dead wife</a>, who sat in that stern on the last morning of her life and was also entirely unafraid. At the Hearth he says only that the cloak is handsome.</p>
+          <p>The sheet gives him 47 years, powerful shoulders, a broad weathered face, black-brown hair under a felt cap, deep-set blue eyes and a thick dark beard.</p>""",
+                "quote": "he said the cloak was handsome",
+            },
+            {
+                "slug": "pekkas-wife", "name": "Pekka&rsquo;s Wife",
+                "epithets": "The ferryman&rsquo;s dead wife",
+                "teaser": "Sat in the stern on the last morning of her life, unafraid.",
+                "bio_html": """<p>She is in the manuscript as what <a href="../subjects/pekka.html">her husband</a> thinks of when the boat fills with light: she sat where <a href="../subjects/hilja.html">Hilja</a> sits, on the last morning of her life, and had in her way been entirely unafraid.</p>
+          <p>The sheet gives her age at death as 40 and draws a slight woman with wheat-fair hair and grey eyes, facing the shore, though the figure looks much younger than that.</p>""",
+                "quote": "entirely unafraid",
+            },
+            {
+                "slug": "the-priest-of-the-ancestor-rites", "name": "The Priest of the Ancestor-Rites",
+                "epithets": "Priest of the old ancestor-rites",
+                "teaser": "Calls a question impious, and a young man starts weighing barley.",
+                "bio_html": """<p>The young <a href="../subjects/osmo.html">Osmo</a> asks a priest of the old ancestor-rites how much a soul weighs and is told that the question is impious. He has weighed one barleycorn every evening since.</p>
+          <p>The manuscript later says that the Kinfire, the old ancestor-rites of the lake-country, <em>had no priest</em>, and the sheet says so on its face and calls the figure&rsquo;s appearance invented: a frail man of 67 with a pinched, severe face, clouded grey eyes, long white hair and beard and a raised forefinger.</p>""",
+                "quote": "been told that the question was impious",
+            },
+            {
+                "slug": "osmos-clerk", "name": "Osmo&rsquo;s Clerk",
+                "epithets": "Clerk of the weights-house",
+                "teaser": "Rides the sledge to Susikorpi with the Scale-Master and his instruments.",
+                "bio_html": """<p>The manuscript gives him one line: <a href="../subjects/osmo.html">Osmo</a> takes a sledge, a clerk and a small leather case of instruments, and arrives on the sixth day of Carren.</p>
+          <p>The sheet makes him 21, slight and anxious, with a fair bowl-cut, blue eyes and a nose red from cold, blowing on his fingers over the ledger. The scene of him offering his master a warm drink is the sheet&rsquo;s own.</p>""",
+                "quote": "a sledge and a clerk",
+            },
+            {
+                "slug": "ahtis-father", "name": "Ahti&rsquo;s Father",
+                "epithets": "Ruhtinas before the present reign",
+                "teaser": "Owned four better sons than the one who succeeded him.",
+                "bio_html": """<p>He is in the manuscript as the man whose fifth son <a href="../subjects/ahti.html">Ahti</a> is: a father of four better ones, whose <a href="../subjects/ahtis-eldest-brother.html">eldest</a> died of a surfeit of his approval.</p>
+          <p>The sheet gives him about 60 years at death and draws a heavy, tall man with a broad stern face, long iron-grey hair and beard, a thick bronze arm ring and a bearskin, speaking to his sons from the high seat by the fire.</p>""",
+                "quote": "a man who owned four better ones",
+            },
+            {
+                "slug": "ahtis-brother-of-the-fever", "name": "Ahti&rsquo;s Brother, Dead of Fever",
+                "epithets": "Son of the house of Kuusela",
+                "teaser": "One of the four better brothers, taken by a fever.",
+                "bio_html": """<p>One of the four brothers who stood between <a href="../subjects/ahti.html">Ahti</a> and the head of the table. The manuscript gives him the manner of his death, a fever, and no name.</p>
+          <p>The sheet makes him 22, slight and long-limbed, with pale grey eyes and ash-brown hair, lying under a heap of furs with his brothers round him.</p>""",
+                "quote": "one of a fever",
+            },
+            {
+                "slug": "ahtis-brother-lost-through-the-ice", "name": "Ahti&rsquo;s Brother, Lost Through the Ice",
+                "epithets": "Second of the brothers to die",
+                "teaser": "Goes through on a morning when the ice rings under every boot.",
+                "bio_html": """<p>The brother who falls through the spring ice. <a href="../subjects/ahti.html">Ahti</a> remembers it when <a href="../subjects/osmo.html">the Scale-Master</a> brings him the figure for the Moot of Year 26: that morning the ice rang under every boot that tried it, and he knows to the grain what a finger of clear new ice is worth.</p>
+          <p>The sheet makes him 24, lean and athletic, with a nicked eyebrow and fair stubble, in a fur-trimmed coat with an ice pick on a cord.</p>""",
+                "quote": "rang under every boot",
+            },
+            {
+                "slug": "ahtis-brother-of-the-weir", "name": "Ahti&rsquo;s Brother, of the Weir Quarrel",
+                "epithets": "Son of the house of Kuusela",
+                "teaser": "Dies of a quarrel over a fishing-weir that he had been winning.",
+                "bio_html": """<p>One of the four better brothers. The manuscript records him in a clause: he dies of a quarrel over a fishing-weir that he had been winning.</p>
+          <p>The sheet makes him 27, thickset, with a short red-brown beard and scarred knuckles, in a rust-red shirt and leather apron, wet to the knees, with his net and fish knife.</p>""",
+                "quote": "a quarrel over a fishing-weir that he had been winning",
+            },
+            {
+                "slug": "ahtis-eldest-brother", "name": "Ahti&rsquo;s Eldest Brother",
+                "epithets": "Eldest son of the house of Kuusela",
+                "teaser": "Tall, shining, and dead of his father&rsquo;s approval.",
+                "bio_html": """<p>The last of the four better brothers in the manuscript&rsquo;s list: <em>a tall and shining young man</em>, who dies of a surfeit of his <a href="../subjects/ahtis-father.html">father&rsquo;s</a> approval and leaves the seat two deaths nearer the fat, watchful boy under the tables.</p>
+          <p>The sheet gives him 29 years, broad shoulders, an open handsome face, gold-brown hair to the shoulder, clear blue eyes and a clipped golden beard.</p>""",
+                "quote": "a surfeit of his own father",
+            },
+            {
+                "slug": "the-ruhtinass-daughter", "name": "The Ruhtinas&rsquo;s Daughter",
+                "epithets": "Ahti&rsquo;s only child &middot; in her eleventh year at the start &middot; later wife of a northern lake-head",
+                "teaser": "Asks for a small house by a small water, and the line of Kuusela ends in a good kitchen.",
+                "bio_html": """<p>She tells <a href="../subjects/ahti.html">her father</a> firmly that what she wants of her life is a small house by a small water, and he gives his word, not yet seeing how the lakes are to be held together if she has it. At twenty-two, the spring after he drowns, she marries <a href="../subjects/the-lake-head-of-the-north.html">a lake-head of the north</a> with a dowry of two sledges and a hall no one else wants. The line of the fifth son ends with her, quietly, without a historian.</p>
+          <p>The sheet draws a small, sturdy, quick child with a round face like her father&rsquo;s, a firm chin, grey-blue eyes and freckles.</p>""",
+                "quote": "a small house by a small water",
+            },
+            {
+                "slug": "musti", "name": "Musti",
+                "epithets": "Old elkhound of the Ruhtinas &middot; the name passes to later dogs",
+                "teaser": "A prince rises in the dark every winter morning to warm his blanket.",
+                "bio_html": """<p>An old elkhound, grey about the muzzle and stiff in the hips. Before the household stirs, <a href="../subjects/ahti.html">the Ruhtinas of Lahtimaa</a> carries its blanket to the hot stones, holds it there a quarter of an hour and lays it back, so that the first cold of the day should not find the old joints unready. By Year 25 it is the third dog of the name. The one at the Ice barks at the edge of the lead until the spearmen drag it back.</p>
+          <p>The elkhound of Kuusela outlives his master by six days, and <a href="../subjects/the-cook-of-kuusela.html">the cook</a> warms the blanket until the end. The sheet draws a thick-set hound with a wolf-grey coat, cream chest, curled tail and dark amber eyes, aged 12 at the start. Ahti&rsquo;s own sheet has Musti wait at the shore until spring, which the manuscript does not.</p>""",
+                "quote": "should not find the old joints unready",
+            },
+            {
+                "slug": "ahtis-steward", "name": "Ahti&rsquo;s Steward",
+                "epithets": "Steward to the Ruhtinas &middot; at Susikorpi on the twenty-fourth of Carren",
+                "teaser": "Watches his prince do the last half-mile on foot.",
+                "bio_html": """<p><a href="../subjects/ahti.html">The Ruhtinas</a> comes to Susikorpi by sledge with nine attendants and a hamper of smoked whitefish, and astonishes his steward by walking the last half-mile from the shore.</p>
+          <p>The sheet makes him 48, short and stout, with an anxious round face, a grey-fringed bald crown and the hamper list always in his hand. The words it gives him are its own.</p>""",
+                "quote": "a thing that astonished his steward",
+            },
+            {
+                "slug": "the-nine-lake-heads", "name": "The Nine Lake-Heads",
+                "epithets": "Heads of the nine waters",
+                "teaser": "Quarrel for four days, swear for one, and once swear on a coat.",
+                "bio_html": """<p>They meet each winter on the ice of Kirkasvesi in a ring of nine tents, argue over weirs, tithes and drowned boundary-stones, swear the Honest Measure at their own stones and go home. In the fifteenth year they swear, after <a href="../subjects/heikki.html">Heikki</a>, with a hand on <a href="../subjects/hilja.html">the keeper&rsquo;s</a> gold shoulder, and not one of them notices what that implies.</p>
+          <p>Sitting at Kuusela to decide her burial, they believe <a href="../subjects/aili.html">Aili</a> entirely, ask what becomes of an oath whose object goes to the worms, and rise having decided nothing. The sheet gives them ages from 35 to 70, full beards, heavy furs and hands raised against the glare.</p>""",
+                "quote": "The quarrelling had itself become a form of consent.",
+            },
+            {
+                "slug": "the-lake-head-at-the-back", "name": "The Lake-Head at the Back",
+                "epithets": "One of the nine lake-heads",
+                "teaser": "Asks what it is made of, and is told she would be glad to know.",
+                "bio_html": """<p>At the Moot he asks from the back what the cloak is made of. <a href="../subjects/hilja.html">Hilja</a> answers that she has not the faintest idea and would be glad to be told, and the murmur that goes round the tents says <em>humble</em> four times before it says <em>honest</em> once.</p>
+          <p>The sheet draws a large, slow man of 44 with black-brown hair, a bushy black beard and a puzzled frown.</p>""",
+                "quote": "she had not the faintest idea",
+            },
+            {
+                "slug": "the-halls-assessor", "name": "The Hall&rsquo;s Assessor",
+                "epithets": "Assessor of the Ruhtinas",
+                "teaser": "Counts what an honest keeper tells him, and writes down what she will not.",
+                "bio_html": """<p>In <a href="../subjects/hilja.html">Hilja&rsquo;s</a> thirty-first year the Ruhtinas&rsquo;s assessor hears from her exactly what the village holds, and a heavy tithe follows; the next year he finds the stores accurate and modest and remits a third of the levy. At the Moot the Hall&rsquo;s assessor writes down that the Eleventh Water&rsquo;s figure stands unweighed, and the following autumn he goes there with a beam in the bottom of a boat and weighs fourteen hundred sacks.</p>
+          <p>The sheet, which draws one man for these, makes him 45, spare, with a long face and thin lips, among his ledgers.</p>""",
+                "quote": "stood before the Moot as unweighed",
+            },
+            {
+                "slug": "the-sledge-hands", "name": "The Sledge-Hands",
+                "epithets": "Sledge-hands of the Hall and the nine waters",
+                "teaser": "Bring the fever home from one Moot and the children off the ice at another.",
+                "bio_html": """<p>Those who work four days in the tents on the ice in the fifteenth year carry a lung fever back in their chests, and it gets into the pass. At the Ice in Year 26 it is the sledge-hands of the nine waters who haul the hawkers, widows and children off the thick ice by the tents and lose not one.</p>
+          <p>The sheet gives them 18 to 45 years, a heavy build, frosted beards, clay pipes, sheepskins and felt boots, with ropes and sledge poles.</p>""",
+                "quote": "lost not one",
+            },
+            {
+                "slug": "markettas-husbands-brother", "name": "Marketta&rsquo;s Husband&rsquo;s Brother",
+                "epithets": "Elder of the Marketta household &middot; 68",
+                "teaser": "The second of Susikorpi to go in the lung fever.",
+                "bio_html": """<p>The fever comes back from the Moot in the lungs of the sledge-hands. In Susikorpi it takes an infant of <a href="../subjects/marketta.html">the Marketta household</a> first and, three days later, this man, who is sixty-eight.</p>
+          <p>The sheet draws him thin and bent, with wispy white hair and rheumy blue eyes, lying by the hearth under sheepskin while Marketta sits with him.</p>""",
+                "quote": "who was sixty-eight",
+            },
+            {
+                "slug": "the-halls-physician", "name": "The Hall&rsquo;s Physician",
+                "epithets": "Physician of the Hall",
+                "teaser": "Told to keep her alive, as though that were a thing to hold him to.",
+                "bio_html": """<p>An anxious, learned man with a stammer, who comes to Susikorpi in the sledge with <a href="../subjects/osmo.html">the Scale-Master</a> with orders to keep <a href="../subjects/hilja.html">the keeper</a> alive, and says so afterwards at some length.</p>
+          <p>The sheet makes him 41, thin and round-shouldered, wringing his cap.</p>""",
+                "quote": "had been told to keep her alive",
+            },
+            {
+                "slug": "osmos-mother", "name": "Osmo&rsquo;s Mother",
+                "epithets": "Mother of the Scale-Master",
+                "teaser": "Present only as the last time his face did that.",
+                "bio_html": """<p>When <a href="../subjects/osmo.html">Osmo</a> puts the Great Water to his tongue, his face does something it has not done since the death of his mother. The manuscript says no more of her.</p>
+          <p>The sheet gives her age at death as about 58 and draws a slender woman with a narrow, gentle face, coiled silver-brown hair and grey eyes, tucking her son in by candlelight. The bedtime stories are the sheet&rsquo;s own.</p>""",
+                "quote": "since the death of his mother",
+            },
+            {
+                "slug": "kaisas-father", "name": "Kaisa&rsquo;s Father",
+                "epithets": "Peat-cutter of the eastern bogs",
+                "teaser": "Turns up the first far sheet with his spade and tosses it aside.",
+                "bio_html": """<p>At the end of Iverin in the peat-cut he turns up something bright and throws it aside, and <a href="../subjects/kaisa.html">his daughter</a> pockets it. In Year 22 he is still cutting at the end of the same cut, in the third of the villages the levy burns. Kaisa walks out with a hand-cart, brings him home and lays him out with a scrap of his own finding in his fist. She takes it from him and does not know where to put it.</p>
+          <p>The sheet makes him 49 at death, wiry and bent from the cut, with a gaunt, kind face.</p>""",
+                "quote": "turned the thing up with his spade",
+            },
+            {
+                "slug": "the-child-at-the-sealing", "name": "The Child at the Sealing",
+                "epithets": "One of the children who had touched the Whisper",
+                "teaser": "Lays two fingers on the gold, and the room breaks.",
+                "bio_html": """<p>At the sealing on the twenty-second of Deyren <a href="../subjects/the-childs-father.html">her father</a> lifts her to the bench, and she lays two small fingers on the gold. The whisper rises and the silent room breaks. Her fingerprints are on the bier when <a href="../subjects/kaisa.html">the first stranger&rsquo;s</a> sheet is pressed beside them.</p>
+          <p>The sheet makes her 7, small and serious, with flaxen braids, blue eyes and scrubbed hands.</p>""",
+                "quote": "she laid two small fingers on the gold",
+            },
+            {
+                "slug": "the-childs-father", "name": "The Child&rsquo;s Father",
+                "epithets": "Villager of Susikorpi",
+                "teaser": "Lifts his daughter to the bier.",
+                "bio_html": """<p>His one act in the manuscript is to lift <a href="../subjects/the-child-at-the-sealing.html">his daughter</a> to the bench where <a href="../subjects/hilja.html">Hilja</a> lies sealed in bark, so that she can touch the gold.</p>
+          <p>The sheet gives him 34 years, a lean fisherman&rsquo;s build, a long quiet face, light brown hair, a short beard and net-cut fingers. The words it gives him are its own.</p>""",
+                "quote": "by her father",
+            },
+            {
+                "slug": "the-ferrymans-boy", "name": "The Ferryman&rsquo;s Boy",
+                "epithets": "Runner on the bog-road",
+                "teaser": "Carries the news into the eastern bogs through the first night.",
+                "bio_html": """<p>The news of the death goes out by the ferry, the fishermen and the road, and into the eastern bogs by this boy, who runs the bog-road through the first night. <a href="../subjects/kaisa.html">The first stranger</a> arrives from there on the second evening.</p>
+          <p>The sheet makes him 14, long-legged and wiry, with dark blond hair and grey eyes, muddy to the thighs, with a pine torch.</p>""",
+                "quote": "ran the bog-road through the first night",
+            },
+            {
+                "slug": "the-pilgrims-5314", "name": "The Pilgrims",
+                "epithets": "Seekers from the bogs, the lakes and later far villages",
+                "teaser": "They come on foot, by boat and, in two cases, by wheelbarrow.",
+                "bio_html": """<p>By the morning of the third day there is a line in the snow from the cold-house door to the end of the shore path, of people who have been told that the woman is gone and have come to look for what the wind left them. When the thaw brings no burial they keep coming, wait their week in the lean-to and press what they found into the wax. After <a href="../subjects/osmo.html">the Scale-Master</a> they also lay salt on the sill.</p>
+          <p>The sheet draws tired, intent people of all ages, scraps clutched in cloth and, in later years, salt.</p>""",
+                "quote": "in two cases, by wheelbarrow",
+            },
+            {
+                "slug": "the-halls-candle-maker", "name": "The Hall&rsquo;s Candle-Maker",
+                "epithets": "Candle-maker of the Hall",
+                "teaser": "Pours a vat of beeswax over the bier until it has no seam.",
+                "bio_html": """<p>On <a href="../subjects/ahti.html">the Ruhtinas&rsquo;s</a> order he comes the same night with a vat of beeswax and <a href="../subjects/the-candle-makers-boy.html">a boy</a> to hold the lamp, and pours it in long slow ribbons over shroud, resin, pilgrims&rsquo; scraps, gold and grey wool until the whole bier is one smooth thing, for the preservation of the sleeper until the lake-heads can sit.</p>
+          <p>The sheet makes him 53, short, with thick forearms and a broad, calm face, smelling of honey wax.</p>""",
+                "quote": "one smooth, glimmering, seamless thing",
+            },
+            {
+                "slug": "the-candle-makers-boy", "name": "The Candle-Maker&rsquo;s Boy",
+                "epithets": "Lamp boy of the Hall",
+                "teaser": "Hears the last whisper of the cloak and is not believed.",
+                "bio_html": """<p>He holds the lamp while <a href="../subjects/the-halls-candle-maker.html">his master</a> pours. He has never been near anything he was told was holy and has heard the whole story on the sledge. Under the first hot ribbon he hears the film give one small dry sound, waits for the next, and there is none. He does not speak of it until he is old, and then it is not believed that he was there.</p>
+          <p>The sheet makes him 11, thin and wide-eyed, with a ragged straw fringe, a knitted cap, an oversized coat and a singed cuff.</p>""",
+                "quote": "one small dry sound",
+            },
+            {
+                "slug": "the-boy-who-coughed", "name": "The Boy Who Coughed",
+                "epithets": "Child in the line at the cold-house",
+                "teaser": "His cough ends an Envoy&rsquo;s nine minutes.",
+                "bio_html": """<p><a href="../subjects/observer-1087.html">The Observer</a> stands at the foot of the bier longer than the line permits. A boy behind him coughs, and he moves on.</p>
+          <p>The sheet makes him 8, of the eastern bog-folk, slight and snub-nosed with fair matted hair, grey eyes and chapped red cheeks.</p>""",
+                "quote": "a boy behind him coughed",
+            },
+            {
+                "slug": "the-found", "name": "The Found",
+                "epithets": "The first faithful of the eastern bogs",
+                "teaser": "Will not swear on a thing that no one found.",
+                "bio_html": """<p>The pilgrim rite&rsquo;s people, who will not take the Hall&rsquo;s scraps: a scrap no one has found is not a found scrap, and an oath sworn on a thing made in Kuusela is an oath sworn on Kuusela. A household swears instead on its own finding, kept on a pole by the door. When the easy sheets run out their children bring home heavier ones that do not whisper, lost from stones and sledges, and the law of finding does not ask what a lost thing is made of.</p>
+          <p>Fifteen hundred of them walk out to the Ice in Year 26 with their scraps on poles, and nine hundred and thirty drown. Later they hold their own Moot under the eave of the cold-house in a ring of nine lamps, and their scribes write the chronicles. The sheet draws them lean from peat work, weathered and earnest.</p>""",
+                "quote": "a scrap which no one had found was not a found scrap",
+            },
+            {
+                "slug": "kaisas-mother", "name": "Kaisa&rsquo;s Mother",
+                "epithets": "Peat-cutter&rsquo;s wife",
+                "teaser": "Thanks the ground before every cut, and her words become liturgy.",
+                "bio_html": """<p>She is in the manuscript as a habit handed down: <a href="../subjects/kaisa.html">Kaisa</a> says grace to the bog before every scrap she lays, as her mother said it before every cut of peat. The pilgrims behind her take the murmured sentence for liturgy and learn it by heart.</p>
+          <p>The sheet makes her 44, small and strong with a soft round face, a peat basket on her back. She is drawn younger than that, and the blessing it gives her is in the sheet&rsquo;s own words.</p>""",
+                "quote": "as her mother had said it before every cut of peat",
+            },
+            {
+                "slug": "the-keeper-of-kaisas-village", "name": "The Keeper of Kaisa&rsquo;s Village",
+                "epithets": "Keeper of the law of finding in a bog-village",
+                "teaser": "Enforces the law on mittens and nets, and so supplies a religion with its rite.",
+                "bio_html": """<p>The law of finding as this keeper applies it to lost mittens and drowned nets is the one set of rules <a href="../subjects/kaisa.html">Kaisa</a> has ever seen used on a found thing. She carries it over, whole, to the gold.</p>
+          <p>The sheet draws the keeper as a man of 63 with a long white beard, faded blue eyes and spotted skin, standing by a mossy stone.</p>""",
+                "quote": "the law of the lost mitten",
+            },
+            {
+                "slug": "isto", "name": "Isto",
+                "epithets": "Goldbeater of Kuusela &middot; 30 in Year 15",
+                "teaser": "Writes down everything, and finds a cheaper road to the same feeling.",
+                "bio_html": """<p>Thin, quick, tidy and wholly without malice, come to his trade by way of <a href="../subjects/istos-uncle.html">an uncle&rsquo;s</a> debts, he thinks brass leaf the most honest substance in the market. He looks like a clerk with good eyes. When <a href="../subjects/osmo.html">the Scale-Master</a> brings him a drawing of the sixty-one signs he asks whether it is true, learns that it is not, and cuts the flaw a shade deeper than he found it.</p>
+          <p>He beats four hundred scraps for the Hall at a penny each, then sells them at the Wake-Fair as found, with certificates of finding. The night <a href="../subjects/istos-apprentices.html">his apprentices</a> die in the burning of Goldbeaters&rsquo; Row he is at the edge of the peat selling the Found his own brass. He closes the account, moves to the bogs and sells lamp-oil.</p>
+          <p>The sheet draws him thin and tidy with a clerk&rsquo;s face, his locked ledger box beneath the anvil, and gives his age as 37 at the Row.</p>""",
+                "quote": "He wrote down everything.",
+            },
+            {
+                "slug": "istos-uncle", "name": "Isto&rsquo;s Uncle",
+                "epithets": "Uncle of the goldbeater",
+                "teaser": "His debts put his nephew to the anvil.",
+                "bio_html": """<p>He is in the manuscript only as the reason <a href="../subjects/isto.html">Isto</a> came to his trade: by way of an uncle&rsquo;s debts.</p>
+          <p>The sheet makes him 55, paunchy, with loose cheeks and an evasive look, slumped at a bench and fidgeting with tally sticks.</p>""",
+                "quote": "by way of an uncle",
+            },
+            {
+                "slug": "istos-apprentices", "name": "Isto&rsquo;s Apprentices",
+                "epithets": "Apprentices of Goldbeaters&rsquo; Row",
+                "teaser": "Die in an hour on a windless night.",
+                "bio_html": """<p>On the night of the eleventh of Ferren in Year 22 the Row burns from the south end to the north, and ninety-six people die: the goldbeaters&rsquo; apprentices and their wives and a number of pilgrims who had come to buy certificates. Who set it is never established. <a href="../subjects/isto.html">Their master</a> writes up the loss on the road that night.</p>
+          <p>The sheet, under a plural heading, draws one skinny, smoke-eyed youth who sleeps above the shop, and gives the apprentices&rsquo; ages as 13 to 19.</p>""",
+                "quote": "with his own apprentices dead behind him",
+            },
+            {
+                "slug": "the-woman-at-the-wake-fair", "name": "The Woman at the Wake-Fair",
+                "epithets": "Buyer at Isto&rsquo;s stall",
+                "teaser": "Asks whether her scrap was truly found, and is told the truth of a kind.",
+                "bio_html": """<p>She asks <a href="../subjects/isto.html">Isto</a> with real anxiety whether the scrap she is buying has truly been found. He tells her that it has, and it is true, for he has found a customer.</p>
+          <p>The sheet makes her 34, thin, with an anxious, searching face, twisting a coin cloth over two pennies.</p>""",
+                "quote": "he had found a customer",
+            },
+            {
+                "slug": "the-forged", "name": "The Forged",
+                "epithets": "Kaisa&rsquo;s name for the Hall&rsquo;s brass, and later for those who sell and swear on it",
+                "teaser": "A word of pity that becomes a name, and in the end supplies the gold.",
+                "bio_html": """<p><a href="../subjects/kaisa.html">Kaisa</a> first calls the Hall&rsquo;s brass scraps the Forged as a word of pity, as of a child born out of wedlock, and, because nobody corrects her, as a name. By Year 40 it means those who sell and swear on the brass, which has begun to green at the corners. Losing their trade to a rumour of rot, they pay for real gold, the one thing they and <a href="../subjects/the-found.html">the Found</a> ever do together.</p>
+          <p>The sheet draws hall-town folk and traders, guarded faces and green-cornered scraps.</p>""",
+                "quote": "a thing made in Kuusela",
+            },
+            {
+                "slug": "the-steward-in-the-cut", "name": "The Steward in the Cut",
+                "epithets": "Steward of the Hall &middot; dead in the second week of Ferren, Year 22",
+                "teaser": "Found with a scrap of brass in his mouth.",
+                "bio_html": """<p>The Hall sends stewards to collect the tithe the eastern bogs have left unpaid, and the Found turn them back at the edge of the peat. In the spring of Year 22 this one is found in a cut with his throat open and a scrap of brass in his mouth. Then <a href="../subjects/the-captain-of-the-levy.html">the levy</a> marches.</p>
+          <p>The sheet makes him 43, well fed, with a heavy jaw, dark oiled hair and a trimmed black beard, a keeper of tallies who served the Hall without question.</p>""",
+                "quote": "with his throat open and a scrap of brass in his mouth",
+            },
+            {
+                "slug": "the-captain-of-the-levy", "name": "The Captain of the Levy",
+                "epithets": "Captain of the Hall&rsquo;s levy",
+                "teaser": "Is made to eat three eggs before he asks whether he may go into the bogs.",
+                "bio_html": """<p>He comes to the long room before light with the smoke of Goldbeaters&rsquo; Row still in his clothes. <a href="../subjects/ahti.html">The Ruhtinas</a> asks what he has eaten, has three eggs and a good deal of butter fetched, and will hear nothing until they are finished. Then the captain asks whether the levy has leave to go into the bogs. Ahti does not say yes and does not say no, and it is enough. Three villages burn and three hundred and twenty-one die.</p>
+          <p>The sheet makes him 37, tall and heavy-shouldered, with a broken nose and a short dark beard, iron cap, quilted coat, spear and belt axe.</p>""",
+                "quote": "He had not said no. It was enough.",
+            },
+            {
+                "slug": "heikkis-servant", "name": "Heikki&rsquo;s Servant",
+                "epithets": "Servant in Heikki&rsquo;s house",
+                "teaser": "Buys a scrap at a Wake-Fair and is not told why.",
+                "bio_html": """<p>In Year 24 <a href="../subjects/heikki.html">Heikki</a> buys, at a Wake-Fair and through a servant who is not told why, one of the scraps the Hall&rsquo;s foresters were said to have gathered in the eastern spruce. It burns green.</p>
+          <p>The sheet makes him 20, short and quick, with a plain, incurious face.</p>""",
+                "quote": "who was not told why",
+            },
+            {
+                "slug": "heikkis-keeper", "name": "Heikki&rsquo;s Keeper",
+                "epithets": "Keeper of the Eleventh Water&rsquo;s stone",
+                "teaser": "Nods kindly, and goes on swearing.",
+                "bio_html": """<p><a href="../subjects/heikki.html">Heikki</a> does not tell him what he has seen for more than a year. After the Ice he tells him at last that the scraps the Hall sent burned green, and is nodded at kindly by a man who has sworn on his own for eleven years and goes on swearing. The brass on that stone is among the few that nobody ever pries off.</p>
+          <p>The sheet makes him 49, heavyset and slow, with a placid wide face.</p>""",
+                "quote": "went on swearing",
+            },
+            {
+                "slug": "heikkis-granddaughter", "name": "Heikki&rsquo;s Granddaughter",
+                "epithets": "Kin of the lake-head of the Eleventh Water",
+                "teaser": "Knits a pair of mittens at six that a stranger&rsquo;s child will wear off the ice.",
+                "bio_html": """<p>She knitted <a href="../subjects/heikki.html">her grandfather</a> the mittens he has worn every winter since she was six. At the Ice he takes them from his sleeve and puts them on <a href="../subjects/the-bog-girl-with-the-mittens.html">a bog-girl</a> without a word.</p>
+          <p>The sheet puts her at 18 at the Ice, slim, with a bright heart-shaped face, waiting by the lake with mittens in her lap.</p>""",
+                "quote": "that his granddaughter had knitted for him",
+            },
+            {
+                "slug": "the-bog-girl-with-the-mittens", "name": "The Bog-Girl with the Mittens",
+                "epithets": "Child of the bogs &middot; 5 at the Ice",
+                "teaser": "Tells the story for sixty years without knowing whose mittens they were.",
+                "bio_html": """<p>A child of five in a coat too thin for the day, in the ring at the Ice. <a href="../subjects/heikki.html">A stranger</a> puts his mittens on her in the crush. An hour later <a href="../subjects/the-spearman-at-the-lead.html">a spearman</a> lifts her out whole at the edge of the lead with them still on. She grows up in the bogs and tells the story for sixty years.</p>
+          <p>The sheet draws her very small, with short white-blond hair, pale blue eyes, lips blue with cold and mittens far too large.</p>""",
+                "quote": "with the mittens still on",
+            },
+            {
+                "slug": "the-spearman-at-the-lead", "name": "The Spearman at the Lead",
+                "epithets": "Spearman of the Hall",
+                "teaser": "Lifts the mittened child out of the lake.",
+                "bio_html": """<p>An hour into the breaking of the ice he lifts <a href="../subjects/the-bog-girl-with-the-mittens.html">the bog-girl</a> out whole from the edge of the lead.</p>
+          <p>The sheet makes him 24, long-armed, with red-blond hair, green eyes, a patchy beard and rime on his lashes. Its picture of him carrying her on to the hall goes beyond the manuscript.</p>""",
+                "quote": "lifted out whole by a spearman",
+            },
+            {
+                "slug": "the-child-on-the-hearth-step", "name": "The Child on the Hearth-Step",
+                "epithets": "Child of the Ninth Water keeper&rsquo;s household",
+                "teaser": "Says the thing children have been saying for ten years, on the night it can be heard.",
+                "bio_html": """<p>Told off for crying over the drowned and sitting on the hearth-step ever since, the child remarks in the plain voice of children that the scrap on the stone has never once whispered. <a href="../subjects/the-keeper-on-the-ninth-water.html">The keeper</a> takes it off with the back of a chisel. It is the first to come off.</p>
+          <p>The sheet makes the child 8, with fair tousled hair and eyes swollen from crying.</p>""",
+                "quote": "the scrap on the stone had never once whispered",
+            },
+            {
+                "slug": "the-keeper-on-the-ninth-water", "name": "The Keeper on the Ninth Water",
+                "epithets": "A village keeper the histories do not trouble to name",
+                "teaser": "Prises the first scrap off a stone, and the weights go soft.",
+                "bio_html": """<p>On the evening the news of the Ice comes in, <a href="../subjects/the-child-on-the-hearth-step.html">a child of his household</a> says what he has been told by one child after another for ten winters, and this time he applies it, with the back of a chisel, while the household watches. He does it from no malice and no new belief: the lake has just shown him what it costs to be believed.</p>
+          <p>The sheet makes him 46, square and big-handed, with a heavy tired face and a thick brown beard.</p>""",
+                "quote": "with the back of a chisel",
+            },
+            {
+                "slug": "the-lake-head-of-the-north", "name": "The Lake-Head of the North",
+                "epithets": "Husband of the Ruhtinas&rsquo;s daughter",
+                "teaser": "Marries the last of the line of Kuusela.",
+                "bio_html": """<p>In the spring after the Ice <a href="../subjects/the-ruhtinass-daughter.html">the Ruhtinas&rsquo;s daughter</a>, twenty-two, is married to him with a dowry of two sledges and a hall that no one else wanted.</p>
+          <p>The sheet makes him 31, solid and fair, with grey eyes and a short beard, and says on its face that the manuscript gives no description and the look is invented.</p>""",
+                "quote": "a hall that no one else wanted",
+            },
+            {
+                "slug": "the-pilgrim-at-the-post", "name": "The Pilgrim at the Post",
+                "epithets": "Pilgrim asleep at the cold-house",
+                "teaser": "Wakes to the sentence the creed will keep, and repeats it.",
+                "bio_html": """<p><a href="../subjects/kaisa.html">Kaisa</a> comes out with her father&rsquo;s knife unused, bars the door and tells the pilgrim sleeping against the post that to open the Keeper would be to count her. The pilgrim, who has walked a long way, receives it with great reverence, and repeats it.</p>
+          <p>The sheet makes him a man of 38, long and lean, with a blistered, devout face, a ragged beard and worn-through shoes.</p>""",
+                "quote": "to open the Keeper would be to count her",
+            },
+            {
+                "slug": "the-cook-of-kuusela", "name": "The Cook of Kuusela",
+                "epithets": "Cook of the Hall",
+                "teaser": "Keeps warming the old dog&rsquo;s blanket in an empty Hall.",
+                "bio_html": """<p>After the Ice <a href="../subjects/musti.html">the elkhound</a> outlives its master by six days, and the cook warms its blanket every dawn until the end, at the great cold hearth. Then there is nobody left to do it.</p>
+          <p>The sheet draws a broad, heavy-armed woman of 56 with grey hair in a knotted kerchief, a linen apron and fire tongs.</p>""",
+                "quote": "the cook warmed his blanket every dawn until the end",
+            },
+            {
+                "slug": "the-pilgrim-woman", "name": "The Pilgrim Woman",
+                "epithets": "Pilgrim from the north &middot; of no theological sophistication",
+                "teaser": "Says aloud, in the doorway, what it smells of.",
+                "bio_html": """<p>In the hot summer of Year 40 the wax parts along its seam. In the second week of Garren she comes to lay a found scrap and says that it smells of the cold-house at home. The Found do not answer her, and <a href="../subjects/kaisa.html">Kaisa</a> goes white.</p>
+          <p>The sheet makes her 45, sturdy and frank, with iron-blond hair under a cap, blue eyes and a ruddy face.</p>""",
+                "quote": "it smelled of the cold-house at home",
+            },
+            {
+                "slug": "tapio", "name": "Tapio",
+                "epithets": "Goldbeater &middot; Isto&rsquo;s old journeyman &middot; 50 at the Gilding",
+                "teaser": "Says that leaf can be laid over wax, and that it had better be real gold.",
+                "bio_html": """<p>A stooped man who was on the road with <a href="../subjects/isto.html">his master</a> the night the Row burned, sold lamp-oil beside him through the Hungry Winters and now runs a shop of nine journeymen at the edge of the peat. Asked whether leaf can be laid over wax, he says after a long silence that it can, and that brass would green in the damp and no one could then say they had not been warned. A hundred thousand leaves go on in nine days.</p>
+          <p>The sheet draws him lean and stooped, with a long patient face, thin grey hair, brown eyes, gold flecks on his forearms and gilder&rsquo;s cushion, knife and brush, and puts him at 32 when the Row burns.</p>""",
+                "quote": "a stooped man of fifty",
+            },
+            {
+                "slug": "the-elder-child-at-the-shrine", "name": "The Elder Child at the Shrine",
+                "epithets": "Child in the lean-to, two hundred years after the Ice",
+                "teaser": "Tells a smaller one that the Keeper will speak.",
+                "bio_html": """<p><a href="../subjects/the-girl-of-seven.html">A girl of seven</a> lays two fingers on the gold and listens because an older child has told her that the Keeper will speak.</p>
+          <p>The sheet makes the older child a gangly boy of 10, freckled and knowing, with sandy hair, green-grey eyes and a gap where a tooth fell, whispering behind his hand.</p>""",
+                "quote": "she had been told by an older child that the Keeper would speak",
+            },
+            {
+                "slug": "the-girl-of-seven", "name": "The Girl of Seven",
+                "epithets": "Pilgrim from a village in the north &middot; two hundred years after the Ice",
+                "teaser": "Carries a true sheet to the shrine, hears nothing and says nothing.",
+                "bio_html": """<p>On the two-hundredth winter after the Ice she walks the Finding with a scrap from the crotch of a spruce, wrapped in a handkerchief, and a pinch of salt. It is not green at the corners; it weighs nothing and whispers in her closed hand. She waits her week, lays it on the gold and puts two fingers on the shoulder. There is nothing. She tells no one, and the shrine takes her silence for awe.</p>
+          <p>The sheet draws her small and thin, with a pointed chin and a grave mouth, in a cloak and felted boots.</p>""",
+                "quote": "There was nothing.",
+            },
+        ],
+        "scenes": [
+            {
+                "slug": "a-single-glittering-exhalation",
+                "title": "A single glittering exhalation",
+                "alt": "Under a grey storm sky a hooded, grey-bearded man stands in the wreckage of a shed beside a turf-covered kiln, an empty sack in his hands, while a long stream of small gold squares pours upward over the spruce",
+                "caption_html": "The shed roof goes, the slack cord gives, and three hundred and seventy-seven <a href=\"../subjects/the-gold-bright-sheets.html\">sheets</a> rise past the ridge <em>in a single glittering exhalation</em>. <a href=\"../subjects/observer-1087.html\">The Observer</a> does not run.",
+                "subjects": ["observer-1087", "the-gold-bright-sheets"],
+            },
+            {
+                "slug": "dropped-into-her-palm",
+                "title": "Dropped into her palm",
+                "alt": "A woman with greying hair stands smiling in a cottage doorway with her hand raised as a hooded crow on the beam above lets a small piece of gold fall into it, fallen timber and a lake behind",
+                "caption_html": "<a href=\"../subjects/neighbour.html\">Neighbour</a> waits to be told he has done something magnificent. <a href=\"../subjects/hilja.html\">Hilja</a> tells him he is a thief and holds up her hand, and he <em>dropped into her palm a sheet of something gold.</em>",
+                "subjects": ["hilja", "neighbour", "the-gold-bright-sheets"],
+            },
+            {
+                "slug": "the-shape-of-a-pine-cone",
+                "title": "The shape of a pine cone",
+                "alt": "By firelight a grey-haired woman stitches gold in a spiral onto a grey cloak spread over a block, a bowl of gold pieces beside her, a ruled stone at her elbow and a crow at the window",
+                "caption_html": "Eleven evenings, one sheet, then another, then two and three and five, <em>in the shape of a pine cone laid on its side</em>. <a href=\"../subjects/hilja.html\">Hilja</a> is making a coat.",
+                "subjects": ["hilja", "neighbour", "the-measure-stone-of-susikorpi", "the-gold-bright-sheets"],
+            },
+            {
+                "slug": "two-fingers-on-the-shoulder",
+                "title": "Two fingers on the shoulder",
+                "alt": "A line of small children bundled in winter clothes waits outside a log house with icicles while the first reaches out to touch the shoulder of a smiling woman seated in a golden fringed shawl",
+                "caption_html": "<a href=\"../subjects/the-children-of-susikorpi.html\">The children</a> come with washed hands, and each <em>laid two fingers on the shoulder of the cloak</em> and listens to it speak. The painting gives <a href=\"../subjects/hilja.html\">Hilja</a> a golden shawl for the cloak.",
+                "subjects": ["hilja", "the-children-of-susikorpi"],
+            },
+            {
+                "slug": "the-fourth-telling",
+                "title": "The fourth telling",
+                "alt": "In a low timber tavern men lean over a table, one pointing and one writing in a book, while a big moustached man pours from a jug and another listens beside the fire",
+                "caption_html": "The cloak reaches <a href=\"../subjects/kyllikki.html\">the Hearth at the Wind&rsquo;s Mouth</a> and acquires a trade. A <a href=\"../subjects/the-fur-buyer.html\">fur-buyer</a> remarks that a thing is always holiest in <em>the fourth telling</em>. The man pouring here is not the manuscript&rsquo;s keeper of the house, who is a woman.",
+                "subjects": ["kyllikki", "the-fur-buyer", "the-clerks-of-the-hall", "the-woodcutter-at-the-hearth", "the-salt-trader-on-the-sledge"],
+            },
+            {
+                "slug": "everything-he-knew",
+                "title": "Everything he knew",
+                "alt": "By one candle a lean man holds a small horn beam balance with silver pans over a table of bowls, a flask, a ground crystal and an open book, a forge glowing behind him",
+                "caption_html": "<a href=\"../subjects/osmo.html\">Osmo</a> shuts himself in with three borrowed sheets for eleven days, <em>doing to them everything he knew</em>.",
+                "subjects": ["osmo", "the-gold-bright-sheets"],
+            },
+            {
+                "slug": "the-blanket-to-the-hot-stones",
+                "title": "The blanket to the hot stones",
+                "alt": "In a dark timber hall a bearded man in furs kneels at the hearth holding a blanket to the heat while an old grey hound lies watching him",
+                "caption_html": "Before anyone stirs, <a href=\"../subjects/ahti.html\">the Ruhtinas</a> carries <a href=\"../subjects/musti.html\">Musti&rsquo;s</a> blanket <em>to the hot stones</em>. No chronicle records it.",
+                "subjects": ["ahti", "musti"],
+            },
+            {
+                "slug": "a-field-of-light",
+                "title": "A field of light",
+                "alt": "On a sunlit frozen lake ringed with pointed tents a woman in a hooded cloak of gold squares stands with a crow on her shoulder while fur-clad men raise their hands against the glare",
+                "caption_html": "The <a href=\"../subjects/the-nine-lake-heads.html\">lake-heads</a> walk into <em>a field of light</em>, and several put up their hands as against a blow. <a href=\"../subjects/hilja.html\">Hilja</a> has not wished for it.",
+                "subjects": ["hilja", "neighbour", "the-nine-lake-heads", "heikki"],
+            },
+            {
+                "slug": "she-thought-they-were-wrapping",
+                "title": "She thought they were wrapping",
+                "alt": "A feverish woman lies smiling against pillows while a man on a stool beside her writes in a book by lamplight, a gold cloak hung by the bed and a crow on the beam",
+                "caption_html": "<a href=\"../subjects/osmo.html\">Osmo</a> asks what she thinks, and <a href=\"../subjects/hilja.html\">the keeper</a>, allowed to say it is only that, says <em>she thought they were wrapping</em>.",
+                "subjects": ["hilja", "osmo", "neighbour"],
+            },
+            {
+                "slug": "a-sheet-of-gold-film",
+                "title": "A sheet of gold film",
+                "alt": "At an open door at dusk a thin young woman offers a crumpled gold sheet to a heavy bearded man holding a lantern, a long wrapped bier on the floor between them",
+                "caption_html": "<a href=\"../subjects/kaisa.html\">Kaisa</a> cannot find the first word, and only draws from her dress <em>a sheet of gold film</em>. <a href=\"../subjects/lauri.html\">The Hall-Master</a> tells her she may lay it on the bark.",
+                "subjects": ["kaisa", "lauri"],
+            },
+            {
+                "slug": "one-small-dry-sound",
+                "title": "One small dry sound",
+                "alt": "A bearded man pours a glowing stream of wax from a copper vessel over a long wrapped bier while a boy holds a small lamp and leans close",
+                "caption_html": "<a href=\"../subjects/the-halls-candle-maker.html\">The candle-maker</a> pours, and <a href=\"../subjects/the-candle-makers-boy.html\">the boy with the lamp</a> hears the film give <em>one small dry sound</em> and waits for the next.",
+                "subjects": ["the-halls-candle-maker", "the-candle-makers-boy"],
+            },
+            {
+                "slug": "the-spoon-to-his-tongue",
+                "title": "The spoon to his tongue",
+                "alt": "On a stony shore under a grey evening sky a man in a dark coat and cap tastes from a silver spoon beside a balance set on a rock, a boat drawn up behind him",
+                "caption_html": "<a href=\"../subjects/osmo.html\">The Scale-Master</a> weighs the Great Water, and then puts <em>the spoon to his tongue</em>. It is salt, and she is not there to be told.",
+                "subjects": ["osmo", "hilja"],
+            },
+            {
+                "slug": "whether-the-drawing-was-true",
+                "title": "Whether the drawing was true",
+                "alt": "In a workshop stacked with metal leaf a young man in an apron holds up a drawing and a small gold square and looks at an official in a dark blue coat and cap, whose mouth is slightly open",
+                "caption_html": "<a href=\"../subjects/isto.html\">Isto</a> holds drawing and sheet together and asks <em>whether the drawing was true</em>. <a href=\"../subjects/osmo.html\">Osmo</a> cannot say of a wrong figure that it is right.",
+                "subjects": ["isto", "osmo"],
+            },
+            {
+                "slug": "one-knot-one-knot",
+                "title": "One knot, one knot",
+                "alt": "A young woman sits among reeds knotting a long length of flax while two dark lines of people with raised standards face each other across breaking ice",
+                "caption_html": "<a href=\"../subjects/kaisa.html\">Kaisa</a> stops among the last reeds, and when the first plate tilts she begins to count, <em>one knot, one knot</em>. The flax runs out long before the column does.",
+                "subjects": ["kaisa", "the-found"],
+            },
+            {
+                "slug": "a-single-seamless-skin-of-gold",
+                "title": "A single seamless skin of gold",
+                "alt": "In a stone room gilders lay broad leaves of gold along a long white bier on trestles with fine brushes, while a woman with clasped hands, a hooded man and children look on",
+                "caption_html": "Gilders work in rounds from the head to the feet until the whole long shape lies under <em>a single seamless skin of gold</em>.",
+                "subjects": ["tapio", "kaisa", "observer-1087", "the-found", "the-forged"],
+            },
+        ],
+    },
 ]
 
 LORE = [
@@ -10695,7 +11436,7 @@ LORE = [
         "teaser": "The observers who deliver Catalysts to chosen subjects across worlds, and the Yield Score they file for every case.",
         "definition_html": """<p>A loose, still-forming collective of offices and field agents &mdash; simply &ldquo;observers&rdquo; in the earliest records &mdash; who select subjects across many worlds and deliver a Catalyst directly into their hands, then spend the rest of that subject's life quietly filing reports on what the world does with it. The name &ldquo;Cultivator&rdquo; wasn't settled on until long after the practice began.</p>
           <p>Their field agents are called Envoys, or Observers. Nearly every case has its own, and &mdash; with a single exception on file, an Envoy posted to two cases in succession &mdash; no two are the same person: each works through a numbered &ldquo;deployment archetype&rdquo; and a disguise suited to the world they enter &mdash; a woman on a hilltop, a traveling confectioner, an ordinary old man at the bottom of a hole, a wandering hermit, an ascetic kneeling at a drainage ditch, a court astronomer-priest who keeps a kingdom's calendar from a tower, a shipwreck survivor who has kept the same flooded ruin for a hundred and forty years. Every Envoy on file is listed below.</p>
-          <p>Not every case resolves within a single lifetime: in at least one instance on file, a Catalyst sat untouched in one family's keeping for four centuries before its case ever closed, and the Envoy assigned to it counts eleven centuries of comparable postings behind him. Redundancy is standard practice on others: one Envoy's own field notes cite several thousand comparable seedings, on the reasoning that a single object left in open ground is recovered by its intended finder only slightly more often than it's carried off by a flood, a jackdaw, or a passing child who simply wants it for its color. One Envoy on file sells her entire remaining stock to a single buyer in an ordinary afternoon of trade and is three postings distant before anyone drinks what she sold them. Another looks like a child of twelve, has not aged in four generations, and is forbidden by protocol to do anything about what she logs. A third is recalled from a tower parapet on the one evening he exceeds his instructions, and leaves a lamp burning behind him. Another, a mute stonecutter, dresses both ends of a matched pair of stones, spends thirty-one years as a quarry-hand beside the one that receives, and is asked, in notches drawn in the dust, the one question he may not answer. Another, a rat-catcher with a bait-spoon, breaks open a single clay pot in the broom-scrub of a mountain pass, files three notes, sells nothing, and passes that stonecutter on a quarry road with an exact courtesy. Another, a shrine-keeper whose watch the valley below cannot date, sits beside a spring that copies one man's whole life into the next to drink, and says the same two words to the master who comes to die at it and to the disciple who comes looking for what he left. Another, an Auditor who speaks to no one in the case, watches a marker for more than a decade, keeps finding reasons not to file the one variable that will not fit any category, and closes the terrarium with the variable open. Another, a thin, grey-eyed, slightly lame fletcher, asks a mountain Warden for bread, leaves a bow on her shelf with a guest's courtesy, and then keeps a stall of plain ash arrows at one city gate for more than thirty years, selling every one at the same price, answering every question put to him with the same three words, and withholding, under the Directive, the one true sentence. Another, a tall, gray sexton at a fence of split stakes beside a pit of black stone, unnumbered and embedded in one hollow, waves at the first boat, asks the name of every party that stops, and sets a stone for each, whether or not anything is left to bury, while his duty is to be present, to log, and to let the specimen do what it was built to do. Another, a pilgrim guide in a grey road-cloak, hands a knight at a pilgrims&rsquo; gate a mask wrapped in undyed linen, files three notes the form has no field for, and stands all night in the rain at a muster-field gate with the one word he can only strike through. Another, a mute scavenger with a cart of salvage, sets one grey ingot at a smith&rsquo;s gate for a morning&rsquo;s rice, files two interludes and a closing note in a voice that is not supposed to feel anything, and on three mornings feeds a cat that was never his to feed. Another, an itinerant jade-carver camped against a city wall, is gone before anyone thinks to look for him, keeps three field notes he never submits to the primary record, and sets one finished jade animal, its eyes carved shut, at the corner of his desk. Another, a mute salt porter on a coastal road, lets one pressurized sphere slip from his pack into a ditch beside a roadside cairn, sits at the fortieth riser of a stair of verdicts through three matches and cheers for neither side, files three field notes, and carries a four-second puncture patch that he never uses. Another, a herder posted to the eastern fringe of a forest, counts a colony of feathered giants, files three field notes and corrects no one when a kingdom takes the one that strays for a dragon. And one, a clockmaker in two successive postings, goes on watching his second subject from a rented room two valleys away for eighteen years after the posting has formally ended. One case has none posted in person at all: a network of probes does the delivering, and an analytical office, not a field agent, files the closing log.</p>""",
+          <p>Not every case resolves within a single lifetime: in at least one instance on file, a Catalyst sat untouched in one family's keeping for four centuries before its case ever closed, and the Envoy assigned to it counts eleven centuries of comparable postings behind him. Redundancy is standard practice on others: one Envoy's own field notes cite several thousand comparable seedings, on the reasoning that a single object left in open ground is recovered by its intended finder only slightly more often than it's carried off by a flood, a jackdaw, or a passing child who simply wants it for its color. One Envoy on file sells her entire remaining stock to a single buyer in an ordinary afternoon of trade and is three postings distant before anyone drinks what she sold them. Another looks like a child of twelve, has not aged in four generations, and is forbidden by protocol to do anything about what she logs. A third is recalled from a tower parapet on the one evening he exceeds his instructions, and leaves a lamp burning behind him. Another, a mute stonecutter, dresses both ends of a matched pair of stones, spends thirty-one years as a quarry-hand beside the one that receives, and is asked, in notches drawn in the dust, the one question he may not answer. Another, a rat-catcher with a bait-spoon, breaks open a single clay pot in the broom-scrub of a mountain pass, files three notes, sells nothing, and passes that stonecutter on a quarry road with an exact courtesy. Another, a shrine-keeper whose watch the valley below cannot date, sits beside a spring that copies one man's whole life into the next to drink, and says the same two words to the master who comes to die at it and to the disciple who comes looking for what he left. Another, an Auditor who speaks to no one in the case, watches a marker for more than a decade, keeps finding reasons not to file the one variable that will not fit any category, and closes the terrarium with the variable open. Another, a thin, grey-eyed, slightly lame fletcher, asks a mountain Warden for bread, leaves a bow on her shelf with a guest's courtesy, and then keeps a stall of plain ash arrows at one city gate for more than thirty years, selling every one at the same price, answering every question put to him with the same three words, and withholding, under the Directive, the one true sentence. Another, a tall, gray sexton at a fence of split stakes beside a pit of black stone, unnumbered and embedded in one hollow, waves at the first boat, asks the name of every party that stops, and sets a stone for each, whether or not anything is left to bury, while his duty is to be present, to log, and to let the specimen do what it was built to do. Another, a pilgrim guide in a grey road-cloak, hands a knight at a pilgrims&rsquo; gate a mask wrapped in undyed linen, files three notes the form has no field for, and stands all night in the rain at a muster-field gate with the one word he can only strike through. Another, a mute scavenger with a cart of salvage, sets one grey ingot at a smith&rsquo;s gate for a morning&rsquo;s rice, files two interludes and a closing note in a voice that is not supposed to feel anything, and on three mornings feeds a cat that was never his to feed. Another, an itinerant jade-carver camped against a city wall, is gone before anyone thinks to look for him, keeps three field notes he never submits to the primary record, and sets one finished jade animal, its eyes carved shut, at the corner of his desk. Another, a mute salt porter on a coastal road, lets one pressurized sphere slip from his pack into a ditch beside a roadside cairn, sits at the fortieth riser of a stair of verdicts through three matches and cheers for neither side, files three field notes, and carries a four-second puncture patch that he never uses. Another, a herder posted to the eastern fringe of a forest, counts a colony of feathered giants, files three field notes and corrects no one when a kingdom takes the one that strays for a dragon. Another, a tar-burner on a ridge who has tied one knot some ten thousand times, loses three hundred and seventy-seven wafer wrappers to a wet cord, is barred from fetching them back, and is not supposed to have noticed the gap in a woman&rsquo;s front teeth. And one, a clockmaker in two successive postings, goes on watching his second subject from a rented room two valleys away for eighteen years after the posting has formally ended. One case has none posted in person at all: a network of probes does the delivering, and an analytical office, not a field agent, files the closing log.</p>""",
         # Reader-facing explainer for the Yield Score (canon: Master Guide Section 2.6). Rendered between the
         # Definition and the Envoy roster by lore_detail_body(). Deliberately left out, as secret canon or
         # not scores of record: why the Cultivators keep the score, the top mythologization rung and its
@@ -10815,7 +11556,7 @@ LORE = [
         "slug": "catalyst", "name": "Catalyst", "roster": "catalyst",
         "teaser": "The single object at the center of every case.",
         "definition_html": """<p>The one object a Cultivator puts into a society to see what the society does with it. A Catalyst is rarely dangerous in itself &mdash; a jar of candy, a pair of shoes, a sword no one else can lift, a hole in a hillside, a flask that never lets its contents go cold, a traffic cone, an eight-foot electric eel &mdash; and it arrives with no explanation and no instructions. What matters is everything that happens after: the miracle someone declares, the heresy someone else does, the pride that takes offense, and the office that quietly writes it all down.</p>
-          <p>Each Catalyst belongs to one case, is placed by one Envoy, and is filed under a number and a class of its own. Some are handed to one person, some are slipped into a court, and one is a hundred-level structure left in a hillside for someone to find, and one is a living animal, released into a flooded ruin and left to be found. Redundancy is standard on some cases: one Catalyst was seeded three times over in the same ditch, so that a single unit lost to a flood or an incurious passerby wouldn't end the case before it began. One Catalyst on file grants nothing but another creature's own perception, on loan for a quarter of an hour at a time, and is never once used by the same hand twice. Another is a buried chamber that rebuilds whatever enters it, exact in everything that can be measured. Another, left beneath a threshing-floor, cuts a circle of clear noon with a ruler's edge out of a sky of ash and holds it open for four hundred and twenty-one days. Another is a pair of stones, one in a shrine and one on a village green, that carries whoever lays a bare palm on the first to the second, and no one ever back. Another is a banded fungus, broken open from one sealed clay pot ahead of a migrating swarm, that turns every animal it takes toward the sun and leaves four hundred feet of cliff hung with the dead. Another is a mountain spring, fed by nothing and drained by nothing, that copies the whole memory and skill of the last person to touch it into the next person who drinks, and overwrites itself each time. Another is a prosthetic left hand with eleven fingers, grafted onto a prince over three nights, that a kingdom spends eighteen years deciding is not a hand at all. Another is not an object but a network: a field of dormant probes in the high air over a kingdom that, on a schedule fixed before they were seeded, lets one village at a time sleep its way up to see the shape of its own world, and gives nothing else. Another, likewise not an object, is a dormant condition in one family's blood that, in the instant of great fright, strikes through every branch that ends in its carrier's death and leaves her the one number remaining, and that no one, the carrier included, can summon by wanting. Another is a grown, living bow with thirteen single-use arrows that returns, to whoever draws it and pictures a weather, exactly the weather the picture, taken literally, requires, and settles the difference against air somewhere nearby that nobody has asked for; the first request on file is a nine-year-old's, for a little rain for her dog. Another is a stand of pale stalks taller than a house in a round pit of black stone, a flower that opens at dusk to whoever bends toward its warmth, takes them in about half a minute, and sings them back the next evening in their own voices. Another is a single grey, glassy, mouthless mask, handed to a knight at a pilgrims&rsquo; gate before a forest fire, that fits any head it is strapped to and gives clean air to one wearer at a time. Another is a grey ingot of lattice alloy, handed over at an empu&rsquo;s gate for a morning&rsquo;s rice, that returns each blow struck against it in proportion and, forged into a pair of thirteen-waved kris, settles its whole account on the hand that paid it the moment a contact leaves it nothing to push against. Another is a twelve-meter structural steel H-beam, fallen into a city plaza on a night of storm, that will not be changed by fire and that a dynasty parts, sows through ordinary iron and spends over four generations. Another is a hollow white-and-black match football, let slip into a roadside ditch at the last bend of a salt road, that does exactly what it is struck to do and that a kingdom&rsquo;s court, ballmakers and record of verdicts cannot survive. Another is a single feathered browser taller than a bell-tower, strayed from a seeded colony into a kingdom that takes it for a dragon and rings its bells against it, which calls it in. Every Catalyst on file is listed below.</p>""",
+          <p>Each Catalyst belongs to one case, is placed by one Envoy, and is filed under a number and a class of its own. Some are handed to one person, some are slipped into a court, and one is a hundred-level structure left in a hillside for someone to find, and one is a living animal, released into a flooded ruin and left to be found. Redundancy is standard on some cases: one Catalyst was seeded three times over in the same ditch, so that a single unit lost to a flood or an incurious passerby wouldn't end the case before it began. One Catalyst on file grants nothing but another creature's own perception, on loan for a quarter of an hour at a time, and is never once used by the same hand twice. Another is a buried chamber that rebuilds whatever enters it, exact in everything that can be measured. Another, left beneath a threshing-floor, cuts a circle of clear noon with a ruler's edge out of a sky of ash and holds it open for four hundred and twenty-one days. Another is a pair of stones, one in a shrine and one on a village green, that carries whoever lays a bare palm on the first to the second, and no one ever back. Another is a banded fungus, broken open from one sealed clay pot ahead of a migrating swarm, that turns every animal it takes toward the sun and leaves four hundred feet of cliff hung with the dead. Another is a mountain spring, fed by nothing and drained by nothing, that copies the whole memory and skill of the last person to touch it into the next person who drinks, and overwrites itself each time. Another is a prosthetic left hand with eleven fingers, grafted onto a prince over three nights, that a kingdom spends eighteen years deciding is not a hand at all. Another is not an object but a network: a field of dormant probes in the high air over a kingdom that, on a schedule fixed before they were seeded, lets one village at a time sleep its way up to see the shape of its own world, and gives nothing else. Another, likewise not an object, is a dormant condition in one family's blood that, in the instant of great fright, strikes through every branch that ends in its carrier's death and leaves her the one number remaining, and that no one, the carrier included, can summon by wanting. Another is a grown, living bow with thirteen single-use arrows that returns, to whoever draws it and pictures a weather, exactly the weather the picture, taken literally, requires, and settles the difference against air somewhere nearby that nobody has asked for; the first request on file is a nine-year-old's, for a little rain for her dog. Another is a stand of pale stalks taller than a house in a round pit of black stone, a flower that opens at dusk to whoever bends toward its warmth, takes them in about half a minute, and sings them back the next evening in their own voices. Another is a single grey, glassy, mouthless mask, handed to a knight at a pilgrims&rsquo; gate before a forest fire, that fits any head it is strapped to and gives clean air to one wearer at a time. Another is a grey ingot of lattice alloy, handed over at an empu&rsquo;s gate for a morning&rsquo;s rice, that returns each blow struck against it in proportion and, forged into a pair of thirteen-waved kris, settles its whole account on the hand that paid it the moment a contact leaves it nothing to push against. Another is a twelve-meter structural steel H-beam, fallen into a city plaza on a night of storm, that will not be changed by fire and that a dynasty parts, sows through ordinary iron and spends over four generations. Another is a hollow white-and-black match football, let slip into a roadside ditch at the last bend of a salt road, that does exactly what it is struck to do and that a kingdom&rsquo;s court, ballmakers and record of verdicts cannot survive. Another is a single feathered browser taller than a bell-tower, strayed from a seeded colony into a kingdom that takes it for a dragon and rings its bells against it, which calls it in. Another was never meant to be given to anyone: a sack of gold-bright ration wrappers that a gale carries off a ridge, brought home by a crow, sworn upon across a whole realm, and lying under gold two centuries later. Every Catalyst on file is listed below.</p>""",
     },
     {
         "slug": "faith-of-ardwen", "name": "The Faith of Ardwen", "group": "Religion",
@@ -12747,6 +13488,7 @@ TIMELINE = [
     ("0156", 250, "Greek Byzantium Roman", "grid"),
     ("0157", 250, "Jew / Armenian", "grid"),
     ("0233", 250, "Georgia", "grid"),
+    ("5314", 250, "Finnic tribes", "proposed"),
     ("0247", 300, "Tang", "grid"),
     ("4555", 350, "Italy", "proposed"),
     ("4438", 400, "Tang", "proposed"),
